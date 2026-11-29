@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Europe Party Map</title>
+  <meta name="description" content="Pick a political party in every country and region of Europe and North America, colour the map with your choices, and share it or save it as an image.">
+  <meta name="data-updated" content="2026-11-03">
+  <meta name="na-map" data-src="na-map-svg.js?v=c5b915091d96">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://europe-party-map.vercel.app/">
+  <meta property="og:title" content="Europe Party Map">
+  <meta property="og:description" content="Pick a party in every country of Europe and North America and colour the map with your choices.">
+  <meta property="og:image" content="https://europe-party-map.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Europe Party Map">
+  <meta name="twitter:description" content="Pick a party in every country of Europe and North America and colour the map with your choices.">
+  <meta name="twitter:image" content="https://europe-party-map.vercel.app/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=8550575c7531">
+</head>
+<body>
+  <div class="app">
+    <main class="map-pane">
+      <header class="topbar">
+        <h1 id="map-title">Europe Party Map</h1>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Continent">
+            <button type="button" data-continent="eu" class="on">Europe</button>
+            <button type="button" data-continent="na">North America</button>
+          </div>
+          <div class="seg" role="group" aria-label="Colour mode">
+            <button type="button" data-mode="party">Party<span class="long"> colours</span></button>
+            <button type="button" data-mode="ep">EP<span class="long"> groups</span></button>
+          </div>
+          <button type="button" id="btn-more" class="btn btn-more" aria-haspopup="true" aria-expanded="false" aria-controls="more-menu" aria-label="More actions">&#x22EF;</button>
+          <div class="more" id="more-menu">
+            <button type="button" id="btn-logos" class="btn" aria-pressed="true">Logos: on</button>
+            <button type="button" id="btn-share" class="btn">Copy link</button>
+            <button type="button" id="btn-png" class="btn">Save image</button>
+            <button type="button" id="btn-reset" class="btn">Reset Europe</button>
+            <button type="button" id="btn-panel" class="btn" aria-controls="sidebar" aria-expanded="true">Hide panel</button>
+          </div>
+        </div>
+      </header>
+
+      <div id="map" class="map" role="region" aria-label="Map of Europe"></div>
+
+      <div class="zoom">
+        <button type="button" id="zin" title="Zoom in" aria-label="Zoom in">+</button>
+        <button type="button" id="zout" title="Zoom out" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="zfit" title="Reset view" aria-label="Reset view">&#x2922;</button>
+      </div>
+
+      <div id="legend" class="legend"></div>
+      <div id="tip" class="tip" hidden></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="search" role="search">
+        <input id="search" type="search" placeholder="Find a country or region…" autocomplete="off" spellcheck="false"
+          role="combobox" aria-expanded="false" aria-controls="search-list" aria-autocomplete="list" aria-label="Find a country or region">
+        <ul id="search-list" class="search-list" role="listbox" hidden></ul>
+      </div>
+      <div id="sb-body" class="sb-body"></div>
+    </aside>
+  </div>
+
+  <dialog id="dialog" class="dialog">
+    <form method="dialog">
+      <p id="dialog-msg"></p>
+      <div class="dialog-btns">
+        <button type="submit" value="cancel" id="dialog-cancel" class="btn">Cancel</button>
+        <button type="submit" value="ok" id="dialog-ok" class="btn btn-primary">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script defer src="map-svg.js?v=d3979091f4d0"></script>
+  <script defer src="parties.js?v=de472cfe0cc4"></script>
+  <script defer src="logo-tweaks.js?v=38e9cf84db8a"></script>
+  <script defer src="app.js?v=1c116a9f7617"></script>
+  <script defer src="logo-data.js?v=ca1e2039a704" id="logo-data"></script>
+</body>
+</html>

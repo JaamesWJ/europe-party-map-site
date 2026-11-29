@@ -1,0 +1,4805 @@
+/* =====================================================================
+   MAP LOGO TWEAKS: how each logo looks ON THE MAP.
+   Keyed by "<folder>/<party id>" (folder = the parties.js key's first part,
+   lower case: "ES-CT" -> es). After editing, double-click update-logos.bat.
+
+     crop: [x, y, w, h]   keep only part of the logo; fractions of the original
+                          image, e.g. [0, 0, 0.5, 1] = left half
+     mode: "auto"         default. White background removed; parts in the
+                          party/logo colour turn white; other colours kept;
+                          a coloured box with white text loses the box.
+           "knockout"     force: logo colour -> white, white -> see-through
+           "box"          force: logo colour -> see-through, white -> white
+           "white"        the whole logo in one colour (white, or dark on light colours)
+           "original"     the logo's own colours (minus the party colour)
+           "asis"         the logo exactly as it is (only the outside removed)
+     ink: "#hex"          colour used instead of white
+     keys: ["#hex", ...]  extra colours to treat as "the logo colour"
+     scale: 1.2           make this logo bigger/smaller on the map
+     protect: [[x,y,w,h]] parts that keep their own colours (fractions of the cropped logo)
+     erase: [[x,y,w,h]]   parts to blank out (fractions of the cropped logo)
+     pad: true            for logos whose shapes touch the image edge
+     logoFile: "Name.svg" use this exact Wikipedia/Commons file (then run download-logos.bat)
+   ===================================================================== */
+window.LOGO_TWEAKS = {
+  // Germany
+  "de/cdu":        { protect: [[0, 0, 0.25, 1]] },  // flag bars keep their colours
+  "de/spd":        { crop: [0, 0, 0.62, 1] },
+  // de/gruene: your sunflower file, no tweaks needed
+  "de/fw":         { scale: 1.4 },
+  "de/partei":     { mode: "white" },
+  "de/tierschutz": { crop: [0.29, 0.08, 0.42, 0.52] },
+  "de/familie":    { crop: [0, 0, 0.685, 0.76] },
+
+  // France
+  "fr/rn":    { crop: [0.215, 0.2, 0.075, 0.61], erase: [[0.9, 0, 0.1, 0.45], [0.93, 0.5, 0.07, 0.5]] },   // just the R and N
+  "fr/lfi":   { crop: [0, 0, 0.29, 1] },
+  "fr/ps":    { crop: [0, 0, 0.27, 1] },
+  "fr/lr":    { crop: [0.33, 0, 0.35, 0.74] },
+  "fr/eco":   { crop: [0, 0.17, 0.175, 0.83], erase: [[0.66, 0, 0.34, 0.43]], mode: "original" },   // just the flower
+  "fr/hor":   { crop: [0, 0, 0.49, 1] },
+  "fr/udr":   { crop: [0, 0, 1, 0.78] },
+  "fr/udi":   { crop: [0, 0, 1, 0.66] },
+  "fr/pcf":   { crop: [0, 0, 0.55, 0.83], erase: [[0.93, 0.66, 0.07, 0.34]] },   // just the star
+  "fr/rec":   { crop: [0, 0, 1, 0.86] },
+  "fr/modem": { logoFile: "MoDem logo 2019.svg", crop: [0.007, 0, 0.311, 1] },   // just the "Mo Dem" box
+
+  // Italy
+  "it/pd": { crop: [0, 0, 1, 0.7] },
+  "it/iv": { crop: [0.05, 0.1, 0.9, 0.6] },
+
+  // Spain
+  "es/sumar": { crop: [0, 0.2, 1, 0.8] },
+  "es/cs":    { crop: [0, 0, 1, 0.62] },
+  "es/bng":   { crop: [0, 0, 1, 0.78] },
+  "es/gb":    { crop: [0.2, 0, 0.6, 0.7], mode: "white" },
+
+  // Portugal
+  "pt/psd": { crop: [0, 0, 1, 0.8] },
+  "pt/cds": { mode: "knockout" },
+  "pt/pan": { crop: [0, 0, 1, 0.78] },
+
+  // UK & Ireland
+  "gb/wlab":  { crop: [0, 0, 0.48, 1] },
+  "gb/wcon":  { crop: [0.53, 0, 0.47, 1] },
+  "gb/wld":   { crop: [0, 0, 1, 0.5] },
+  "ie/aontu": { crop: [0, 0, 1, 0.72] },
+
+  // Benelux
+  "nl/cda":     { logoFile: "CDA logo 2021.svg" },
+  "nl/fvd":     { crop: [0, 0, 0.22, 1] },
+  "nl/cu":      { crop: [0, 0, 1, 0.55] },
+  "nl/bij1":    { mode: "asis" },
+  "be/nva":     { crop: [0, 0, 1, 0.72] },
+  "be/engages": { crop: [0.2, 0, 0.6, 0.42] },
+  "be/csp":     { crop: [0, 0, 1, 0.72] },
+  "lu/csv":     { mode: "asis" },
+  "lu/dp":      { crop: [0, 0, 1, 0.62], mode: "knockout" },
+
+  // Alpine & microstates
+  "at/neos":    { crop: [0, 0, 0.68, 1] },
+  "at/bier":    { mode: "asis" },
+  "ch/svp":     { crop: [0, 0, 1, 0.85] },
+  "ch/fdp":     { crop: [0, 0, 1, 0.8] },
+  "ch/mitte":   { crop: [0, 0, 1, 0.75] },
+  "ch/evp":     { mode: "asis" },
+  "ch/edu":     { crop: [0, 0, 1, 0.6] },
+  "ch/mcg":     { crop: [0, 0, 1, 0.75] },
+  "li/vu":      { crop: [0, 0, 1, 0.55] },
+  "mc/unm":     { crop: [0, 0, 1, 0.6] },
+  "sm/libera":  { crop: [0, 0, 1, 0.85] },
+  "ad/concord": { crop: [0, 0, 1, 0.78] },
+  "mt/adpd":    { mode: "original" },
+
+  // Nordics
+  "se/s":  { crop: [0, 0, 1, 0.8] },
+  "se/m":  { mode: "asis" },
+  "se/kd": { mode: "asis" },
+  "dk/a":  { crop: [0.33, 0, 0.24, 0.6] },
+  "fi/ps": { mode: "asis" },
+  "is/p":  { crop: [0.06, 0.2, 0.3, 0.6], mode: "original" },
+
+  // Central Europe
+  "cz/ano":     { crop: [0, 0, 1, 0.78] },
+  "hu/lmp":     { crop: [0, 0, 0.42, 1] },
+  "sk/sas":     { mode: "asis" },
+  "si/sds":     { crop: [0, 0, 1, 0.62] },
+  "si/resnica": { crop: [0, 0, 1, 0.55] },
+
+  // Baltics
+  "lv/prog": { crop: [0, 0, 1, 0.62] },
+  "lv/lpv":  { mode: "asis" },
+
+  // South-east
+  "gr/nd":     { crop: [0, 0, 1, 0.8] },
+  "gr/syriza": { crop: [0, 0, 1, 0.75] },
+  "gr/sye":    { crop: [0, 0, 0.23, 1] },
+  "gr/pasok":  { crop: [0, 0, 1, 0.78] },
+  "rs/ds":     { crop: [0, 0, 0.78, 1] },
+  "rs/svm":    { crop: [0, 0, 1, 0.72] },
+  "ba/hdzbih": { crop: [0, 0, 1, 0.72] },
+  "me/dnp":    { mode: "asis" },
+  "me/snp":    { crop: [0, 0, 1, 0.65] },
+  "al/ps":     { mode: "white" }
+};
+
+// ---- Review pass: readability and crops ("white" = one solid colour that stands out) ----
+Object.assign(window.LOGO_TWEAKS, {
+  "it/avs": { crop: [0.2, 0.03, 0.6, 0.37] },          // just "Alleanza Verdi Sinistra"
+  "it/iv":  { crop: [0.3, 0.12, 0.42, 0.42] },         // just the V
+  "it/nm":  { crop: [0.05, 0.25, 0.9, 0.42] },         // just "NOI MODERATI"
+  "es/podemos": { mode: "white" },
+  "es/erc":     { mode: "white" },
+  "pt/ps":  { mode: "white" },
+  "pt/cds": { crop: [0, 0, 1, 0.8], mode: "white" },
+  "pt/adn": { mode: "asis" },
+  "gb/sdlp": { mode: "white" },
+  "ie/lab":  { mode: "box" },
+  "ie/i4c":  { mode: "white" },
+  "nl/pro":  { mode: "white" },
+  "nl/dna":  { crop: [0.2, 0.33, 0.78, 0.52], mode: "white" },
+  "nl/opnl": { crop: [0, 0.05, 0.38, 0.9] },
+  "be/groen":   { mode: "white" },
+  "be/mr":      { crop: [0.08, 0.15, 0.84, 0.7] },
+  "be/engages": { crop: [0.2, 0, 0.6, 0.47] },
+  "lu/dp":  { crop: [0, 0, 0.72, 0.64], mode: "knockout" },
+  "ch/sp":  { crop: [0.12, 0.25, 0.56, 0.5] },
+  "ch/fdp": { crop: [0, 0, 0.52, 0.45] },
+  "sm/pdcs": { mode: "white" },
+  "dk/b":    { mode: "white" },
+  "gl/dem":  { mode: "white" },
+  "gl/naleraq": { mode: "knockout" },
+  "fo/f":    { mode: "asis" },
+  "fo/d":    { crop: [0.78, 0, 0.22, 1], mode: "asis" },
+  "no/frp":  { mode: "knockout" },
+  "no/h":    { mode: "white" },
+  "pl/lewica": { mode: "box" },
+  "pl/psl":    { mode: "white" },
+  "cz/spd":    { mode: "knockout" },
+  "cz/top09":  { crop: [0, 0, 1, 0.55], mode: "asis" },
+  "cz/prisaha": { crop: [0, 0, 1, 0.72], mode: "white" },
+  "sk/smer":   { mode: "white" },
+  "sk/slovensko": { crop: [0.07, 0.05, 0.86, 0.9] },
+  "si/sls":    { mode: "white" },
+  "hr/mozemo": { mode: "white" },
+  "hr/sdss":   { mode: "white" },
+  "cy/tdp":    { mode: "white" },
+  "ro/psd":    { crop: [0.08, 0.08, 0.84, 0.84] },
+  "ro/udmr":   { crop: [0.04, 0.04, 0.92, 0.92], mode: "knockout" },
+  "ro/pot":    { mode: "white" },
+  "ro/fd":     { mode: "white" },
+  "md/pn":     { mode: "asis" },
+  "rs/ssp":    { mode: "white" },
+  "rs/srce":   { mode: "white" },
+  "ba/snsd":   { mode: "white" },
+  "me/dps":    { mode: "white" },
+  "me/nsd":    { mode: "white" },
+  "me/dnp":    { mode: "box" },
+  "me/dcg":    { mode: "white" },
+  "xk/ldk":    { mode: "white" },
+  "xk/aak":    { crop: [0.25, 0.2, 0.5, 0.6], mode: "white" },
+  "ua/es":     { mode: "white" },
+  "by/br":     { mode: "white" },
+  "ge/fnua":   { mode: "white" },
+  "kz/ppk":    { mode: "asis" }
+});
+// ---- Review pass 2 ----
+Object.assign(window.LOGO_TWEAKS, {
+  "it/iv":  { crop: [0.12, 0.07, 0.57, 0.41], mode: "white" },   // just the V
+  "it/nm":  { crop: [0.04, 0.27, 0.92, 0.36] },                  // just "NOI MODERATI"
+  "pt/cds": { crop: [0.03, 0.04, 0.94, 0.73], mode: "white" },   // arrows and circle
+  "ie/lab": { crop: [0.05, 0.05, 0.9, 0.9], mode: "box" },
+  "lu/dp":  { crop: [0, 0, 0.72, 0.61], pad: true }               // just "D:P"
+});Object.assign(window.LOGO_TWEAKS, {
+  "it/nm":  { crop: [0.04, 0.2, 0.92, 0.39], erase: [[0, 0, 0.1, 0.62], [0.9, 0, 0.1, 0.62]] },
+  "ie/lab": { crop: [0.1, 0.22, 0.82, 0.6] }
+});Object.assign(window.LOGO_TWEAKS, {
+  "it/nm":  { crop: [0.04, 0.2, 0.92, 0.39], erase: [[0, 0, 0.12, 1], [0.88, 0, 0.12, 1], [0, 0, 1, 0.22]] },
+  "me/dnp": { crop: [0.05, 0.27, 0.92, 0.36], mode: "white" },   // just the letters
+  "xk/aak": { crop: [0.22, 0.15, 0.56, 0.7], mode: "asis" },     // the dark centre of the seal
+  "ro/psdu": { mode: "white" },
+  "gr/elas": { mode: "white", crop: [0, 0, 1, 0.68] }
+});Object.assign(window.LOGO_TWEAKS, {
+  "it/nm":  { crop: [0.04, 0.27, 0.92, 0.36], erase: [[0, 0, 0.17, 0.36], [0.83, 0, 0.17, 0.36]] },
+  "me/dnp": { mode: "asis" },
+  "xk/aak": { crop: [0.13, 0.08, 0.74, 0.84], mode: "asis" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "it/nm":  { crop: [0.05, 0.2, 0.9, 0.43], erase: [[0, 0, 0.18, 0.45], [0.82, 0, 0.18, 0.45]] }
+});
+// ---- Less text: keep only the recognisable part ----
+Object.assign(window.LOGO_TWEAKS, {
+  "se/mp":   { crop: [0.67, 0, 0.33, 1], mode: "asis" },          // dandelion
+  "dk/i":    { crop: [0.34, 0, 0.32, 1] },                         // "LA" circle
+  "dk/m":    { crop: [0, 0, 0.17, 1], mode: "box" },               // the M
+  "gb/lab":  { crop: [0, 0, 0.19, 1], mode: "white" },             // rose
+  "gb/slab": { crop: [0, 0, 0.2, 1], mode: "white" },              // thistle
+  "gb/wlab": { crop: [0.47, 0, 0.055, 0.62], mode: "white" },      // rose
+  "ua/es":   { crop: [0, 0, 0.33, 1] },                            // ЄС
+  "es/psoe": { crop: [0.52, 0, 0.48, 1], mode: "box", pad: true }, // fist and rose
+  "es/psc":  { crop: [0.52, 0, 0.48, 1], mode: "box", pad: true },
+  "es/pse":  { crop: [0.05, 0.18, 0.9, 0.32], mode: "white" },     // "PSE-EE"
+  "sk/smer": { crop: [0, 0, 1, 0.86], mode: "white" },
+  "sk/hlas": { mode: "box", erase: [[0.22, 0.5, 0.62, 0.13]] },
+  "gr/sye":  { crop: [0, 0, 0.28, 1], mode: "asis" },              // shield
+  "gr/paron": { crop: [0.05, 0, 0.9, 0.57] },
+  "gr/elpida": { erase: [[0.48, 0.77, 0.52, 0.23]] },
+  "gr/spartans": { crop: [0.2, 0, 0.6, 0.78] },                    // helmet
+  "gr/el":   { crop: [0, 0, 0.33, 1], mode: "asis" },              // compass
+  "gr/pe":   { crop: [0, 0, 1, 0.55] },                            // ships
+  "gr/fl":   { crop: [0.35, 0, 0.3, 0.5] },                        // symbol
+  "gr/dem":  { crop: [0, 0, 1, 0.4] }
+});Object.assign(window.LOGO_TWEAKS, {
+  "es/pse":  { crop: [0.05, 0.2, 0.9, 0.27], mode: "white" },
+  "gb/lab":  { crop: [0, 0, 0.165, 1], mode: "white" },
+  "gb/wlab": { mapFrom: "gb/lab", crop: [0, 0, 0.165, 1], mode: "white" },   // same rose as UK Labour
+  "dk/i":    { crop: [0.36, 0, 0.28, 1] },
+  "sk/smer": { crop: [0.18, 0, 0.7, 0.66], mode: "white" },                  // the rose
+  "sk/hlas": { crop: [0.12, 0.2, 0.78, 0.3], mode: "white" }                 // "HLAS"
+});Object.assign(window.LOGO_TWEAKS, {
+  "es/pse":  { crop: [0.02, 0.2, 0.96, 0.27], mode: "white", pad: true },
+  "gb/lab":  { crop: [0, 0, 0.165, 1], mode: "white", pad: true },
+  "gb/wlab": { mapFrom: "gb/lab", crop: [0, 0, 0.165, 1], mode: "white", pad: true },
+  "dk/i":    { crop: [0.375, 0, 0.255, 1], mode: "white", pad: true },
+  "sk/hlas": { crop: [0.1, 0.22, 0.84, 0.22], mode: "white", pad: true }
+});Object.assign(window.LOGO_TWEAKS, { "gb/lab": { crop: [0, 0, 0.165, 1], mode: "knockout", pad: true } });
+Object.assign(window.LOGO_TWEAKS, { "gb/lab": { crop: [0, 0, 0.165, 1], mode: "box", pad: true } });
+Object.assign(window.LOGO_TWEAKS, { "gb/lab": { crop: [0, 0, 0.165, 1], mode: "asis", pad: true } });
+Object.assign(window.LOGO_TWEAKS, {
+  "gb/lab":  { crop: [0, 0, 0.165, 1], mode: "invert" },                      // rose is cut out of a red tile
+  "gb/wlab": { mapFrom: "gb/lab", crop: [0, 0, 0.165, 1], mode: "invert" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "sk/hlas": { crop: [0.1, 0.18, 0.84, 0.34], mode: "box" },
+  "dk/i":    { crop: [0.355, 0, 0.268, 1], mode: "white", pad: true }
+});Object.assign(window.LOGO_TWEAKS, { "sk/hlas": { crop: [0.12, 0.22, 0.8, 0.34], mode: "box", erase: [[0.82, 0, 0.18, 0.3], [0, 0, 0.04, 1]] } });
+Object.assign(window.LOGO_TWEAKS, { "sk/hlas": { crop: [0.1, 0.22, 0.83, 0.34], mode: "box", erase: [[0.55, 0.82, 0.45, 0.18], [0.88, 0, 0.12, 0.22]] } });
+Object.assign(window.LOGO_TWEAKS, { "sk/hlas": { crop: [0.1, 0.22, 0.83, 0.34], mode: "whiteonly", erase: [[0.55, 0.82, 0.45, 0.18]] } });
+Object.assign(window.LOGO_TWEAKS, { "sk/hlas": { crop: [0.1, 0.22, 0.83, 0.34], mode: "whiteonly", erase: [[0.55, 0.82, 0.45, 0.18], [0.9, 0, 0.1, 0.16]] } });
+
+// ---- Logo files chosen by name ----
+Object.assign(window.LOGO_TWEAKS, {
+  "ch/fdp": { logoFile: "Logo FDP Die Liberalen de.svg" },          // German version, matches the sidebar name
+  "nl/pro": { logoFile: "Progressief Nederland Logo Staand.svg" }    // new PRO logo
+});
+// ---- Text trim pass 3 (user's list) ----
+Object.assign(window.LOGO_TWEAKS, {
+  "ad/psda": { crop: [0.52, 0, 0.48, 1], mode: "invert" },
+  "ad/lda":  { crop: [0, 0, 0.24, 1], mode: "white" },
+  "al/pl":   { crop: [0.12, 0.15, 0.78, 0.35], mode: "whiteonly" },
+  "am/cc":   { crop: [0.17, 0.15, 0.66, 0.65] },
+  "am/pa":   { crop: [0, 0, 0.55, 1], mode: "white" },
+  "am/arf":  { crop: [0.22, 0.12, 0.56, 0.72], mode: "asis", pad: true },
+  "am/bha":  { erase: [[0.15, 0.58, 0.8, 0.42]], mode: "asis" },
+  "am/strong": { crop: [0.05, 0, 0.62, 0.33], mode: "asis" },
+  "ax/lib":  { crop: [0, 0, 0.25, 1] },
+  "ax/c":    { crop: [0.77, 0, 0.23, 0.55], mode: "asis" },
+  "ax/m":    { crop: [0, 0, 0.17, 1] },
+  "ax/s":    { crop: [0, 0, 0.17, 1] },
+  "ax/aaf":  { crop: [0, 0, 0.18, 1], mode: "asis" },
+  "az/musavat": { crop: [0, 0, 1, 0.8] },
+  "ba/dns":  { crop: [0, 0, 0.48, 1] },
+  "ba/sp":   { crop: [0, 0, 1, 0.84] },
+  "ba/snsd": { crop: [0.25, 0, 0.5, 0.58], mode: "white" },
+  "ba/sda":  { crop: [0, 0, 0.27, 1], mode: "asis" },
+  "ba/sdp":  { crop: [0, 0, 0.33, 1], mode: "white" },
+  "ba/nip":  { crop: [0, 0, 0.32, 1], mode: "asis" },
+  "ba/df":   { crop: [0, 0.15, 1, 0.85], mode: "asis" },
+  "ba/hdzbih": { crop: [0, 0, 1, 0.82], pad: true },
+  "bg/pp":   { crop: [0, 0, 0.21, 1], mode: "asis" },
+  "bg/db":   { crop: [0, 0, 0.22, 1], mode: "asis" },
+  "bg/vaz":  { crop: [0.12, 0, 0.66, 0.78], mode: "white" },
+  "bg/bsp":  { crop: [0, 0, 1, 0.72], mode: "asis" },
+  "bg/velichie": { crop: [0.2, 0.12, 0.6, 0.73], mode: "white" },
+  "by/br":   { crop: [0, 0, 0.44, 1], mode: "white" },
+  "by/rptc": { crop: [0.25, 0.22, 0.5, 0.45], mode: "asis" },
+  "ch/gps":  { crop: [0, 0, 1, 0.55] },
+  "ch/evp":  { crop: [0.1, 0.25, 0.8, 0.38], mode: "white" },
+  "cz/ano":  { crop: [0, 0, 0.66, 0.73], mode: "white" },
+  "cz/pirati": { crop: [0, 0, 0.26, 1], mode: "white" },
+  "cy/disy": { crop: [0, 0, 0.35, 1], mode: "white" },
+  "cy/diko": { crop: [0.12, 0.13, 0.76, 0.6], mode: "whiteonly" },
+  "cy/dd":   { crop: [0, 0, 0.22, 1], mode: "asis" },
+  "cy/alma": { crop: [0, 0, 1, 0.75] },
+  "cy/greens": { crop: [0, 0, 0.18, 1], mode: "asis" },
+  "cy/dpn":  { crop: [0.2, 0.15, 0.6, 0.62], mode: "white" },
+  "cy/hp":   { crop: [0, 0, 1, 0.68], mode: "white" },
+  "dk/v":    { crop: [0, 0, 0.19, 1], mode: "white" },
+  "dk/c":    { crop: [0, 0, 0.26, 1], mode: "white" },
+  "dk/æ":    { crop: [0.68, 0, 0.17, 0.48], mode: "white" },
+  "dk/b":    { crop: [0.87, 0, 0.13, 1], mode: "white" },
+  "ee/ekre": { crop: [0.18, 0.15, 0.64, 0.68], mode: "white" },
+  "ee/sde":  { crop: [0, 0, 0.21, 1], mode: "white" },
+  "ee/parem": { crop: [0, 0, 0.25, 0.5], mode: "white" },
+  "es/pacma": { crop: [0.29, 0, 0.42, 0.8], mode: "white" },
+  "es/cc":   { crop: [0, 0, 1, 0.66], mode: "asis" },
+  "es/do":   { crop: [0.25, 0.35, 0.5, 0.3], mode: "whiteonly" },
+  "es/pnv":  { crop: [0, 0, 0.6, 0.65], mode: "asis" },
+  "es/erc":  { crop: [0, 0, 0.36, 1], mode: "white" },
+  "es/cup":  { crop: [0.2, 0.2, 0.62, 0.62], mode: "asis" },
+  "es/ac":   { crop: [0, 0, 0.38, 1], mode: "white" },
+  "fi/kok":  { crop: [0, 0, 0.21, 1], mode: "white" },
+  "fi/kesk": { crop: [0, 0, 1, 0.73], mode: "white" },
+  "fi/vas":  { crop: [0, 0, 1, 0.67], mode: "white" },
+  "fi/vihr": { crop: [0, 0, 0.32, 1], mode: "white" },
+  "fi/rkp":  { crop: [0.36, 0, 0.27, 1], mode: "asis" },
+  "gb/cons": { crop: [0, 0, 0.2, 1], mode: "white" },
+  "gb/ld":   { crop: [0.58, 0, 0.42, 0.72], mode: "white" },
+  "gb/green": { crop: [0, 0, 0.21, 1], mode: "white" },
+  "gb/wpb":  { crop: [0, 0, 0.17, 1], mode: "asis" },
+  "gb/sdp":  { crop: [0, 0, 1, 0.63], mode: "white" },
+  "gb/plaid": { crop: [0, 0, 0.17, 1], mode: "white" },
+  "gb/wcon": { crop: [0, 0, 0.13, 1], mode: "white" },
+  "gb/wld":  { crop: [0.58, 0.2, 0.35, 0.55], mode: "white" },
+  "gb/wgreen": { crop: [0.1, 0, 0.8, 0.6], mode: "white" },
+  "gb/scon": { crop: [0.7, 0, 0.3, 1], mode: "white" },
+  "gb/sld":  { crop: [0.68, 0.15, 0.3, 0.48], mode: "white" },
+  "im/mlp":  { crop: [0, 0, 1, 0.84], mode: "asis" },
+  "je/rj":   { crop: [0.22, 0, 0.17, 0.95], mode: "white" },
+  "gb/sf":   { crop: [0, 0, 0.24, 1], mode: "white" },
+  "gb/dup":  { crop: [0, 0, 0.45, 0.82], mode: "white" },
+  "gb/uup":  { crop: [0, 0.1, 0.45, 0.82], mode: "white" },
+  "gb/sdlp": { crop: [0, 0, 0.27, 1], mode: "white" },
+  "gb/pbp":  { crop: [0, 0, 0.3, 1], mode: "white" },
+  "ge/gd":   { crop: [0.15, 0.15, 0.7, 0.7], mode: "asis" },
+  "ge/unm":  { crop: [0.2, 0.23, 0.6, 0.5], mode: "white" },
+  "ge/fnua": { crop: [0, 0, 1, 0.82], mode: "white" },
+  "ge/uo":   { crop: [0.2, 0.15, 0.6, 0.7], mode: "asis" },
+  "gi/gsd":  { crop: [0, 0, 1, 0.8], mode: "white" },
+  "gl/naleraq": { crop: [0, 0, 0.35, 1], mode: "white" },
+  "gl/siumut": { crop: [0, 0, 1, 0.82], mode: "white" },
+  "gl/dem":  { crop: [0, 0, 0.32, 1], mode: "white" },
+  "gr/pasok": { crop: [0, 0, 1, 0.82], mode: "white" },
+  "gr/na":   { crop: [0, 0, 0.2, 1], mode: "white" },
+  "hr/dp":   { crop: [0, 0, 0.25, 1], mode: "white" },
+  "hr/ids":  { crop: [0, 0, 0.3, 1], mode: "asis" },
+  "hu/tisza": { crop: [0, 0, 0.42, 1], mode: "white" },
+  "hu/mihazank": { crop: [0.15, 0, 0.75, 0.68], mode: "white" },
+  "hu/jobbik": { crop: [0, 0, 0.32, 1], mode: "asis" },
+  "hu/mmm":  { crop: [0, 0, 0.37, 1], mode: "white" },
+  "hu/momentum": { crop: [0.25, 0, 0.5, 0.75], mode: "white" },
+  "ie/ff":   { crop: [0.3, 0, 0.4, 0.6], mode: "white" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "ie/fg":   { crop: [0.3, 0, 0.4, 0.65], mode: "asis" },
+  "ie/sf":   { crop: [0, 0, 0.24, 1], mode: "white" },
+  "ie/lab":  { crop: [0.1, 0.22, 0.82, 0.6], mode: "whiteonly" },
+  "ie/gp":   { crop: [0.15, 0, 0.75, 0.6], mode: "white" },
+  "ie/pbp":  { crop: [0, 0, 0.3, 1], mode: "white" },
+  "ie/aontu": { crop: [0, 0, 1, 0.65], mode: "white" },
+  "is/c":    { crop: [0, 0, 0.27, 1], mode: "white" },
+  "is/m":    { crop: [0.2, 0, 0.6, 0.78], mode: "white" },
+  "is/v":    { crop: [0.2, 0, 0.6, 0.8], mode: "asis" },
+  "kz/auyl": { crop: [0, 0, 0.36, 1], mode: "white" },
+  "kz/akzhol": { crop: [0, 0, 0.42, 0.85], mode: "white" },
+  "kz/nsdp": { crop: [0.12, 0.08, 0.76, 0.84], mode: "asis" },
+  "li/fbp":  { crop: [0, 0, 1, 0.75], mode: "white" },
+  "li/dpl":  { crop: [0, 0, 0.6, 0.62], mode: "white" },
+  "lt/lsdp": { crop: [0, 0, 0.28, 1], mode: "white" },
+  "lt/pn":   { crop: [0.08, 0, 0.84, 0.78], mode: "white" },
+  "lt/dsvl": { crop: [0, 0, 1, 0.75], mode: "white" },
+  "lt/lvzs": { crop: [0, 0, 1, 0.78], mode: "white" },
+  "lt/ls":   { crop: [0, 0, 0.42, 1], mode: "asis" },
+  "lt/lp":   { crop: [0, 0.1, 1, 0.9], mode: "white" },
+  "lt/awpl": { crop: [0.18, 0.2, 0.55, 0.6], mode: "white" },
+  "lu/piraten": { crop: [0.18, 0, 0.64, 0.6], mode: "white" },
+  "lv/jv":   { crop: [0, 0, 1, 0.33], mode: "asis" },
+  "lv/na":   { crop: [0, 0.07, 1, 0.75], mode: "white" },
+  "lv/zzs":  { crop: [0, 0, 0.25, 1], mode: "asis" },
+  "lv/as":   { crop: [0, 0, 0.32, 1], mode: "asis" },
+  "lv/stab": { crop: [0, 0, 1, 0.55], mode: "white" },
+  "lv/prog": { crop: [0, 0, 1, 1], mode: "box", pad: true, erase: [[0.25, 0.65, 0.75, 0.35]] },
+  "mc/unm":  { crop: [0, 0, 0.25, 0.72], mode: "white" },
+  "md/psrm": { crop: [0.12, 0, 0.76, 0.66], mode: "white" },
+  "me/dcg":  { crop: [0, 0, 0.5, 0.6], mode: "white" },
+  "me/bs":   { crop: [0, 0, 0.32, 1], mode: "white" },
+  "mk/vmro": { crop: [0, 0, 0.16, 1], mode: "white" },
+  "mt/pl":   { crop: [0, 0, 0.66, 0.42], mode: "white" },
+  "mt/pn":   { crop: [0.05, 0.05, 0.9, 0.75], mode: "white" },
+  "nl/pvdd": { crop: [0, 0, 0.38, 1], mode: "white" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "no/ap":   { crop: [0, 0, 0.13, 1], mode: "white" },
+  "no/frp":  { crop: [0, 0, 0.19, 1], mode: "asis" },
+  "no/h":    { crop: [0, 0, 0.45, 1], mode: "white" },
+  "no/sp":   { crop: [0.32, 0, 0.5, 0.75], mode: "white" },
+  "no/r":    { crop: [0.2, 0, 0.6, 0.65], mode: "white" },
+  "no/v":    { crop: [0.15, 0, 0.7, 0.75], mode: "white" },
+  "pl/ko":   { crop: [0, 0, 0.32, 1], mode: "white" },
+  "pl/konf": { crop: [0, 0, 1, 0.82], mode: "asis" },
+  "pl/kkp":  { crop: [0, 0, 0.22, 1], mode: "asis" },
+  "pl/psl":  { crop: [0, 0, 0.33, 1], mode: "white" },
+  "pl/pl2050": { crop: [0, 0, 0.22, 1], mode: "white" },
+  "pl/uc":   { crop: [0, 0, 1, 0.78], mode: "white" },
+  "pt/ps":   { crop: [0, 0, 0.53, 1], mode: "white" },
+  "pt/chega": { crop: [0.05, 0.25, 0.92, 0.45], mode: "white" },
+  "pt/psd":  { crop: [0, 0, 1, 0.88], mode: "asis", pad: true },
+  "pt/il":   { crop: [0, 0, 0.1, 1], mode: "white" },
+  "pt/pcp":  { crop: [0, 0, 0.27, 1], mode: "white" },
+  "pt/pan":  { crop: [0, 0, 0.36, 0.82], mode: "asis" },
+  "pt/adn":  { crop: [0, 0, 0.88, 0.8], mode: "asis" },
+  "ro/psd":  { crop: [0.08, 0.08, 0.84, 0.84], mode: "whiteonly" },
+  "ro/pnl":  { crop: [0.05, 0.05, 0.9, 0.9], mode: "white" },
+  "ro/udmr": { crop: [0.05, 0.05, 0.9, 0.9], mode: "asis" },
+  "ro/pot":  { crop: [0, 0, 1, 0.83], mode: "white" },
+  "ro/pace": { crop: [0, 0.3, 1, 0.3], mode: "white" },
+  "ro/psdu": { crop: [0, 0, 1, 0.84], mode: "white" },
+  "ro/fd":   { crop: [0.3, 0, 0.4, 0.7], mode: "white" },
+  "rs/sns":  { crop: [0, 0, 0.5, 1], mode: "asis" },
+  "rs/sps":  { crop: [0, 0, 1, 0.84], mode: "white" },
+  "rs/ssp":  { crop: [0, 0, 0.36, 1], mode: "white" },
+  "rs/zlf":  { crop: [0, 0, 0.42, 1], mode: "asis" },
+  "rs/nps":  { crop: [0, 0, 0.31, 1], mode: "asis" },
+  "rs/dss":  { crop: [0, 0, 0.27, 1], mode: "asis" },
+  "rs/ds":   { crop: [0.78, 0, 0.22, 1], mode: "asis" },
+  "rs/srce": { crop: [0, 0, 0.37, 1], mode: "white" },
+  "ru/er":   { crop: [0, 0, 1, 0.73], mode: "asis" },
+  "ru/kprf": { crop: [0.2, 0.15, 0.6, 0.65], mode: "white" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "ru/sr":   { crop: [0, 0, 1, 0.66], mode: "white" },
+  "se/afs":  { crop: [0, 0, 0.33, 1], mode: "asis" },
+  "se/orebro": { crop: [0, 0.03, 1, 0.82], mode: "white" },
+  "si/levica": { crop: [0, 0, 0.37, 1], mode: "white" },
+  "si/vesna": { crop: [0, 0, 0.36, 1], mode: "white" },
+  "si/demokrati": { crop: [0, 0.2, 0.2, 0.8], mode: "white", erase: [] },
+  "si/pirati": { crop: [0, 0, 0.36, 1], mode: "asis" },
+  "sk/sas":  { crop: [0.12, 0.25, 0.75, 0.38], mode: "asis" },
+  "sk/republika": { crop: [0.08, 0.3, 0.84, 0.42], mode: "white" },
+  "sk/demokrati": { crop: [0.2, 0, 0.6, 0.78], mode: "asis" },
+  "sk/aliancia": { crop: [0, 0, 0.28, 1], mode: "asis" },
+  "sm/pdcs": { crop: [0.2, 0.1, 0.6, 0.8], mode: "white" },
+  "sm/psd":  { crop: [0.15, 0.15, 0.7, 0.55], mode: "asis" },
+  "sm/ar":   { crop: [0.27, 0.15, 0.46, 0.55], mode: "white" },
+  "sm/dml":  { crop: [0.25, 0.05, 0.5, 0.42], mode: "asis" },
+  "tr/akp":  { crop: [0, 0, 1, 0.84], mode: "asis" },
+  "tr/chp":  { crop: [0.12, 0.1, 0.8, 0.82], mode: "whiteonly" },
+  "tr/dem":  { crop: [0.08, 0.03, 0.84, 0.66], mode: "asis" },
+  "tr/iyi":  { crop: [0, 0, 0.55, 1], mode: "asis" },
+  "tr/yrp":  { crop: [0.1, 0.03, 0.8, 0.75], mode: "whiteonly" },
+  "tr/zafer": { crop: [0.1, 0, 0.8, 0.66], mode: "asis" },
+  "tr/deva": { crop: [0, 0, 0.24, 1], mode: "white" },
+  "tr/gelecek": { crop: [0, 0, 1, 0.76], mode: "white" },
+  "tr/saadet": { crop: [0.15, 0.1, 0.75, 0.62], mode: "whiteonly" },
+  "ua/bat":  { crop: [0, 0, 0.16, 1], mode: "white" },
+  "ua/zm":   { crop: [0, 0, 1, 0.8], mode: "asis" },
+  "ua/svoboda": { crop: [0.78, 0, 0.22, 1], mode: "asis" },
+  "ua/rp":   { crop: [0, 0, 1, 0.78], mode: "white" },
+  "ua/es":   { crop: [0, 0, 0.33, 1], mode: "knockout" },
+  "xk/vv":   { crop: [0, 0.42, 1, 0.58], mode: "white" },
+  "xk/aak":  { crop: [0.22, 0.15, 0.56, 0.7], mode: "white" },
+  // other fixes
+  "be/mr":   { mode: "whiteonly" },
+  "be/pvda": { crop: [0.12, 0.1, 0.78, 0.66], mode: "whiteonly" },
+  "be/trump": { crop: [0.25, 0.1, 0.55, 0.75], mode: "white" },
+  "be/vb":   { mode: "asis" },
+  "cz/top09": { mode: "asis" },
+  "cz/spd":  { mode: "knockout", protect: [[0.4, 0, 0.6, 0.5]] },
+  "cz/stan": { mode: "box" },
+  "dk/i":    { crop: [0.35, 0, 0.295, 1], mode: "white", pad: true },
+  "es/salf": { mode: "original", pad: true },
+  "fr/lfi":  { crop: [0, 0, 0.24, 1], mode: "white" },
+  "fr/rn":   { crop: [0, 0, 0.285, 0.92], mode: "knockout" },
+  "fr/ps":   { crop: [0, 0, 0.3, 1], mode: "asis", pad: true },
+  "it/fi":   { mode: "whiteonly" },
+  "it/ev":   { mode: "asis", pad: true },
+  "it/si":   { crop: [0.2, 0.08, 0.6, 0.55], mode: "whiteonly" },
+  "hu/dk":   { mode: "asis" },
+  "lt/tslkd": { noDominant: true },
+  "nl/pro":  { crop: [0.3, 0.1, 0.42, 0.48], mode: "original" },
+  "nl/fvd":  { crop: [0, 0, 0.34, 1], mode: "box", pad: true },
+  "lv/prog": { crop: [0, 0.03, 1, 0.64], mode: "whiteonly" },
+  "gb/your": { mode: "asis" },
+  "ro/pnl":  { crop: [0, 0, 1, 1], mode: "white" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "gb/lab":  { crop: [0, 0, 0.17, 1], mode: "invert" },
+  "gb/wlab": { mapFrom: "gb/lab", crop: [0, 0, 0.17, 1], mode: "invert" },
+  "ad/psda": { crop: [0.53, 0, 0.47, 1], mode: "whiteonly" },
+  "mt/pl":   { crop: [0, 0, 0.62, 0.38], mode: "white" },
+  "sm/pdcs": { crop: [0.18, 0.1, 0.64, 0.82], mode: "white" },
+  "ch/gps":  { crop: [0, 0, 1, 0.44], mode: "white" },
+  "dk/æ":    { crop: [0.69, 0, 0.16, 0.47], mode: "white", pad: true },
+  "dk/i":    { crop: [0.36, 0, 0.27, 1], mode: "white", pad: true, erase: [[0.93, 0, 0.07, 1]] },
+  "dk/m":    { crop: [0, 0, 0.16, 1], mode: "box" },
+  "lu/fokus": { mode: "whiteonly" },
+  "at/mfg":  { mode: "white" },
+  "sm/ar":   { crop: [0.27, 0.15, 0.46, 0.55], mode: "white" },
+  "es/do":   { crop: [0.27, 0.36, 0.46, 0.28], mode: "white" },
+  "gl/siumut": { crop: [0, 0, 1, 0.82], mode: "white", noDominant: true },
+  "gi/gsd":  { crop: [0.25, 0, 0.75, 0.8], mode: "white" },
+  "gb/dup":  { crop: [0, 0, 0.42, 0.62], mode: "white" },
+  "gb/wld":  { crop: [0.58, 0.2, 0.33, 0.5], mode: "white" },
+  "ie/gp":   { crop: [0.15, 0, 0.75, 0.62], mode: "white" },
+  "ie/i4c":  { mode: "white", minContrast: 5 },
+  "ie/lab":  { crop: [0.12, 0.22, 0.82, 0.6], mode: "whiteonly", pad: true },
+  "be/tfa":  { crop: [0, 0, 1, 0.66] },
+  "be/csp":  { crop: [0, 0, 1, 0.72], mode: "white" },
+  "be/pff":  { crop: [0, 0, 1, 0.78] },
+  "nl/opnl": { crop: [0, 0, 0.36, 1], mode: "asis" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "no/h":    { crop: [0, 0, 0.45, 1], mode: "asis" },
+  "no/r":    { crop: [0.2, 0, 0.6, 0.62], mode: "white", pad: true },
+  "no/ap":   { crop: [0, 0, 0.12, 1], mode: "white", pad: true },
+  "is/v":    { crop: [0.2, 0, 0.6, 0.8], mode: "asis", pad: true },
+  "ax/m":    { crop: [0, 0, 0.17, 1], mode: "asis" },
+  "ax/c":    { crop: [0.77, 0, 0.23, 0.55], mode: "white" },
+  "ax/ob":   { mode: "white" },
+  "fo/e":    { mode: "asis" },
+  "hu/tisza": { crop: [0, 0, 0.42, 1], mode: "asis" },
+  "hu/jobbik": { crop: [0, 0, 0.32, 1], mode: "white" },
+  "hu/mihazank": { crop: [0.15, 0, 0.75, 0.68], mode: "white", erase: [[0, 0.88, 1, 0.12]] },
+  "cz/ano":  { crop: [0, 0, 0.65, 0.73], mode: "white", pad: true },
+  "cz/spd":  { mode: "asis" },
+  "sk/slovensko": { crop: [0.07, 0.05, 0.86, 0.9], mode: "whiteonly" },
+  "sk/republika": { crop: [0.12, 0.38, 0.76, 0.3], mode: "white" },
+  "sk/demokrati": { crop: [0.2, 0, 0.6, 0.78], mode: "asis", pad: true },
+  "si/demokrati": { crop: [0, 0.1, 0.24, 0.9], mode: "white" },
+  "si/resnica": { crop: [0, 0, 1, 0.45] },
+  "hr/dp":   { crop: [0, 0, 0.25, 1], mode: "asis" },
+  "pl/lewica": { mode: "whiteonly" },
+  "pl/konf": { crop: [0, 0, 1, 0.78], mode: "asis" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "lt/ls":   { crop: [0, 0, 0.42, 1], mode: "white" },
+  "cy/dpn":  { crop: [0.1, 0, 0.8, 0.85], mode: "white" },
+  "cy/diko": { crop: [0.18, 0.28, 0.64, 0.42], mode: "white" },
+  "lv/as":   { crop: [0, 0, 0.33, 1], mode: "asis", pad: true },
+  "gr/syriza": { crop: [0, 0, 1, 0.82], mode: "white" },
+  "cy/dd":   { crop: [0, 0, 0.21, 1], mode: "white" },
+  "lv/jv":   { crop: [0, 0, 1, 0.3], mode: "white" },
+  "lv/zzs":  { crop: [0, 0, 0.25, 1], mode: "asis", pad: true },
+  "cy/alma": { crop: [0, 0, 1, 0.75], mode: "white" },
+  "ee/ekre": { crop: [0.22, 0.2, 0.56, 0.6], mode: "white" },
+  "lt/awpl": { crop: [0.2, 0.25, 0.5, 0.5], mode: "white" },
+  "gr/paron": { crop: [0.05, 0, 0.9, 0.57], mode: "white" },
+  "bg/gerb": { mode: "white" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "bg/bsp":  { crop: [0, 0, 1, 0.75], mode: "box" },
+  "bg/velichie": { crop: [0.15, 0.05, 0.7, 0.8], mode: "white", pad: true },
+  "ba/nip":  { crop: [0, 0, 0.28, 1], mode: "white" },
+  "ba/sda":  { crop: [0, 0, 0.27, 1], mode: "white", pad: true },
+  "ba/df":   { crop: [0, 0.18, 1, 0.82], mode: "asis", pad: true },
+  "me/dnp":  { crop: [0, 0.2, 1, 0.55], mode: "box", pad: true },
+  "ro/pnl":  { mode: "asis", pad: true },
+  "ro/pace": { crop: [0, 0.3, 1, 0.24], mode: "white" },
+  "ro/fd":   { crop: [0.3, 0, 0.4, 0.62], mode: "white", pad: true },
+  "rs/sns":  { crop: [0, 0, 0.5, 1], mode: "asis", pad: true },
+  "rs/zlf":  { crop: [0, 0, 0.42, 1], mode: "asis", pad: true },
+  "rs/ds":   { crop: [0.78, 0, 0.22, 1], mode: "whiteonly" },
+  "me/nsd":  { mode: "white" },
+  "me/dcg":  { crop: [0, 0, 0.5, 0.58], mode: "white", pad: true },
+  "bg/pp":   { crop: [0, 0, 0.21, 1], mode: "white" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "xk/aak":  { crop: [0.22, 0.15, 0.56, 0.7], mode: "asis" },
+  "xk/vv":   { crop: [0, 0.4, 1, 0.6], mode: "whiteonly" },
+  "ua/zm":   { crop: [0, 0, 1, 0.8], mode: "white" },
+  "ua/svoboda": { crop: [0.8, 0, 0.2, 1], mode: "asis", pad: true },
+  "ua/es":   { crop: [0, 0, 0.33, 1], mode: "asis", pad: true },
+  "by/rptc": { crop: [0.27, 0.24, 0.46, 0.42], mode: "asis", pad: true },
+  "ru/kprf": { crop: [0.22, 0.17, 0.56, 0.6], mode: "white", pad: true },
+  "ru/sr":   { crop: [0, 0, 1, 0.66], mode: "asis", pad: true },
+  "ru/ldpr": { mode: "asis" },
+  "tr/zafer": { crop: [0.1, 0, 0.8, 0.66], mode: "white" },
+  "ge/unm":  { crop: [0.22, 0.25, 0.56, 0.45], mode: "white", pad: true },
+  "al/pl":   { crop: [0.12, 0.15, 0.78, 0.35], mode: "white" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "am/bha":  { crop: [0, 0, 1, 0.62], mode: "asis", pad: true },
+  "am/strong": { crop: [0, 0, 0.58, 0.4], mode: "asis", pad: true },
+  "am/arf":  { crop: [0.18, 0.08, 0.62, 0.8], mode: "asis" },
+  "az/arf":  { mapFrom: "am/arf", crop: [0.18, 0.08, 0.62, 0.8], mode: "asis" },
+  "ge/fnua": { crop: [0, 0, 1, 0.84], mode: "white" },
+  "az/um":   { crop: [0, 0, 0.53, 1], mode: "asis" },
+  "kz/akzhol": { crop: [0, 0, 0.45, 1], mode: "white" },
+  "kz/adilet": { mode: "white" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "lu/fokus": { crop: [0.08, 0.6, 0.84, 0.25], mode: "whiteonly" },
+  "cz/ano":   { crop: [0, 0, 0.66, 0.78], mode: "white", pad: true },
+  "sk/republika": { crop: [0.07, 0.25, 0.86, 0.5], mode: "white", noDominant: true, erase: [[0, 0, 1, 0.08]] },
+  "si/demokrati": { crop: [0, 0.25, 0.12, 0.75], mode: "white", pad: true },
+  "mt/pl":    { crop: [0, 0, 0.6, 0.42], mode: "white", pad: true },
+  "no/r":     { crop: [0.2, 0, 0.8, 0.6], mode: "white", pad: true },
+  "ch/gps":   { crop: [0.05, 0, 0.9, 0.42], mode: "white", pad: true },
+  "ba/df":    { crop: [0.05, 0.2, 0.9, 0.78], mode: "asis", pad: true },
+  "me/dnp":   { crop: [0, 0.22, 1, 0.5], mode: "whiteonly" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "cz/ano":   { crop: [0, 0, 1, 0.78], fill: [[0.66, 0.1, 0.3, 0.75, "#261060"]], mode: "white", pad: true },
+  "mt/pl":    { crop: [0, 0, 0.84, 0.36], mode: "white", pad: true },
+  "si/demokrati": { erase: [[0.1, 0, 0.66, 1]], mode: "white", pad: true },
+  "me/dnp":   { erase: [[0, 0, 0.22, 0.28]], mode: "knockout", pad: true }
+});Object.assign(window.LOGO_TWEAKS, {
+  "me/dnp":   { erase: [[0, 0, 0.22, 0.28]], mode: "asis" },
+  "si/demokrati": { crop: [0.76, 0, 0.24, 1], mode: "white", pad: true }   // the symbol (the D is too far from it to keep both legible)
+});
+// ---- Review notes, round 4 ----
+Object.assign(window.LOGO_TWEAKS, {
+  "gl/ia":    { crop: [0.18, 0.08, 0.66, 0.84], mode: "whiteonly" },
+  "is/v":     { crop: [0.2, 0, 0.6, 0.8], mode: "white", pad: true },
+  "ie/lab":   { crop: [0.03, 0.22, 0.94, 0.6], mode: "whiteonly", pad: true },
+  "ie/ii":    { mode: "white" },
+  "ie/pbp":   { crop: [0, 0, 0.37, 1], mode: "white" },
+  "gb/pbp":   { crop: [0, 0, 0.37, 1], mode: "white" },
+  "ie/aontu": { crop: [0.75, 0, 0.25, 0.78], mode: "white" },
+  "gb/dup":   { crop: [0, 0, 0.45, 0.43], mode: "white", pad: true },
+  "gb/uup":   { crop: [0, 0.1, 0.45, 0.82], mode: "asis" },
+  "gb/tuv":   { protect: [[0, 0.15, 0.4, 0.33]], mode: "knockout" },
+  "gb/plaid": { crop: [0, 0, 0.2, 1], mode: "asis", pad: true },
+  "gb/green": { crop: [0, 0, 0.25, 1], mode: "white", pad: true },
+  "gb/wpb":   { crop: [0, 0, 0.2, 1], mode: "asis", pad: true },
+  "pt/psd":   { crop: [0, 0, 0.31, 0.95], mode: "asis", pad: true },
+  "pt/chega": { crop: [0.03, 0.1, 0.94, 0.75], mode: "white" },
+  "pt/ps":    { crop: [0.1, 0.15, 0.33, 0.7], mode: "white" },
+  "pt/il":    { crop: [0, 0, 0.11, 1], mode: "knockout", pad: true },
+  "pt/pcp":   { crop: [0, 0, 0.24, 1], mode: "white" },
+  "pt/cds":   { crop: [0.03, 0.04, 0.94, 0.73], mode: "white", erase: [[0, 0, 0.04, 1], [0.96, 0, 0.04, 1]] },
+  "pt/adn":   { crop: [0.03, 0.05, 0.66, 0.68], mode: "asis" },
+  "gi/gsd":   { crop: [0, 0, 0.26, 0.78], mode: "asis" },
+  "es/do":    { crop: [0.18, 0.28, 0.64, 0.42], mode: "asis" },
+  "es/pnv":   { crop: [0, 0, 0.6, 0.62], mode: "asis", pad: true },
+  "es/cup":   { mode: "box" },
+  "fr/rn":    { crop: [0, 0, 0.285, 1], mode: "knockout", pad: true },
+  "fr/lfi":   { crop: [0, 0, 0.28, 1], mode: "white", pad: true },
+  "fr/hor":   { crop: [0, 0, 0.53, 1], pad: true },
+  "fr/rec":   { crop: [0, 0, 1, 0.82] },
+  "lu/dp":    { crop: [0, 0, 0.72, 0.61], pad: true, ink: "#000000" },
+  "lu/piraten": { crop: [0.18, 0, 0.64, 0.66], mode: "white", pad: true },
+  "it/pd":    { crop: [0, 0.07, 1, 0.63] },
+  "it/fi":    { mode: "whiteonly", erase: [[0, 0, 0.03, 1], [0.97, 0, 0.03, 1]] },
+  "ch/svp":   { crop: [0, 0, 1, 0.88], erase: [[0.55, 0, 0.45, 0.3]] },
+  "ch/fdp":   { crop: [0, 0, 1, 0.38] },
+  "ch/gps":   { crop: [0, 0, 0.8, 0.58], mode: "white", pad: true },
+  "de/bsw":   { keepDark: true },
+  "de/fdp":   { mode: "asis" },
+  "dk/v":     { crop: [0, 0, 0.22, 1], mode: "white", pad: true },
+  "dk/i":     { crop: [0.32, 0, 0.33, 1], mode: "white", pad: true, erase: [[0.93, 0, 0.07, 1]] },
+  "dk/æ":     { crop: [0.68, 0, 0.17, 0.48], mode: "original", pad: true },
+  "no/sp":    { crop: [0.3, 0, 0.62, 0.74], mode: "white", pad: true },
+  "no/r":     { crop: [0.2, 0, 0.8, 0.68], mode: "white", pad: true },
+  "no/mdg":   { mode: "whiteonly" },
+  "se/sd":    { crop: [0, 0, 0.47, 1], mode: "asis", pad: true },
+  "se/orebro": { crop: [0, 0, 1, 0.85], mode: "white", pad: true },
+  "ee/ekre":  { crop: [0.26, 0.23, 0.48, 0.54], mode: "white" },
+  "lv/jv":    { crop: [0, 0, 1, 0.3], mode: "asis" },
+  "lv/na":    { crop: [0, 0.07, 1, 0.75], mode: "white", scale: 1.4 },
+  "lv/as":    { crop: [0, 0, 0.3, 1], mode: "asis", pad: true },
+  "lt/awpl":  { crop: [0.1, 0.1, 0.8, 0.8], mode: "white", pad: true },
+  "si/resnica": { crop: [0, 0, 1, 0.56] },
+  "si/demokrati": { crop: [0.73, 0, 0.27, 1], mode: "white", pad: true },
+  "hu/mihazank": { crop: [0.15, 0, 0.75, 0.78], mode: "white", pad: true },
+  "hu/mkkp":  { mode: "white" },
+  "cz/pirati": { crop: [0, 0, 0.3, 1], mode: "white", pad: true },
+  "sk/sas":   { crop: [0.1, 0.2, 0.8, 0.5], mode: "asis", pad: true },
+  "sk/demokrati": { crop: [0.16, 0, 0.7, 0.78], mode: "asis", pad: true },
+  "pl/uc":    { crop: [0, 0, 1, 0.86], mode: "white", pad: true },
+  "by/kpb":   { mode: "asis" },
+  "by/rptc":  { mode: "asis" },
+  "ua/bat":   { crop: [0, 0, 0.19, 1], mode: "white", pad: true },
+  "ua/zm":    { crop: [0, 0, 1, 0.8], mode: "asis" },
+  "ro/pace":  { crop: [0, 0.27, 1, 0.38], mode: "white", pad: true },
+  "ro/psdu":  { crop: [0, 0, 1, 0.93], mode: "white", pad: true },
+  "ba/sda":   { mode: "knockout", pad: true },
+  "ba/nip":   { crop: [0, 0, 0.32, 1], mode: "white", pad: true },
+  "ba/df":    { crop: [0.05, 0.2, 0.9, 0.78], mode: "white", pad: true },
+  "rs/sns":   { crop: [0, 0, 0.56, 1], mode: "asis", pad: true },
+  "rs/zlf":   { crop: [0, 0, 0.42, 1], mode: "white", pad: true },
+  "rs/kp":    { mode: "asis" },
+  "rs/srce":  { crop: [0, 0, 0.41, 1], mode: "white", pad: true },
+  "me/pes":   { mode: "asis" },
+  "me/dnp":   { erase: [[0, 0, 0.22, 0.28]], mode: "white" },
+  "me/dcg":   { crop: [0, 0, 0.5, 0.68], mode: "white", pad: true },
+  "me/bs":    { crop: [0, 0, 0.3, 1], mode: "white", pad: true },
+  "al/pl":    { mode: "knockout" },
+  "mk/levica": { crop: [0, 0, 0.42, 1], mode: "white", pad: true },
+  "bg/pp":    { crop: [0, 0, 0.21, 1], mode: "asis" },
+  "bg/db":    { crop: [0, 0, 0.22, 1], mode: "white" },
+  "bg/vaz":   { crop: [0.08, 0, 0.78, 0.9], mode: "white", pad: true },
+  "bg/bsp":   { crop: [0, 0, 1, 0.75], mode: "white" },
+  "bg/itn":   { mode: "knockout", noDominant: true },
+  "bg/mech":  { mode: "asis" },
+  "bg/velichie": { crop: [0.15, 0, 0.7, 0.9], mode: "white", pad: true },
+  "tr/dem":   { crop: [0.08, 0.03, 0.84, 0.66], mode: "white" },
+  "cy/diko":  { mode: "asis" },
+  "cy/dd":    { crop: [0, 0, 0.24, 1], mode: "white", pad: true },
+  "cy/greens": { crop: [0, 0, 0.21, 1], mode: "asis", pad: true },
+  "cy/tdp":   { mode: "asis" },
+  "am/arf":   { crop: [0.1, 0.02, 0.8, 0.96], mode: "asis", pad: true },
+  "az/arf":   { mapFrom: "am/arf", crop: [0.1, 0.02, 0.8, 0.96], mode: "asis", pad: true },
+  "am/bha":   { crop: [0, 0, 1, 0.72], mode: "asis", pad: true },
+  "az/fm":    { mode: "asis" },
+  "az/um":    { crop: [0, 0, 0.57, 1], mode: "asis", pad: true },
+  "az/just":  { mode: "asis" },
+  "ge/sg":    { mode: "knockout" },
+  "ge/gfg":   { mode: "asis" },
+  "ge/nykhas": { mode: "asis" },
+  "kz/akzhol": { crop: [0, 0, 0.5, 1], mode: "white", pad: true },
+  "kz/nsdp":  { mode: "asis" }
+});Object.assign(window.LOGO_TWEAKS, { "mt/adpd": { logoFile: "AD+PD logo.svg", mode: "original" } });
+
+// ---- Review notes, round 4 (fix-ups after review) ----
+Object.assign(window.LOGO_TWEAKS, {
+  "it/pd":    { crop: [0, 0.07, 1, 0.63], mode: "knockout" },
+  "dk/v":     { crop: [0, 0, 0.205, 1], mode: "white", pad: true },
+  "no/mdg":   { mode: "box" },
+  "no/r":     { crop: [0.2, 0, 0.8, 0.6], mode: "white", pad: true },
+  "no/sp":    { crop: [0.27, 0, 0.66, 0.74], mode: "white", pad: true },
+  "ch/svp":   { crop: [0, 0, 1, 0.88], erase: [[0.5, 0, 0.5, 0.42]] },
+  "pl/uc":    { crop: [0, 0, 1, 0.8], mode: "white", pad: true },
+  "sk/sas":   { crop: [0.1, 0.2, 0.8, 0.42], mode: "asis", pad: true },
+  "hu/mihazank": { crop: [0.15, 0, 0.75, 0.7], mode: "white", pad: true },
+  "hr/drito": { mode: "white", ink: "#1A1A1A" },
+  "hr/nps":   { mode: "knockout" },
+  "cy/greens": { crop: [0, 0, 0.19, 1], mode: "asis", pad: true },
+  "bg/vaz":   { crop: [0.08, 0, 0.78, 0.8], mode: "white", pad: true },
+  "bg/velichie": { crop: [0.15, 0.08, 0.7, 0.82], mode: "white", pad: true },
+  "ro/pace":  { crop: [0, 0.27, 1, 0.45], mode: "white", pad: true },
+  "ro/psdu":  { mode: "white", pad: true },
+  "md/psde":  { mode: "knockout" },
+  "rs/sns":   { crop: [0, 0, 0.58, 1], mode: "asis", pad: true },
+  "me/dcg":   { crop: [0, 0, 0.5, 0.62], mode: "white", pad: true },
+  "mk/spm":   { mode: "white", ink: "#B5121B" },
+  "mk/levica": { crop: [0, 0, 0.4, 1], mode: "white", pad: true },
+  "az/um":    { crop: [0, 0, 0.5, 1], mode: "asis", pad: true },
+  "az/just":  { mode: "knockout" },
+  "kz/akzhol": { crop: [0, 0, 0.4, 1], mode: "white", pad: true }
+});Object.assign(window.LOGO_TWEAKS, {
+  "it/pd":    { crop: [0, 0.07, 1, 0.63] },
+  "hr/drito": { mode: "auto" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "it/pd":    { crop: [0, 0, 1, 0.7] },
+  "pt/psd":   { crop: [0, 0, 0.31, 1], mode: "asis", pad: true },
+  "pt/adn":   { crop: [0.03, 0.05, 0.66, 0.68], mode: "white" },
+  "gb/wpb":   { crop: [0, 0, 0.19, 1], mode: "asis", pad: true },
+  "dk/v":     { crop: [0, 0, 0.185, 1], mode: "white", pad: true },
+  "dk/i":     { crop: [0.32, 0, 0.33, 1], mode: "white", pad: true, erase: [[0.9, 0, 0.1, 1]] },
+  "no/sp":    { crop: [0.22, 0, 0.7, 0.74], mode: "white", pad: true },
+  "hr/drito": { mode: "white" },
+  "hu/mihazank": { crop: [0.15, 0, 0.75, 0.78], mode: "white", pad: true, erase: [[0, 0.88, 1, 0.12]] },
+  "me/dcg":   { crop: [0, 0, 0.5, 0.6], mode: "white", pad: true },
+  "kz/akzhol": { crop: [0, 0, 0.42, 1], mode: "white", pad: true },
+  "ro/psdu":  { mode: "white", pad: true },
+  "az/um":    { crop: [0, 0, 0.6, 1], mode: "asis", pad: true, erase: [[0.95, 0.3, 0.05, 0.7]] }
+});Object.assign(window.LOGO_TWEAKS, { "hr/drito": { mode: "asis" }, "it/pd": { crop: [0, 0, 1, 0.7], mode: "asis" } });
+
+// ---- Your logo files (old crops removed). Tiles are shown as you made them. ----
+Object.assign(window.LOGO_TWEAKS, {
+ "gb/your": {},
+ "gb/ia": {
+  "mode": "asis"
+ },
+ "gb/dup": {},
+ "pt/chega": {},
+ "pt/ps": {
+  "mode": "asis"
+ },
+ "pt/adn": {
+  "mode": "asis"
+ },
+ "pt/psd": {
+  "mode": "asis"
+ },
+ "es/do": {
+  "mode": "asis"
+ },
+ "fr/rn": {
+  "mode": "asis"
+ },
+ "fr/hor": {
+  "mode": "asis"
+ },
+ "fr/udi": {},
+ "be/trump": {},
+ "it/m5s": {},
+ "it/lega": {},
+ "it/scn": {},
+ "it/fi": {},
+ "it/iv": {},
+ "it/nm": {},
+ "sm/psd": {},
+ "sm/ar": {},
+ "sm/dml": {},
+ "ch/svp": {
+  "mode": "asis"
+ },
+ "ch/gps": {},
+ "lu/dp": {
+  "mode": "asis"
+ },
+ "lv/jv": {},
+ "lt/awpl": {
+  "mode": "asis"
+ },
+ "si/demokrati": {},
+ "sk/republika": {},
+ "ro/pnl": {},
+ "ro/udmr": {
+  "mode": "asis"
+ },
+ "ro/pace": {
+  "mode": "asis"
+ },
+ "ba/sda": {},
+ "ba/df": {
+  "mode": "asis"
+ },
+ "rs/sns": {},
+ "rs/kp": {},
+ "rs/ds": {},
+ "me/pes": {},
+ "me/dnp": {},
+ "me/dcg": {},
+ "me/snp": {},
+ "al/pl": {
+  "mode": "asis"
+ },
+ "bg/pp": {
+  "mode": "asis"
+ },
+ "bg/vaz": {},
+ "bg/itn": {
+  "mode": "asis"
+ },
+ "tr/dem": {
+  "mode": "asis"
+ },
+ "am/arf": {},
+ "am/bha": {},
+ "am/strong": {},
+ "az/um": {},
+ "ge/unm": {},
+ "ru/kprf": {},
+ "kz/akzhol": {},
+ "kz/nsdp": {},
+ "pl/onrp": {},
+ "pl/wid": {},
+ "hr/domino": {},
+ "ee/koos": {},
+ "lv/mmn": {
+  "mode": "asis"
+ },
+ "lt/plt": {
+  "mode": "asis"
+ },
+ "gr/oakke": {},
+ "cy/kekk": {
+  "mode": "asis"
+ },
+ "bg/pb": {},
+ "bg/sds": {},
+ "bg/siyanie": {},
+ "md/pacc": {},
+ "md/pvm": {},
+ "md/pcp": {
+  "mode": "asis"
+ },
+ "rs/rp": {},
+ "rs/rsr": {},
+ "rs/studlist": {},
+ "rs/nls": {},
+ "rs/pdd": {},
+ "rs/eu": {},
+ "ba/gs": {},
+ "ba/pda": {},
+ "ba/bhz": {},
+ "me/ash": {},
+ "mk/tdp": {},
+ "ua/dovira": {},
+ "ua/uoh": {},
+ "ua/nk": {},
+ "ru/frl": {},
+ "ge/unityso": {},
+ "am/ctl": {},
+ "am/republic": {},
+ "am/newpower": {},
+ "az/ralt": {
+  "mode": "asis"
+ },
+ "az/dmp": {},
+ "az/nr": {
+  "mode": "asis"
+ }
+});
+Object.assign(window.LOGO_TWEAKS, {
+  "be/trump": { mode: "whitecontent" },
+  "it/fi": { mode: "asis" }, "it/lega": { mode: "asis" }, "it/iv": { mode: "asis" },
+  "it/scn": { mode: "asis" }, "it/m5s": { mode: "asis" },
+  "gb/dup": { mode: "asis" }, "lv/jv": { mode: "asis" },
+  "rs/ds": { mode: "asis" }, "rs/rsr": { mode: "asis" },
+  "me/dnp": { mode: "asis" }, "me/pes": { mode: "asis" },
+  "ru/frl": { mode: "asis" }, "ba/pda": { mode: "asis" },
+  "tr/dem": { mode: "whiteonly" }, "am/republic": { mode: "whiteonly" }
+});Object.assign(window.LOGO_TWEAKS, { "tr/dem": { mode: "raw" }, "me/dnp": { mode: "raw" }, "be/trump": { mode: "raw" }, "ge/unityso": { mode: "raw" }, "am/republic": { mode: "whiteonly", ink: "#FFFFFF" } });
+Object.assign(window.LOGO_TWEAKS, { "tr/dem": { mode: "box" }, "me/dnp": { mode: "box", pad: true } });
+Object.assign(window.LOGO_TWEAKS, {
+  "nl/pro": { logoFile: "Progressief Nederland Logo Staand.svg", crop: [0.3, 0.1, 0.42, 0.48], mode: "original" },
+  "xk/vv":  { crop: [0, 0.45, 1, 0.55], mode: "white" }
+});Object.assign(window.LOGO_TWEAKS, {
+  "nl/pro": { logoFile: "Progressief Nederland Logo Staand.svg", crop: [0.33, 0.04, 0.36, 0.52], mode: "original" },
+  "ge/aruaa": { crop: [0, 0, 1, 0.75], mode: "white" },
+  "lt/lrp": { mode: "asis" },
+  "lt/lzp": { mode: "box" }
+});Object.assign(window.LOGO_TWEAKS, { "lt/lzp": { mode: "whiteonly", pad: true } });
+Object.assign(window.LOGO_TWEAKS, { "cy/ykp": { mode: "raw" }, "cz/socdem": { crop: [0, 0, 1, 0.53], mode: "whiteonly" }, "md/pevm": { mode: "asis" }, "it/piueuropa": { mode: "asis" } });
+Object.assign(window.LOGO_TWEAKS, { "mc/primo": { mode: "white" }, "mc/horizon": { mode: "white" }, "mc/um": { mode: "white" }, "mc/nim": { mode: "asis" }, "sm/ps": { crop: [0, 0.15, 0.62, 0.85], mode: "asis" }, "al/psd": { mode: "asis" }, "mt/imperium": { mode: "asis" } });
+Object.assign(window.LOGO_TWEAKS, { "sm/ps": { mode: "asis" }, "al/psd": { mode: "white" } });
+Object.assign(window.LOGO_TWEAKS, { "pl/rplus": { mode: "asis" }, "ua/plp": { mode: "asis" }, "ee/vasakliit": { mode: "box" }, "ro/pmp": { mode: "asis" }, "ro/ema": { mode: "asis" }, "ro/pncr": { mode: "asis" }, "ro/proro": { mode: "asis" } });
+Object.assign(window.LOGO_TWEAKS, { "ro/pmp": { mode: "white" }, "ro/pncr": { mode: "white" }, "ro/proro": { mode: "white" } });
+
+// ---- 16 Oct: your logo files, shown as you made them (no recolouring) ----
+Object.assign(window.LOGO_TWEAKS, {
+ "sm/psd": {
+  "mode": "asis"
+ },
+ "sm/dml": {
+  "mode": "asis"
+ },
+ "tr/emep": {
+  "mode": "asis"
+ },
+ "je/pf": {
+  "mode": "asis"
+ },
+ "je/vj": {
+  "mode": "asis"
+ },
+ "es/fa": {
+  "mode": "asis"
+ },
+ "pt/psd": {
+  "mode": "asis"
+ },
+ "pt/ps": {
+  "mode": "asis"
+ },
+ "pt/adn": {
+  "mode": "asis"
+ },
+ "ad/sdp": {
+  "mode": "asis"
+ },
+ "ad/cc": {
+  "mode": "asis"
+ },
+ "ad/acc": {
+  "mode": "asis"
+ },
+ "it/svp": {
+  "mode": "asis"
+ },
+ "ch/svp": {
+  "mode": "asis"
+ },
+ "de/bsw": {
+  "mode": "asis"
+ },
+ "de/tierschutz": {
+  "mode": "asis"
+ },
+ "de/bd": {
+  "mode": "asis"
+ },
+ "lu/piraten": {
+  "mode": "asis"
+ },
+ "lu/kpl": {
+  "mode": "asis"
+ },
+ "be/vooru": {
+  "mode": "asis"
+ },
+ "be/collcit": {
+  "mode": "asis"
+ },
+ "be/bub": {
+  "mode": "asis"
+ },
+ "be/uf": {
+  "mode": "asis"
+ },
+ "be/vivapal": {
+  "mode": "asis"
+ },
+ "nl/bvnl": {
+  "mode": "asis"
+ },
+ "lu/dp": {
+  "mode": "asis"
+ },
+ "be/tfa": {
+  "mode": "asis"
+ },
+ "dk/v": {
+  "mode": "asis"
+ },
+ "no/sp": {
+  "mode": "asis"
+ },
+ "no/r": {
+  "mode": "asis"
+ },
+ "no/mdg": {
+  "mode": "asis"
+ },
+ "no/pp": {
+  "mode": "asis"
+ },
+ "no/nd": {
+  "mode": "asis"
+ },
+ "no/gp": {
+  "mode": "asis"
+ },
+ "se/kd": {
+  "mode": "asis"
+ },
+ "se/orebro": {
+  "mode": "asis"
+ },
+ "fi/vas": {
+  "mode": "asis"
+ },
+ "fi/vl": {
+  "mode": "asis"
+ },
+ "lv/jv": {
+  "mode": "asis"
+ },
+ "lv/as": {
+  "mode": "asis"
+ },
+ "lv/prog": {
+  "mode": "asis"
+ },
+ "lv/suv": {
+  "mode": "asis"
+ },
+ "lv/mmn": {
+  "mode": "asis"
+ },
+ "lv/saskana": {
+  "mode": "asis"
+ },
+ "lv/ajl": {
+  "mode": "asis"
+ },
+ "lv/ulsl": {
+  "mode": "asis"
+ },
+ "lt/lp": {
+  "mode": "asis"
+ },
+ "lt/awpl": {
+  "mode": "asis"
+ },
+ "lt/nacs": {
+  "mode": "asis"
+ },
+ "lt/tts": {
+  "mode": "asis"
+ },
+ "lt/llp": {
+  "mode": "asis"
+ },
+ "sk/sas": {
+  "mode": "asis"
+ },
+ "hu/mihazank": {
+  "mode": "asis"
+ },
+ "md/pcp": {
+  "mode": "asis"
+ },
+ "md/psde": {
+  "mode": "asis"
+ },
+ "ro/psd": {
+  "mode": "asis"
+ },
+ "ro/pnl": {
+  "mode": "asis"
+ },
+ "sm/pdcs": {
+  "mode": "asis"
+ },
+ "hr/dp": {
+  "mode": "asis"
+ },
+ "ba/sda": {
+  "mode": "asis"
+ },
+ "rs/sdas": {
+  "mode": "asis"
+ },
+ "ba/df": {
+  "mode": "asis"
+ },
+ "rs/kp": {
+  "mode": "asis"
+ },
+ "rs/pups": {
+  "mode": "asis"
+ },
+ "me/ucg": {
+  "mode": "asis"
+ },
+ "me/civis": {
+  "mode": "asis"
+ },
+ "me/forca": {
+  "mode": "asis"
+ },
+ "me/sd": {
+  "mode": "asis"
+ },
+ "me/hgi": {
+  "mode": "asis"
+ },
+ "al/pdiu": {
+  "mode": "asis"
+ },
+ "al/bashke": {
+  "mode": "asis"
+ },
+ "al/pl": {
+  "mode": "asis"
+ },
+ "mk/levica": {
+  "mode": "asis"
+ },
+ "mk/znam": {
+  "mode": "asis"
+ },
+ "mk/spm": {
+  "mode": "asis"
+ },
+ "bg/db": {
+  "mode": "asis"
+ },
+ "bg/aps": {
+  "mode": "asis"
+ },
+ "bg/itn": {
+  "mode": "asis"
+ },
+ "bg/velichie": {
+  "mode": "asis"
+ },
+ "bg/pb": {
+  "mode": "asis"
+ },
+ "cy/greens": {
+  "mode": "asis"
+ },
+ "cy/ykp": {
+  "mode": "asis"
+ },
+ "am/republic": {
+  "mode": "asis"
+ },
+ "am/rpa": {
+  "mode": "asis"
+ },
+ "am/wings": {
+  "mode": "asis"
+ },
+ "am/merit": {
+  "mode": "asis"
+ },
+ "am/epa": {
+  "mode": "asis"
+ },
+ "am/bright": {
+  "mode": "asis"
+ },
+ "am/ndp": {
+  "mode": "asis"
+ },
+ "am/sasna": {
+  "mode": "asis"
+ },
+ "az/nr": {
+  "mode": "asis"
+ },
+ "az/uap": {
+  "mode": "asis"
+ },
+ "az/vatan": {
+  "mode": "asis"
+ },
+ "ru/kprf": {
+  "mode": "asis"
+ }
+});
+
+Object.assign(window.LOGO_TWEAKS, { "be/collcit": { mode: "raw" }, "mk/levica": { mode: "raw" } });
+
+Object.assign(window.LOGO_TWEAKS, { "no/sp": { mode: "asis" }, "tr/yeni": { mode: "asis" }, "am/anc": { mode: "asis" } });
+
+// ---- 16 Oct (2): your logo files, shown as you made them ----
+Object.assign(window.LOGO_TWEAKS, {
+ "be/trump": {
+  "mode": "raw",
+  "scale": 1.4
+ },
+ "ch/pda": {
+  "mode": "asis"
+ },
+ "ch/lega": {
+  "mode": "asis"
+ },
+ "sm/rete": {
+  "mode": "asis"
+ },
+ "li/du": {
+  "mode": "asis"
+ },
+ "li/mim": {
+  "mode": "asis"
+ },
+ "sk/kss": {
+  "mode": "asis"
+ },
+ "sk/pirati": {
+  "mode": "asis"
+ },
+ "hr/hns": {
+  "mode": "asis"
+ },
+ "hr/hsu": {
+  "mode": "asis"
+ },
+ "hr/nps": {
+  "mode": "asis"
+ },
+ "hr/glas": {
+  "mode": "asis"
+ },
+ "hr/hs": {
+  "mode": "asis"
+ },
+ "hr/dosip": {
+  "mode": "asis"
+ },
+ "hr/domino": {
+  "mode": "asis"
+ },
+ "hr/rf": {
+  "mode": "asis"
+ },
+ "hr/buz": {
+  "mode": "asis"
+ },
+ "hr/pernar": {
+  "mode": "asis"
+ },
+ "hr/kalisara": {
+  "mode": "asis"
+ },
+ "hr/bz": {
+  "mode": "asis"
+ },
+ "hr/republika": {
+  "mode": "asis"
+ },
+ "ba/sda": {
+  "mode": "asis"
+ },
+ "rs/sdas": {
+  "mode": "asis"
+ },
+ "ba/demos": {
+  "mode": "asis"
+ },
+ "ba/us": {
+  "mode": "asis"
+ },
+ "ba/zpr": {
+  "mode": "asis"
+ },
+ "ba/bhi": {
+  "mode": "asis"
+ },
+ "ba/sbih": {
+  "mode": "asis"
+ },
+ "ba/sdbih": {
+  "mode": "asis"
+ },
+ "ba/hdz1990": {
+  "mode": "asis"
+ },
+ "ba/hds": {
+  "mode": "asis"
+ },
+ "ba/hnp": {
+  "mode": "asis"
+ },
+ "ba/zng": {
+  "mode": "asis"
+ },
+ "sk/demokrati": {
+  "mode": "asis"
+ },
+ "pl/nn": {
+  "mode": "asis"
+ },
+ "pl/rn": {
+  "mode": "asis"
+ },
+ "cy/by": {
+  "mode": "asis"
+ },
+ "az/edalet": {
+  "mode": "asis"
+ },
+ "ge/kpra": {
+  "mode": "asis"
+ },
+ "ru/navalny": {
+  "mode": "asis"
+ },
+ "ru/boak": {
+  "mode": "asis"
+ }
+});
+
+Object.assign(window.LOGO_TWEAKS, { "ba/boss": { mode: "asis" } });
+
+Object.assign(window.LOGO_TWEAKS, { "ba/boss": { mode: "asis" }, "be/collcit": { mode: "asis" } });
+
+// ---- 17 Oct: your logo files, shown as you made them ----
+Object.assign(window.LOGO_TWEAKS, {
+ "rs/uss": {
+  "mode": "asis"
+ },
+ "cy/akel": {
+  "mode": "asis"
+ },
+ "be/trump": {
+  "mode": "raw",
+  "scale": 1.8
+ },
+ "sk/republika": {
+  "scale": 1.4
+ },
+ "gb/aontu": {
+  "crop": [
+   0.75,
+   0,
+   0.25,
+   0.78
+  ],
+  "mode": "white"
+ },
+ "fo/e": {
+  "mode": "asis"
+ },
+ "fo/f": {
+  "mode": "asis"
+ },
+ "fo/d": {
+  "mode": "asis"
+ },
+ "ie/ifp": {
+  "mode": "asis"
+ },
+ "ie/na": {
+  "mode": "asis"
+ },
+ "ie/np": {
+  "mode": "asis"
+ },
+ "gb/gpni": {
+  "mode": "asis"
+ },
+ "gb/pup": {
+  "mode": "asis"
+ },
+ "gb/tuv": {
+  "mode": "asis"
+ },
+ "gb/als": {
+  "mode": "asis"
+ },
+ "gb/sov": {
+  "mode": "asis"
+ },
+ "gb/igv": {
+  "mode": "asis"
+ },
+ "gb/sfp": {
+  "mode": "asis"
+ },
+ "gb/isp": {
+  "mode": "asis"
+ },
+ "gb/ssp": {
+  "mode": "asis"
+ },
+ "im/mlp": {
+  "mode": "asis"
+ },
+ "gb/wlab": {
+  "mode": "asis"
+ },
+ "gb/heritage": {
+  "mode": "asis"
+ },
+ "gb/propel": {
+  "mode": "asis"
+ },
+ "gb/gwlad": {
+  "mode": "asis"
+ },
+ "gb/ia": {
+  "mode": "asis"
+ },
+ "gb/lab": {
+  "mode": "asis"
+ },
+ "es/drago": {
+  "mode": "asis"
+ },
+ "es/ugc": {
+  "mode": "asis"
+ },
+ "es/pnc": {
+  "mode": "asis"
+ },
+ "es/ahora": {
+  "mode": "asis"
+ },
+ "pt/rir": {
+  "mode": "asis"
+ },
+ "pt/volt": {
+  "mode": "asis"
+ },
+ "pt/pctp": {
+  "mode": "asis"
+ },
+ "pt/nd": {
+  "mode": "asis"
+ },
+ "gi/gsd": {
+  "mode": "asis"
+ },
+ "gi/lpg": {
+  "mode": "asis"
+ },
+ "es/fo": {
+  "mode": "asis"
+ },
+ "es/ev": {
+  "mode": "asis"
+ },
+ "es/rc": {
+  "mode": "asis"
+ },
+ "es/pumj": {
+  "mode": "asis"
+ },
+ "es/pcte": {
+  "mode": "asis"
+ },
+ "es/do": {
+  "mode": "asis"
+ },
+ "es/pnv": {
+  "mode": "asis"
+ },
+ "fr/rn": {
+  "mode": "asis"
+ },
+ "fr/hor": {
+  "mode": "asis"
+ },
+ "it/nm": {
+  "mode": "asis"
+ },
+ "it/pd": {
+  "mode": "asis"
+ },
+ "it/fn": {
+  "mode": "asis"
+ },
+ "it/cd": {
+  "mode": "asis"
+ },
+ "it/pld": {
+  "mode": "asis"
+ },
+ "it/ci": {
+  "mode": "asis"
+ },
+ "it/ora": {
+  "mode": "asis"
+ },
+ "it/pap": {
+  "mode": "asis"
+ },
+ "at/lmp": {
+  "mode": "asis"
+ },
+ "at/gaza": {
+  "mode": "asis"
+ },
+ "de/bp": {
+  "mode": "asis"
+ },
+ "de/basis": {
+  "mode": "asis"
+ },
+ "de/todenhofer": {
+  "mode": "asis"
+ },
+ "de/mlpd": {
+  "mode": "asis"
+ },
+ "lu/konservativ": {
+  "mode": "asis"
+ },
+ "lu/liberte": {
+  "mode": "asis"
+ },
+ "lu/volt": {
+  "mode": "asis"
+ },
+ "be/pvdanl": {
+  "mode": "asis"
+ },
+ "be/bbb": {
+  "mode": "asis"
+ },
+ "be/pvdabru": {
+  "mode": "asis"
+ },
+ "be/dieranimal": {
+  "mode": "asis"
+ },
+ "be/volt": {
+  "mode": "asis"
+ },
+ "no/inp": {
+  "mode": "asis"
+ },
+ "no/k": {
+  "mode": "asis"
+ },
+ "no/for": {
+  "mode": "asis"
+ },
+ "ax/hi": {
+  "mode": "asis"
+ },
+ "fi/liber": {
+  "mode": "asis"
+ },
+ "fi/vkk": {
+  "mode": "asis"
+ },
+ "pl/bs": {
+  "mode": "asis"
+ },
+ "pl/pjj": {
+  "mode": "asis"
+ },
+ "cz/nc": {
+  "mode": "asis"
+ },
+ "cz/pro": {
+  "mode": "asis"
+ },
+ "ax/c": {
+  "mode": "asis"
+ },
+ "ax/ob": {
+  "mode": "asis"
+ },
+ "pl/konf": {
+  "mode": "asis"
+ },
+ "pl/zieloni": {
+  "mode": "asis"
+ },
+ "pl/cdp": {
+  "mode": "asis"
+ },
+ "cz/auto": {
+  "mode": "asis"
+ },
+ "ua/zm": {
+  "mode": "asis"
+ },
+ "ua/svoboda": {
+  "mode": "asis"
+ },
+ "md/obnovlenie": {
+  "mode": "asis"
+ },
+ "ua/dovira": {
+  "mode": "asis"
+ },
+ "ua/sic": {
+  "mode": "asis"
+ },
+ "ua/usg": {
+  "mode": "asis"
+ },
+ "ua/udar": {
+  "mode": "asis"
+ },
+ "ua/strong": {
+  "mode": "asis"
+ },
+ "ua/samopomich": {
+  "mode": "asis"
+ },
+ "ua/propozytsia": {
+  "mode": "asis"
+ },
+ "ua/pz": {
+  "mode": "asis"
+ },
+ "sk/smer": {
+  "mode": "asis"
+ },
+ "sk/sns": {
+  "mode": "asis"
+ },
+ "sk/patriot": {
+  "mode": "asis"
+ },
+ "sk/ku": {
+  "mode": "asis"
+ },
+ "sk/vidiecka": {
+  "mode": "asis"
+ },
+ "hu/kdnp": {
+  "mode": "asis"
+ },
+ "hr/most": {
+  "mode": "asis"
+ },
+ "ba/sds": {
+  "mode": "asis"
+ },
+ "rs/zs": {
+  "mode": "asis"
+ },
+ "rs/ps": {
+  "mode": "asis"
+ },
+ "rs/nada": {
+  "mode": "asis"
+ },
+ "rs/migin": {
+  "mode": "asis"
+ },
+ "rs/psg": {
+  "mode": "asis"
+ },
+ "me/dnp": {
+  "mode": "asis"
+ },
+ "xk/aak": {
+  "mode": "asis"
+ },
+ "mk/levica": {
+  "mode": "asis"
+ },
+ "mk/spm": {
+  "mode": "asis"
+ },
+ "mk/nsdp": {
+  "mode": "asis"
+ },
+ "mk/ldp": {
+  "mode": "asis"
+ },
+ "mk/ash": {
+  "mode": "asis"
+ },
+ "mt/pl": {
+  "mode": "asis"
+ },
+ "mt/pn": {
+  "mode": "asis"
+ },
+ "mt/ahwa": {
+  "mode": "asis"
+ },
+ "gr/kke": {
+  "mode": "asis"
+ },
+ "gr/paron": {
+  "mode": "asis"
+ },
+ "gr/patriotes": {
+  "mode": "asis"
+ },
+ "gr/pdy": {
+  "mode": "asis"
+ },
+ "gr/oikologoi": {
+  "mode": "asis"
+ },
+ "cy/diko": {
+  "mode": "asis"
+ },
+ "cy/alma": {
+  "mode": "asis"
+ },
+ "cy/kekk": {
+  "mode": "asis"
+ },
+ "cy/dipa": {
+  "mode": "asis"
+ },
+ "tr/dsp": {
+  "mode": "asis"
+ },
+ "tr/dem": {
+  "mode": "asis"
+ },
+ "tr/dbp": {
+  "mode": "asis"
+ },
+ "tr/dp": {
+  "mode": "asis"
+ },
+ "tr/bbp": {
+  "mode": "asis"
+ },
+ "tr/ap": {
+  "mode": "asis"
+ },
+ "tr/genc": {
+  "mode": "asis"
+ },
+ "tr/vatan": {
+  "mode": "asis"
+ },
+ "tr/millet": {
+  "mode": "asis"
+ },
+ "tr/tkp": {
+  "mode": "asis"
+ }
+});
+
+Object.assign(window.LOGO_TWEAKS, { "ua/udar": { mode: "raw" } });
+
+// ---- 19 Oct: your logo files ----
+Object.assign(window.LOGO_TWEAKS, {
+ "az/drp": {
+  "mode": "asis"
+ },
+ "am/ftr": {
+  "mode": "asis"
+ },
+ "am/npp": {
+  "mode": "asis"
+ },
+ "al/ead": {
+  "mode": "asis"
+ },
+ "al/hashtag": {
+  "mode": "asis"
+ },
+ "al/lzhk": {
+  "mode": "asis"
+ },
+ "ru/greens": {
+  "mode": "asis"
+ },
+ "ru/kr": {
+  "mode": "asis"
+ },
+ "ru/ppd": {
+  "mode": "asis"
+ },
+ "se/nyans": {
+  "mode": "asis"
+ },
+ "se/ambition": {
+  "mode": "asis"
+ },
+ "se/fv": {
+  "mode": "asis"
+ },
+ "se/enhet": {
+  "mode": "asis"
+ },
+ "de/dava": {
+  "mode": "asis"
+ }
+});
+
+// ---- 20 Oct: your logo files ----
+Object.assign(window.LOGO_TWEAKS, {
+ "ro/psrom": {
+  "mode": "asis"
+ },
+ "ro/pac": {
+  "mode": "asis"
+ },
+ "ro/per": {
+  "mode": "asis"
+ },
+ "ro/pv": {
+  "mode": "asis"
+ },
+ "ro/ria": {
+  "mode": "asis"
+ },
+ "ro/prm": {
+  "mode": "asis"
+ },
+ "bg/sb": {
+  "mode": "asis"
+ },
+ "bg/pz": {
+  "mode": "asis"
+ },
+ "gr/dimokrates": {
+  "mode": "asis"
+ },
+ "gr/kosmos": {
+  "mode": "asis"
+ },
+ "gr/deb": {
+  "mode": "asis"
+ },
+ "ro/pusl": {
+  "mode": "asis"
+ },
+ "hu/mr": {
+  "mode": "asis"
+ },
+ "hr/oip": {
+  "mode": "asis"
+ },
+ "at/dna": {
+  "mode": "asis"
+ },
+ "cz/svobodni": {
+  "mode": "asis"
+ },
+ "cz/anocr": {
+  "mode": "asis"
+ },
+ "pl/polexit": {
+  "mode": "asis"
+ },
+ "pl/nk": {
+  "mode": "asis"
+ },
+ "lt/lkdp": {
+  "mode": "asis"
+ },
+ "lt/lcp": {
+  "mode": "asis"
+ },
+ "se/pp": {
+  "mode": "asis"
+ },
+ "se/ms": {
+  "mode": "asis"
+ },
+ "de/piraten": {
+  "mode": "asis"
+ },
+ "de/tierschutzhier": {
+  "mode": "asis"
+ },
+ "it/ptd": {
+  "mode": "asis"
+ },
+ "fr/pa": {
+  "mode": "asis"
+ },
+ "fr/eac": {
+  "mode": "asis"
+ },
+ "fr/upr": {
+  "mode": "asis"
+ },
+ "fr/lp": {
+  "mode": "asis"
+ },
+ "fr/lo": {
+  "mode": "asis"
+ },
+ "lu/mdv": {
+  "mode": "asis"
+ },
+ "pt/erguete": {
+  "mode": "asis"
+ },
+ "si/desus": {
+  "mode": "asis"
+ },
+ "gb/ukip": {
+  "mode": "asis"
+ },
+ "gb/yorks": {
+  "mode": "asis"
+ },
+ "gb/inet": {
+  "mode": "asis"
+ },
+ "gb/rejoin": {
+  "mode": "asis"
+ },
+ "gb/reclaim": {
+  "mode": "asis"
+ },
+ "az/cpa": {
+  "mode": "asis"
+ },
+ "az/ap2": {
+  "mode": "asis"
+ },
+ "az/aum": {
+  "mode": "asis"
+ }
+});
+
+Object.assign(window.LOGO_TWEAKS, { "lt/lcp": { mode: "asis" } });
+
+// ---- 21 Oct: Canadian parties + Europe additions, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "ca/nlpc": {
+  "mode": "asis"
+ },
+ "ca/nllib": {
+  "mode": "asis"
+ },
+ "ca/nlndp": {
+  "mode": "asis"
+ },
+ "ca/nspc": {
+  "mode": "asis"
+ },
+ "ca/nsndp": {
+  "mode": "asis"
+ },
+ "ca/nslib": {
+  "mode": "asis"
+ },
+ "ca/nsgreen": {
+  "mode": "asis"
+ },
+ "ca/nblib": {
+  "mode": "asis"
+ },
+ "ca/nbpc": {
+  "mode": "asis"
+ },
+ "ca/nbgreen": {
+  "mode": "asis"
+ },
+ "ca/nbpa": {
+  "mode": "asis"
+ },
+ "ca/pepc": {
+  "mode": "asis"
+ },
+ "ca/pelib": {
+  "mode": "asis"
+ },
+ "ca/pegreen": {
+  "mode": "asis"
+ },
+ "ca/pendp": {
+  "mode": "asis"
+ },
+ "ca/peisland": {
+  "mode": "asis"
+ },
+ "ca/pq": {
+  "mode": "asis"
+ },
+ "ca/plq": {
+  "mode": "asis"
+ },
+ "ca/pcq": {
+  "mode": "asis"
+ },
+ "ca/qs": {
+  "mode": "asis"
+ },
+ "ca/caq": {
+  "mode": "asis"
+ },
+ "ca/pvq": {
+  "mode": "asis"
+ },
+ "ca/climat": {
+  "mode": "asis"
+ },
+ "ca/pcdq": {
+  "mode": "asis"
+ },
+ "ca/partinul": {
+  "mode": "asis"
+ },
+ "ca/onpc": {
+  "mode": "asis"
+ },
+ "ca/onndp": {
+  "mode": "asis"
+ },
+ "ca/onlib": {
+  "mode": "asis"
+ },
+ "ca/ongreen": {
+  "mode": "asis"
+ },
+ "ca/newblue": {
+  "mode": "asis"
+ },
+ "ca/onparty": {
+  "mode": "asis"
+ },
+ "ca/onlibert": {
+  "mode": "asis"
+ },
+ "ca/nota": {
+  "mode": "asis"
+ },
+ "ca/mbndp": {
+  "mode": "asis"
+ },
+ "ca/mbpc": {
+  "mode": "asis"
+ },
+ "ca/mblib": {
+  "mode": "asis"
+ },
+ "ca/keystone": {
+  "mode": "asis"
+ },
+ "ca/mbgreen": {
+  "mode": "asis"
+ },
+ "ca/mbcomm": {
+  "mode": "asis"
+ },
+ "ca/skparty": {
+  "mode": "asis"
+ },
+ "ca/skndp": {
+  "mode": "asis"
+ },
+ "ca/skunited": {
+  "mode": "asis"
+ },
+ "ca/skgreen": {
+  "mode": "asis"
+ },
+ "ca/skpc": {
+  "mode": "asis"
+ },
+ "ca/buffalo": {
+  "mode": "asis"
+ },
+ "ca/skprogress": {
+  "mode": "asis"
+ },
+ "ca/ucp": {
+  "mode": "asis"
+ },
+ "ca/abndp": {
+  "mode": "asis"
+ },
+ "ca/abtory": {
+  "mode": "asis"
+ },
+ "ca/abindep": {
+  "mode": "asis"
+ },
+ "ca/ablib": {
+  "mode": "asis"
+ },
+ "ca/wildrose": {
+  "mode": "asis"
+ },
+ "ca/bcndp": {
+  "mode": "asis"
+ },
+ "ca/bccon": {
+  "mode": "asis"
+ },
+ "ca/bcgreen": {
+  "mode": "asis"
+ },
+ "ca/onebc": {
+  "mode": "asis"
+ },
+ "ca/centrebc": {
+  "mode": "asis"
+ },
+ "ca/bcunited": {
+  "mode": "asis"
+ },
+ "ca/bclibert": {
+  "mode": "asis"
+ },
+ "ca/ytparty": {
+  "mode": "asis"
+ },
+ "ca/ytndp": {
+  "mode": "asis"
+ },
+ "ca/ytlib": {
+  "mode": "asis"
+ },
+ "ca/lpc": {
+  "mode": "asis"
+ },
+ "ca/cpc": {
+  "mode": "asis"
+ },
+ "ca/bq": {
+  "mode": "asis"
+ },
+ "ca/ndp": {
+  "mode": "asis"
+ },
+ "ca/gpc": {
+  "mode": "asis"
+ },
+ "ca/ppc": {
+  "mode": "asis"
+ },
+ "ca/chp": {
+  "mode": "asis"
+ },
+ "ca/rhino": {
+  "mode": "asis"
+ },
+ "ca/reforge": {
+  "mode": "asis"
+ },
+ "ca/lbpc": {
+  "mode": "asis"
+ },
+ "ca/mlpc": {
+  "mode": "asis"
+ },
+ "ca/cpcc": {
+  "mode": "asis"
+ },
+ "gl/qulleq": {
+  "mode": "asis"
+ },
+ "fr/ppld": {
+  "mode": "asis"
+ },
+ "fr/udmf": {
+  "mode": "asis"
+ },
+ "de/big": {
+  "mode": "asis"
+ },
+ "nl/nida": {
+  "mode": "asis"
+ }
+});
+
+Object.assign(window.LOGO_TWEAKS, { "ca/onlib": { mode: "raw" } });
+
+// ---- 21 Oct (2): US Democratic parties, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "us/dem": {
+  "mode": "asis"
+ },
+ "us/medem": {
+  "mode": "asis"
+ },
+ "us/nhdem": {
+  "mode": "asis"
+ },
+ "us/vtdem": {
+  "mode": "asis"
+ },
+ "us/madem": {
+  "mode": "asis"
+ },
+ "us/ridem": {
+  "mode": "asis"
+ },
+ "us/ctdem": {
+  "mode": "asis"
+ },
+ "us/nydem": {
+  "mode": "asis"
+ },
+ "us/njdem": {
+  "mode": "asis"
+ },
+ "us/padem": {
+  "mode": "asis"
+ },
+ "us/dedem": {
+  "mode": "asis"
+ },
+ "us/mddem": {
+  "mode": "asis"
+ },
+ "us/dcdem": {
+  "mode": "asis"
+ },
+ "us/wvdem": {
+  "mode": "asis"
+ },
+ "us/kydem": {
+  "mode": "asis"
+ },
+ "us/ohdem": {
+  "mode": "asis"
+ },
+ "us/indem": {
+  "mode": "asis"
+ },
+ "us/midem": {
+  "mode": "asis"
+ },
+ "us/ildem": {
+  "mode": "asis"
+ },
+ "us/widem": {
+  "mode": "asis"
+ },
+ "us/modem": {
+  "mode": "asis"
+ },
+ "us/iadem": {
+  "mode": "asis"
+ },
+ "us/dfl": {
+  "mode": "asis"
+ },
+ "us/nddnpl": {
+  "mode": "asis"
+ },
+ "us/sddem": {
+  "mode": "asis"
+ },
+ "us/nedem": {
+  "mode": "asis"
+ },
+ "us/ksdem": {
+  "mode": "asis"
+ },
+ "us/codem": {
+  "mode": "asis"
+ },
+ "us/nmdem": {
+  "mode": "asis"
+ },
+ "us/azdem": {
+  "mode": "asis"
+ },
+ "us/utdem": {
+  "mode": "asis"
+ },
+ "us/wydem": {
+  "mode": "asis"
+ },
+ "us/mtdem": {
+  "mode": "asis"
+ },
+ "us/iddem": {
+  "mode": "asis"
+ },
+ "us/nvdem": {
+  "mode": "asis"
+ },
+ "us/cadem": {
+  "mode": "asis"
+ },
+ "us/ordem": {
+  "mode": "asis"
+ },
+ "us/wadem": {
+  "mode": "asis"
+ },
+ "us/akdem": {
+  "mode": "asis"
+ },
+ "us/hidem": {
+  "mode": "asis"
+ },
+ "us/vadem": {
+  "mode": "asis"
+ },
+ "us/ncdem": {
+  "mode": "asis"
+ },
+ "us/scdem": {
+  "mode": "asis"
+ },
+ "us/gadem": {
+  "mode": "asis"
+ },
+ "us/fldem": {
+  "mode": "asis"
+ },
+ "vi/videm": {
+  "mode": "asis"
+ },
+ "us/aldem": {
+  "mode": "asis"
+ },
+ "us/tndem": {
+  "mode": "asis"
+ },
+ "us/msdem": {
+  "mode": "asis"
+ },
+ "us/ladem": {
+  "mode": "asis"
+ },
+ "us/ardem": {
+  "mode": "asis"
+ },
+ "us/okdem": {
+  "mode": "asis"
+ },
+ "us/txdem": {
+  "mode": "asis"
+ }
+});
+
+Object.assign(window.LOGO_TWEAKS, { "us/okdem": { mode: "raw" } });
+
+// ---- 22 Oct: US Republican parties + Alberta, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "us/gop": {
+  "mode": "asis"
+ },
+ "us/megop": {
+  "mode": "asis"
+ },
+ "us/nhgop": {
+  "mode": "asis"
+ },
+ "us/vtgop": {
+  "mode": "asis"
+ },
+ "us/magop": {
+  "mode": "asis"
+ },
+ "us/rigop": {
+  "mode": "asis"
+ },
+ "us/ctgop": {
+  "mode": "asis"
+ },
+ "us/nygop": {
+  "mode": "asis"
+ },
+ "us/njgop": {
+  "mode": "asis"
+ },
+ "us/pagop": {
+  "mode": "asis"
+ },
+ "us/degop": {
+  "mode": "asis"
+ },
+ "us/mdgop": {
+  "mode": "asis"
+ },
+ "us/dcgop": {
+  "mode": "asis"
+ },
+ "us/wvgop": {
+  "mode": "asis"
+ },
+ "us/kygop": {
+  "mode": "asis"
+ },
+ "us/ohgop": {
+  "mode": "asis"
+ },
+ "us/ingop": {
+  "mode": "asis"
+ },
+ "us/migop": {
+  "mode": "asis"
+ },
+ "us/ilgop": {
+  "mode": "asis"
+ },
+ "us/wigop": {
+  "mode": "asis"
+ },
+ "us/mogop": {
+  "mode": "asis"
+ },
+ "us/iagop": {
+  "mode": "asis"
+ },
+ "us/mngop": {
+  "mode": "asis"
+ },
+ "us/ndgop": {
+  "mode": "asis"
+ },
+ "us/sdgop": {
+  "mode": "asis"
+ },
+ "us/negop": {
+  "mode": "asis"
+ },
+ "us/ksgop": {
+  "mode": "asis"
+ },
+ "us/cogop": {
+  "mode": "asis"
+ },
+ "us/nmgop": {
+  "mode": "asis"
+ },
+ "us/azgop": {
+  "mode": "asis"
+ },
+ "us/utgop": {
+  "mode": "asis"
+ },
+ "us/wygop": {
+  "mode": "asis"
+ },
+ "us/mtgop": {
+  "mode": "asis"
+ },
+ "us/idgop": {
+  "mode": "asis"
+ },
+ "us/nvgop": {
+  "mode": "asis"
+ },
+ "us/cagop": {
+  "mode": "asis"
+ },
+ "us/orgop": {
+  "mode": "asis"
+ },
+ "us/wagop": {
+  "mode": "asis"
+ },
+ "us/akgop": {
+  "mode": "asis"
+ },
+ "us/higop": {
+  "mode": "asis"
+ },
+ "us/vagop": {
+  "mode": "asis"
+ },
+ "us/ncgop": {
+  "mode": "asis"
+ },
+ "us/scgop": {
+  "mode": "asis"
+ },
+ "us/gagop": {
+  "mode": "asis"
+ },
+ "us/flgop": {
+  "mode": "asis"
+ },
+ "vi/vigop": {
+  "mode": "asis"
+ },
+ "us/algop": {
+  "mode": "asis"
+ },
+ "us/tngop": {
+  "mode": "asis"
+ },
+ "us/msgop": {
+  "mode": "asis"
+ },
+ "us/lagop": {
+  "mode": "asis"
+ },
+ "us/argop": {
+  "mode": "asis"
+ },
+ "us/okgop": {
+  "mode": "asis"
+ },
+ "us/txgop": {
+  "mode": "asis"
+ },
+ "ca/abrep": {
+  "mode": "asis"
+ }
+});
+
+// ---- 22 Oct (2): US minor parties, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "us/melp": {
+  "mode": "asis"
+ },
+ "us/megreen": {
+  "mode": "asis"
+ },
+ "us/vtprog": {
+  "mode": "asis"
+ },
+ "us/vtlp": {
+  "mode": "asis"
+ },
+ "us/gmpj": {
+  "mode": "asis"
+ },
+ "us/ipct": {
+  "mode": "asis"
+ },
+ "us/ctwfp": {
+  "mode": "asis"
+ },
+ "us/ctlp": {
+  "mode": "asis"
+ },
+ "us/ctgreen": {
+  "mode": "asis"
+ },
+ "us/cpnys": {
+  "mode": "asis"
+ },
+ "us/nywfp": {
+  "mode": "asis"
+ },
+ "us/palp": {
+  "mode": "asis"
+ },
+ "us/pagreen": {
+  "mode": "asis"
+ },
+ "us/decp": {
+  "mode": "asis"
+ },
+ "us/denolabels": {
+  "mode": "asis"
+ },
+ "us/ipod": {
+  "mode": "asis"
+ },
+ "us/delp": {
+  "mode": "asis"
+ },
+ "us/denpp": {
+  "mode": "asis"
+ },
+ "us/dcsg": {
+  "mode": "asis"
+ },
+ "us/mdlp": {
+  "mode": "asis"
+ },
+ "us/mdgreen": {
+  "mode": "asis"
+ },
+ "us/wvlp": {
+  "mode": "asis"
+ },
+ "us/wvmtn": {
+  "mode": "asis"
+ },
+ "us/wvcp": {
+  "mode": "asis"
+ },
+ "us/ohlp": {
+  "mode": "asis"
+ },
+ "us/inlp": {
+  "mode": "asis"
+ },
+ "us/incp": {
+  "mode": "asis"
+ },
+ "us/milp": {
+  "mode": "asis"
+ },
+ "us/minlp": {
+  "mode": "asis"
+ },
+ "us/miustp": {
+  "mode": "asis"
+ },
+ "us/miwcp": {
+  "mode": "asis"
+ },
+ "us/wicp": {
+  "mode": "asis"
+ },
+ "us/wigreen": {
+  "mode": "asis"
+ },
+ "us/wilp": {
+  "mode": "asis"
+ },
+ "us/molp": {
+  "mode": "asis"
+ },
+ "us/mnglc": {
+  "mode": "asis"
+ },
+ "us/mnfip": {
+  "mode": "asis"
+ },
+ "us/mnlmn": {
+  "mode": "asis"
+ },
+ "us/mnlp": {
+  "mode": "asis"
+ },
+ "us/sdlp": {
+  "mode": "asis"
+ },
+ "us/neafp": {
+  "mode": "asis"
+ },
+ "us/nelmn": {
+  "mode": "raw"
+ },
+ "us/nelp": {
+  "mode": "asis"
+ },
+ "us/newpp": {
+  "mode": "asis"
+ },
+ "us/kslp": {
+  "mode": "asis"
+ },
+ "us/ksunited": {
+  "mode": "asis"
+ },
+ "us/coacp": {
+  "mode": "asis"
+ },
+ "us/coavp": {
+  "mode": "asis"
+ },
+ "us/cocenter": {
+  "mode": "asis"
+ },
+ "us/cogreen": {
+  "mode": "asis"
+ },
+ "us/colp": {
+  "mode": "asis"
+ },
+ "us/counity": {
+  "mode": "asis"
+ },
+ "us/conolabels": {
+  "mode": "asis"
+ },
+ "us/cofwd": {
+  "mode": "asis"
+ },
+ "us/nmlp": {
+  "mode": "asis"
+ },
+ "us/nmgreen": {
+  "mode": "asis"
+ },
+ "us/nmfwd": {
+  "mode": "asis"
+ }
+});
+
+// decp built blank; mnlmn's green text sat on the green fill
+Object.assign(window.LOGO_TWEAKS, { "us/decp": { mode: "raw" }, "us/mnlmn": { mode: "raw" } });
+
+// ---- 23 Oct: US minor parties (2nd batch), your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "us/azlp": {
+  "mode": "asis"
+ },
+ "us/azgreen": {
+  "mode": "asis"
+ },
+ "us/aznolabels": {
+  "mode": "asis"
+ },
+ "us/utcp": {
+  "mode": "asis"
+ },
+ "us/utlp": {
+  "mode": "asis"
+ },
+ "us/utfwd": {
+  "mode": "asis"
+ },
+ "us/wycp": {
+  "mode": "asis"
+ },
+ "us/wylp": {
+  "mode": "asis"
+ },
+ "us/idlp": {
+  "mode": "asis"
+ },
+ "us/idcp": {
+  "mode": "asis"
+ },
+ "us/nviap": {
+  "mode": "asis"
+ },
+ "us/nvlp": {
+  "mode": "asis"
+ },
+ "us/nvnolabels": {
+  "mode": "asis"
+ },
+ "us/caaip": {
+  "mode": "asis"
+ },
+ "us/cagreen": {
+  "mode": "asis"
+ },
+ "us/calp": {
+  "mode": "asis"
+ },
+ "us/capfp": {
+  "mode": "asis"
+ },
+ "us/orcp": {
+  "mode": "asis"
+ },
+ "us/orip": {
+  "mode": "asis"
+ },
+ "us/orlp": {
+  "mode": "asis"
+ },
+ "us/orpgp": {
+  "mode": "asis"
+ },
+ "us/orprog": {
+  "mode": "asis"
+ },
+ "us/orwfp": {
+  "mode": "asis"
+ },
+ "us/aklp": {
+  "mode": "asis"
+ },
+ "us/higreen": {
+  "mode": "asis"
+ },
+ "us/hilp": {
+  "mode": "asis"
+ },
+ "us/ncgreen": {
+  "mode": "asis"
+ },
+ "us/nclp": {
+  "mode": "asis"
+ },
+ "us/scalliance": {
+  "mode": "asis"
+ },
+ "us/sccp": {
+  "mode": "asis"
+ },
+ "us/scgreen": {
+  "mode": "asis"
+ },
+ "us/scfwd": {
+  "mode": "asis"
+ },
+ "us/sclp": {
+  "mode": "asis"
+ },
+ "us/scwp": {
+  "mode": "asis"
+ },
+ "us/scucp": {
+  "mode": "asis"
+ },
+ "us/flafp": {
+  "mode": "asis"
+ },
+ "us/flasp": {
+  "mode": "asis"
+ },
+ "us/flboricua": {
+  "mode": "asis"
+ },
+ "us/flcwp": {
+  "mode": "asis"
+ },
+ "us/flcons": {
+  "mode": "asis"
+ },
+ "us/flcp": {
+  "mode": "asis"
+ },
+ "us/fleco": {
+  "mode": "asis"
+ },
+ "us/flfwd": {
+  "mode": "asis"
+ },
+ "us/flgreen": {
+  "mode": "asis"
+ },
+ "us/flip": {
+  "mode": "asis"
+ },
+ "us/fljeff": {
+  "mode": "asis"
+ },
+ "us/fllp": {
+  "mode": "asis"
+ },
+ "us/flmgtow": {
+  "mode": "asis"
+ },
+ "us/flpsl": {
+  "mode": "asis"
+ },
+ "us/flwtp": {
+  "mode": "asis"
+ },
+ "vi/icm": {
+  "mode": "asis"
+ },
+ "us/mslp": {
+  "mode": "asis"
+ },
+ "us/msnolabels": {
+  "mode": "asis"
+ },
+ "us/lagreen": {
+  "mode": "asis"
+ },
+ "us/lalp": {
+  "mode": "asis"
+ },
+ "us/arlp": {
+  "mode": "asis"
+ },
+ "us/oklp": {
+  "mode": "asis"
+ },
+ "us/txlp": {
+  "mode": "asis"
+ },
+ "us/txgreen": {
+  "mode": "asis"
+ },
+ "us/wfp": {
+  "mode": "asis"
+ },
+ "us/fwd": {
+  "mode": "asis"
+ },
+ "us/nolabels": {
+  "mode": "asis"
+ },
+ "us/gpus": {
+  "mode": "asis"
+ },
+ "us/lp": {
+  "mode": "asis"
+ },
+ "us/cp": {
+  "mode": "asis"
+ },
+ "us/asp": {
+  "mode": "asis"
+ },
+ "us/cpusa": {
+  "mode": "asis"
+ },
+ "us/alliance": {
+  "mode": "asis"
+ },
+ "us/liberal": {
+  "mode": "asis"
+ },
+ "us/reform": {
+  "mode": "asis"
+ },
+ "us/swp": {
+  "mode": "asis"
+ },
+ "us/prohib": {
+  "mode": "asis"
+ },
+ "us/sep": {
+  "mode": "asis"
+ },
+ "us/spusa": {
+  "mode": "asis"
+ },
+ "us/pirate": {
+  "mode": "asis"
+ },
+ "us/acp": {
+  "mode": "asis"
+ }
+});
+
+// flcwp and orcp need their white backgrounds (dark lettering)
+Object.assign(window.LOGO_TWEAKS, { "us/flcwp": { mode: "raw" }, "us/orcp": { mode: "raw" } });
+
+// 23 Oct: re-sent WY/MT Libertarian, Oregon Constitution and Coalition With Purpose logos
+Object.assign(window.LOGO_TWEAKS, { "us/wylp": { mode: "asis" }, "us/mtlp": { mode: "asis" }, "us/orcp": { mode: "asis" }, "us/flcwp": { mode: "asis" } });
+
+// ---- 24 Oct: Caribbean etc., your logos (French parties copy France's settings) ----
+Object.assign(window.LOGO_TWEAKS, {
+ "pm/ad": {
+  "mode": "asis"
+ },
+ "pm/csla": {
+  "mode": "asis"
+ },
+ "bm/plp": {
+  "mode": "asis"
+ },
+ "bm/oba": {
+  "mode": "asis"
+ },
+ "bm/fdm": {
+  "mode": "asis"
+ },
+ "bs/plp": {
+  "mode": "asis"
+ },
+ "bs/fnm": {
+  "mode": "asis"
+ },
+ "bs/coi": {
+  "mode": "asis"
+ },
+ "tc/pnp": {
+  "mode": "asis"
+ },
+ "tc/pdm": {
+  "mode": "asis"
+ },
+ "cu/pcc": {
+  "mode": "asis"
+ },
+ "cu/mcl": {
+  "mode": "asis"
+ },
+ "cu/unpacu": {
+  "mode": "asis"
+ },
+ "ky/ppm": {
+  "mode": "asis"
+ },
+ "ky/ccp": {
+  "mode": "asis"
+ },
+ "ky/cinp": {
+  "mode": "asis"
+ },
+ "jm/jlp": {
+  "mode": "asis"
+ },
+ "jm/pnp": {
+  "mode": "asis"
+ },
+ "ht/opl": {
+  "mode": "asis"
+ },
+ "ht/fl": {
+  "mode": "asis"
+ },
+ "ht/aaa": {
+  "mode": "asis"
+ },
+ "ht/inite": {
+  "mode": "asis"
+ },
+ "ht/lapeh": {
+  "mode": "asis"
+ },
+ "ht/fusion": {
+  "mode": "asis"
+ },
+ "ht/renmen": {
+  "mode": "asis"
+ },
+ "ht/ppd": {
+  "mode": "asis"
+ },
+ "do/prm": {
+  "mode": "asis"
+ },
+ "do/fp": {
+  "mode": "asis"
+ },
+ "do/prsc": {
+  "mode": "asis"
+ },
+ "do/dxc": {
+  "mode": "asis"
+ },
+ "do/pnvc": {
+  "mode": "asis"
+ },
+ "do/pais": {
+  "mode": "asis"
+ },
+ "do/prd": {
+  "mode": "asis"
+ },
+ "do/od": {
+  "mode": "asis"
+ },
+ "pr/pnp": {
+  "mode": "asis"
+ },
+ "pr/ppd": {
+  "mode": "asis"
+ },
+ "pr/pip": {
+  "mode": "asis"
+ },
+ "pr/pd": {
+  "mode": "asis"
+ },
+ "pr/mvc": {
+  "mode": "asis"
+ },
+ "pr/alianza": {
+  "mode": "asis"
+ },
+ "vg/vip": {
+  "mode": "asis"
+ },
+ "vg/pvim": {
+  "mode": "asis"
+ },
+ "vg/ndp": {
+  "mode": "asis"
+ },
+ "ai/auf": {
+  "mode": "asis"
+ },
+ "ai/apm": {
+  "mode": "asis"
+ },
+ "ai/art": {
+  "mode": "asis"
+ },
+ "mf/rrr": {
+  "mode": "asis"
+ },
+ "mf/ud": {
+  "mode": "asis"
+ },
+ "mf/hope": {
+  "mode": "asis"
+ },
+ "sx/ursm": {
+  "mode": "asis"
+ },
+ "sx/dp": {
+  "mode": "asis"
+ },
+ "sx/na": {
+  "mode": "asis"
+ },
+ "sx/upp": {
+  "mode": "asis"
+ },
+ "bq/wipm": {
+  "mode": "asis"
+ },
+ "bq/pep": {
+  "mode": "asis"
+ },
+ "bq/plp": {
+  "mode": "asis"
+ },
+ "bq/sedp": {
+  "mode": "asis"
+ },
+ "bl/sbae": {
+  "mode": "asis"
+ },
+ "kn/sknlp": {
+  "mode": "asis"
+ },
+ "kn/peoplp": {
+  "mode": "asis"
+ },
+ "kn/pam": {
+  "mode": "asis"
+ },
+ "kn/ccm": {
+  "mode": "asis"
+ },
+ "kn/nrp": {
+  "mode": "asis"
+ },
+ "ag/ablp": {
+  "mode": "asis"
+ },
+ "ag/upp": {
+  "mode": "asis"
+ },
+ "ag/bpm": {
+  "mode": "asis"
+ },
+ "ms/ua": {
+  "mode": "asis"
+ },
+ "ms/pdm": {
+  "mode": "asis"
+ },
+ "ms/mcap": {
+  "mode": "asis"
+ },
+ "gp/gusr": {
+  "mode": "asis"
+ },
+ "gp/ps": {
+  "crop": [
+   0,
+   0,
+   0.3,
+   1
+  ],
+  "mode": "asis",
+  "pad": true
+ },
+ "gp/ppdg": {
+  "mode": "asis"
+ },
+ "gp/eco": {
+  "crop": [
+   0,
+   0.17,
+   0.175,
+   0.83
+  ],
+  "erase": [
+   [
+    0.66,
+    0,
+    0.34,
+    0.43
+   ]
+  ],
+  "mode": "original"
+ },
+ "gp/lr": {
+  "crop": [
+   0.33,
+   0,
+   0.35,
+   0.74
+  ]
+ },
+ "gp/rn": {
+  "mode": "asis"
+ },
+ "dm/dlp": {
+  "mode": "asis"
+ },
+ "mq/ppm": {
+  "mode": "asis"
+ },
+ "mq/mim": {
+  "mode": "asis"
+ },
+ "mq/rdm": {
+  "mode": "asis"
+ },
+ "mq/peyia": {
+  "mode": "asis"
+ },
+ "mq/eco": {
+  "crop": [
+   0,
+   0.17,
+   0.175,
+   0.83
+  ],
+  "erase": [
+   [
+    0.66,
+    0,
+    0.34,
+    0.43
+   ]
+  ],
+  "mode": "original"
+ },
+ "mq/lr": {
+  "crop": [
+   0.33,
+   0,
+   0.35,
+   0.74
+  ]
+ },
+ "mq/ps": {
+  "crop": [
+   0,
+   0,
+   0.3,
+   1
+  ],
+  "mode": "asis",
+  "pad": true
+ },
+ "lc/slp": {
+  "mode": "asis"
+ },
+ "lc/uwp": {
+  "mode": "asis"
+ },
+ "bb/blp": {
+  "mode": "asis"
+ },
+ "bb/dlp": {
+  "mode": "asis"
+ },
+ "bb/fod": {
+  "mode": "asis"
+ },
+ "vc/ndp": {
+  "mode": "asis"
+ },
+ "vc/ulp": {
+  "mode": "asis"
+ },
+ "gd/ndc": {
+  "mode": "asis"
+ },
+ "gd/nnp": {
+  "mode": "asis"
+ },
+ "tt/tpp": {
+  "mode": "asis"
+ },
+ "tt/pnmtob": {
+  "mode": "asis"
+ },
+ "tt/pf": {
+  "mode": "asis"
+ },
+ "tt/unc": {
+  "mode": "asis"
+ },
+ "tt/cop": {
+  "mode": "asis"
+ },
+ "aw/avp": {
+  "mode": "asis"
+ },
+ "aw/mep": {
+  "mode": "asis"
+ },
+ "aw/futuro": {
+  "mode": "asis"
+ },
+ "aw/raiz": {
+  "mode": "asis"
+ },
+ "aw/a21": {
+  "mode": "asis"
+ },
+ "aw/mas": {
+  "mode": "asis"
+ },
+ "cw/mfk": {
+  "mode": "asis"
+ },
+ "cw/par": {
+  "mode": "asis"
+ },
+ "cw/man": {
+  "mode": "asis"
+ },
+ "bq/udb": {
+  "mode": "asis"
+ },
+ "bq/upb": {
+  "mode": "asis"
+ },
+ "bq/mpb": {
+  "mode": "asis"
+ },
+ "bq/m21": {
+  "mode": "asis"
+ }
+});
+
+// ppm and sedp lost their white lettering in the build
+Object.assign(window.LOGO_TWEAKS, { "ky/ppm": { mode: "raw" }, "bq/sedp": { mode: "raw" } });
+
+// ---- 25 Oct: Mexico and Central America + Caribbean logo fixes, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "pm/epc": {
+  "mode": "asis"
+ },
+ "do/pld": {
+  "mode": "asis"
+ },
+ "gd/ndc": {
+  "mode": "asis"
+ },
+ "gd/nnp": {
+  "mode": "asis"
+ },
+ "gd/dpm": {
+  "mode": "asis"
+ },
+ "tt/pf": {
+  "mode": "asis"
+ },
+ "do/prc": {
+  "mode": "asis"
+ },
+ "mx/morena": {
+  "mode": "asis"
+ },
+ "mx/pan": {
+  "mode": "asis"
+ },
+ "mx/pvem": {
+  "mode": "asis"
+ },
+ "mx/pt": {
+  "mode": "asis"
+ },
+ "mx/pri": {
+  "mode": "asis"
+ },
+ "mx/mc": {
+  "mode": "asis"
+ },
+ "mx/prd": {
+  "mode": "asis"
+ },
+ "mx/fxm": {
+  "mode": "asis"
+ },
+ "mx/pes": {
+  "mode": "asis"
+ },
+ "mx/panal": {
+  "mode": "asis"
+ },
+ "mx/rsp": {
+  "mode": "asis"
+ },
+ "mx/hagamos": {
+  "mode": "asis"
+ },
+ "mx/futuro": {
+  "mode": "asis"
+ },
+ "mx/mlpn": {
+  "mode": "asis"
+ },
+ "mx/pas": {
+  "mode": "asis"
+ },
+ "gt/vamos": {
+  "mode": "asis"
+ },
+ "gt/une": {
+  "mode": "asis"
+ },
+ "gt/semilla": {
+  "mode": "asis"
+ },
+ "gt/cabal": {
+  "mode": "asis"
+ },
+ "gt/valor": {
+  "mode": "asis"
+ },
+ "gt/viva": {
+  "mode": "asis"
+ },
+ "gt/todos": {
+  "mode": "asis"
+ },
+ "gt/nosotros": {
+  "mode": "asis"
+ },
+ "gt/vos": {
+  "mode": "asis"
+ },
+ "gt/bien": {
+  "mode": "asis"
+ },
+ "gt/victoria": {
+  "mode": "asis"
+ },
+ "gt/pu": {
+  "mode": "asis"
+ },
+ "gt/elefante": {
+  "mode": "asis"
+ },
+ "gt/winaq": {
+  "mode": "asis"
+ },
+ "gt/cambio": {
+  "mode": "asis"
+ },
+ "gt/urng": {
+  "mode": "asis"
+ },
+ "gt/podemos": {
+  "mode": "asis"
+ },
+ "gt/mlp": {
+  "mode": "asis"
+ },
+ "gt/phg": {
+  "mode": "asis"
+ },
+ "bz/pup": {
+  "mode": "asis"
+ },
+ "bz/udp": {
+  "mode": "asis"
+ },
+ "sv/ni": {
+  "mode": "asis"
+ },
+ "sv/pcn": {
+  "mode": "asis"
+ },
+ "sv/arena": {
+  "mode": "asis"
+ },
+ "sv/pdc": {
+  "mode": "asis"
+ },
+ "sv/vamos": {
+  "mode": "asis"
+ },
+ "sv/fmln": {
+  "mode": "asis"
+ },
+ "sv/gana": {
+  "mode": "asis"
+ },
+ "sv/fs": {
+  "mode": "asis"
+ },
+ "sv/nt": {
+  "mode": "asis"
+ },
+ "hn/pnh": {
+  "mode": "asis"
+ },
+ "hn/plh": {
+  "mode": "asis"
+ },
+ "hn/libre": {
+  "mode": "asis"
+ },
+ "hn/pinu": {
+  "mode": "asis"
+ },
+ "hn/dch": {
+  "mode": "asis"
+ },
+ "ni/fsln": {
+  "mode": "asis"
+ },
+ "ni/plc": {
+  "mode": "asis"
+ },
+ "ni/aln": {
+  "mode": "asis"
+ },
+ "ni/yatama": {
+  "mode": "asis"
+ },
+ "ni/pli": {
+  "mode": "asis"
+ },
+ "ni/pccn": {
+  "mode": "asis"
+ },
+ "ni/apre": {
+  "mode": "asis"
+ },
+ "cr/pps": {
+  "mode": "asis"
+ },
+ "cr/pln": {
+  "mode": "asis"
+ },
+ "cr/fa": {
+  "mode": "asis"
+ },
+ "cr/pusc": {
+  "mode": "asis"
+ },
+ "cr/pac": {
+  "mode": "asis"
+ },
+ "cr/pnr": {
+  "mode": "asis"
+ },
+ "cr/up": {
+  "mode": "asis"
+ },
+ "cr/png": {
+  "mode": "asis"
+ },
+ "cr/plp": {
+  "mode": "asis"
+ },
+ "cr/ppsd": {
+  "mode": "asis"
+ },
+ "pa/vamos": {
+  "mode": "asis"
+ },
+ "pa/rm": {
+  "mode": "asis"
+ },
+ "pa/prd": {
+  "mode": "asis"
+ },
+ "pa/cd": {
+  "mode": "asis"
+ },
+ "pa/pp": {
+  "mode": "asis"
+ },
+ "pa/moca": {
+  "mode": "asis"
+ },
+ "pa/alianza": {
+  "mode": "asis"
+ },
+ "pa/molirena": {
+  "mode": "asis"
+ },
+ "pa/popular": {
+  "mode": "asis"
+ },
+ "pa/pais": {
+  "mode": "asis"
+ },
+ "pa/fad": {
+  "mode": "asis"
+ }
+});
+
+// 25 Oct: shown exactly as supplied (flame vanished on the party colour / faint box round the heart)
+Object.assign(window.LOGO_TWEAKS, {"do/prc": {"mode": "raw"}, "tt/pf": {"mode": "raw"}});
+
+// ---- 25 Oct: Somos, New Brunswick NDP and Libertarians, your logos ----
+Object.assign(window.LOGO_TWEAKS, {"mx/somos": {"mode": "asis"}, "ca/nbndp": {"mode": "asis"}, "ca/nblpnb": {"mode": "asis"}});
+
+// ---- 26 Oct: Latvian Russian Union, New Conservative Party, Green Party of Alberta, your logos ----
+Object.assign(window.LOGO_TWEAKS, {"lv/lks": {"mode": "asis"}, "lv/jkp": {"mode": "asis"}, "ca/abgreen": {"mode": "asis"}});
+
+// ---- 27 Oct: UK, Crown Dependencies, Spain, Andorra, Monaco, Iceland, France + new UKIP logo, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "gb/ukip": {
+  "mode": "asis"
+ },
+ "gb/irsp": {
+  "mode": "asis"
+ },
+ "gb/ccla": {
+  "mode": "asis"
+ },
+ "gb/nicon": {
+  "mode": "asis"
+ },
+ "im/change": {
+  "mode": "asis"
+ },
+ "im/imgreen": {
+  "mode": "asis"
+ },
+ "im/imfirst": {
+  "mode": "asis"
+ },
+ "gb/tusc": {
+  "mode": "asis"
+ },
+ "gg/apg": {
+  "mode": "asis"
+ },
+ "gg/gp": {
+  "mode": "asis"
+ },
+ "je/aj": {
+  "mode": "asis"
+ },
+ "gb/advuk": {
+  "mode": "asis"
+ },
+ "is/l": {
+  "mode": "asis"
+ },
+ "gi/tg": {
+  "mode": "asis"
+ },
+ "es/ecg": {
+  "mode": "asis"
+ },
+ "es/amf": {
+  "mode": "asis"
+ },
+ "es/alhora": {
+  "mode": "asis"
+ },
+ "es/fnc": {
+  "mode": "asis"
+ },
+ "ad/ul": {
+  "mode": "asis"
+ },
+ "ad/tv": {
+  "mode": "asis"
+ },
+ "ad/unp": {
+  "mode": "asis"
+ },
+ "mc/gen": {
+  "mode": "asis"
+ },
+ "fr/volt": {
+  "mode": "asis"
+ },
+ "fr/dp": {
+  "mode": "asis"
+ },
+ "fr/rad": {
+  "mode": "asis"
+ },
+ "fr/centristes": {
+  "mode": "asis"
+ },
+ "fr/ac": {
+  "mode": "asis"
+ },
+ "fr/ccb": {
+  "mode": "asis"
+ },
+ "fr/af": {
+  "mode": "asis"
+ },
+ "fr/idl": {
+  "mode": "asis"
+ },
+ "fr/pg": {
+  "mode": "asis"
+ },
+ "fr/npa": {
+  "mode": "asis"
+ },
+ "fr/rev": {
+  "mode": "asis"
+ },
+ "fr/pp": {
+  "mode": "asis"
+ },
+ "fr/ehbai": {
+  "mode": "asis"
+ },
+ "fr/gs": {
+  "mode": "asis"
+ },
+ "fr/lapres": {
+  "mode": "asis"
+ },
+ "fr/ge": {
+  "mode": "asis"
+ },
+ "fr/t44": {
+  "mode": "asis"
+ },
+ "fr/debout": {
+  "mode": "asis"
+ },
+ "fr/conv": {
+  "mode": "asis"
+ },
+ "fr/grs": {
+  "mode": "asis"
+ },
+ "fr/encommun": {
+  "mode": "asis"
+ },
+ "fr/utiles": {
+  "mode": "asis"
+ },
+ "fr/agir": {
+  "mode": "asis"
+ },
+ "fr/libres": {
+  "mode": "asis"
+ },
+ "fr/olf": {
+  "mode": "asis"
+ },
+ "fr/ne": {
+  "mode": "asis"
+ },
+ "fr/nf": {
+  "mode": "asis"
+ },
+ "fr/ges": {
+  "mode": "asis"
+ },
+ "fr/pl": {
+  "mode": "asis"
+ },
+ "fr/batisseurs": {
+  "mode": "asis"
+ },
+ "fr/poi": {
+  "mode": "asis"
+ },
+ "fr/peps": {
+  "mode": "asis"
+ },
+ "fr/dlf": {
+  "mode": "asis"
+ },
+ "fr/prg": {
+  "mode": "asis"
+ },
+ "fr/fed": {
+  "mode": "asis"
+ },
+ "fr/fp": {
+  "mode": "asis"
+ },
+ "fr/cnip": {
+  "mode": "asis"
+ },
+ "fr/cap21": {
+  "mode": "asis"
+ },
+ "fr/mr": {
+  "mode": "asis"
+ },
+ "fr/mrc": {
+  "mode": "asis"
+ },
+ "fr/via": {
+  "mode": "asis"
+ },
+ "fr/uce": {
+  "mode": "asis"
+ },
+ "fr/mei": {
+  "mode": "asis"
+ },
+ "fr/ecosol": {
+  "mode": "asis"
+ },
+ "fr/ideal": {
+  "mode": "asis"
+ },
+ "fr/lfh": {
+  "mode": "asis"
+ },
+ "fr/ecopos": {
+  "mode": "asis"
+ },
+ "fr/nd": {
+  "mode": "asis"
+ },
+ "fr/ads": {
+  "mode": "asis"
+ },
+ "fr/mdc": {
+  "mode": "asis"
+ },
+ "fr/rdg": {
+  "mode": "asis"
+ },
+ "fr/ldm": {
+  "mode": "asis"
+ },
+ "fr/lvp": {
+  "mode": "asis"
+ },
+ "fr/tem": {
+  "mode": "asis"
+ },
+ "fr/gc": {
+  "mode": "asis"
+ },
+ "fr/rs": {
+  "mode": "asis"
+ },
+ "fr/pdf": {
+  "mode": "asis"
+ },
+ "fr/cj": {
+  "mode": "asis"
+ },
+ "fr/mnr": {
+  "mode": "asis"
+ },
+ "fr/ar": {
+  "mode": "asis"
+ },
+ "fr/nat": {
+  "mode": "asis"
+ },
+ "fr/sp": {
+  "mode": "asis"
+ },
+ "fr/resistons": {
+  "mode": "asis"
+ },
+ "fr/plib": {
+  "mode": "asis"
+ },
+ "fr/unser": {
+  "mode": "asis"
+ },
+ "fr/pb": {
+  "mode": "asis"
+ },
+ "fr/equinoxe": {
+  "mode": "asis"
+ },
+ "fr/mdp": {
+  "mode": "asis"
+ },
+ "fr/pirate": {
+  "mode": "asis"
+ },
+ "fr/pt": {
+  "mode": "asis"
+ },
+ "fr/revperm": {
+  "mode": "asis"
+ },
+ "fr/pcrf": {
+  "mode": "asis"
+ },
+ "fr/prc": {
+  "mode": "asis"
+ },
+ "fr/prcf": {
+  "mode": "asis"
+ }
+});
+
+// ---- 28 Oct: new Solidarity, Mec Vannin and L'Apres logos ----
+Object.assign(window.LOGO_TWEAKS, {"gb/solidarity": {"mode": "asis"}, "im/mv": {"mode": "asis"}, "fr/lapres": {"mode": "asis"}});
+
+// ---- 28 Oct: Portugal to Hungary + new National Alternative Movement logo, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "md/mna": {
+  "mode": "asis"
+ },
+ "pt/pls": {
+  "mode": "asis"
+ },
+ "pt/ppm": {
+  "mode": "asis"
+ },
+ "pt/nc": {
+  "mode": "asis"
+ },
+ "pt/mpt": {
+  "mode": "asis"
+ },
+ "pt/ptp": {
+  "mode": "asis"
+ },
+ "ie/il": {
+  "mode": "asis"
+ },
+ "ie/rsf": {
+  "mode": "asis"
+ },
+ "ie/hda": {
+  "mode": "asis"
+ },
+ "ie/r2c": {
+  "mode": "asis"
+ },
+ "ie/lr": {
+  "mode": "asis"
+ },
+ "ie/wp": {
+  "mode": "asis"
+ },
+ "gb/lpni": {
+  "mode": "asis"
+ },
+ "gb/nild": {
+  "mode": "asis"
+ },
+ "gb/awp": {
+  "mode": "asis"
+ },
+ "gb/aspp": {
+  "mode": "asis"
+ },
+ "gb/pow": {
+  "mode": "asis"
+ },
+ "gb/bdp": {
+  "mode": "asis"
+ },
+ "sm/ad": {
+  "mode": "asis"
+ },
+ "ch/cspow": {
+  "mode": "asis"
+ },
+ "ch/sol": {
+  "mode": "asis"
+ },
+ "ch/csp": {
+  "mode": "asis"
+ },
+ "ch/al": {
+  "mode": "asis"
+ },
+ "ch/alinke": {
+  "mode": "asis"
+ },
+ "ch/sd": {
+  "mode": "asis"
+ },
+ "at/wandel": {
+  "mode": "asis"
+ },
+ "de/lg": {
+  "mode": "asis"
+ },
+ "de/pdh": {
+  "mode": "asis"
+ },
+ "de/bc": {
+  "mode": "asis"
+ },
+ "de/v3": {
+  "mode": "asis"
+ },
+ "de/mw": {
+  "mode": "asis"
+ },
+ "de/heimat": {
+  "mode": "asis"
+ },
+ "de/pdv": {
+  "mode": "asis"
+ },
+ "de/abg": {
+  "mode": "asis"
+ },
+ "nl/co": {
+  "mode": "asis"
+ },
+ "nl/splinter": {
+  "mode": "asis"
+ },
+ "nl/lp": {
+  "mode": "asis"
+ },
+ "is/grn": {
+  "mode": "asis"
+ },
+ "is/vin": {
+  "mode": "asis"
+ },
+ "is/ab": {
+  "mode": "asis"
+ },
+ "dk/nb": {
+  "mode": "asis"
+ },
+ "dk/kd": {
+  "mode": "asis"
+ },
+ "dk/q": {
+  "mode": "asis"
+ },
+ "dk/n": {
+  "mode": "asis"
+ },
+ "dk/sp": {
+  "mode": "asis"
+ },
+ "no/ps": {
+  "mode": "asis"
+ },
+ "no/kyst": {
+  "mode": "asis"
+ },
+ "no/kap": {
+  "mode": "asis"
+ },
+ "se/k": {
+  "mode": "asis"
+ },
+ "se/li": {
+  "mode": "asis"
+ },
+ "se/fi": {
+  "mode": "asis"
+ },
+ "ax/ad": {
+  "mode": "asis"
+ },
+ "fi/kp": {
+  "mode": "asis"
+ },
+ "fi/eop": {
+  "mode": "asis"
+ },
+ "fi/pp": {
+  "mode": "asis"
+ },
+ "fi/skp": {
+  "mode": "asis"
+ },
+ "fi/sml": {
+  "mode": "asis"
+ },
+ "fi/sul": {
+  "mode": "asis"
+ },
+ "fi/ske": {
+  "mode": "asis"
+ },
+ "ee/enl": {
+  "mode": "asis"
+ },
+ "lv/tzv": {
+  "mode": "asis"
+ },
+ "lv/lsp": {
+  "mode": "asis"
+ },
+ "by/razam": {
+  "mode": "asis"
+ },
+ "by/bcd": {
+  "mode": "asis"
+ },
+ "ua/justice": {
+  "mode": "asis"
+ },
+ "ua/kernes": {
+  "mode": "asis"
+ },
+ "ua/apu": {
+  "mode": "asis"
+ },
+ "ua/rukh": {
+  "mode": "asis"
+ },
+ "md/pmm": {
+  "mode": "asis"
+ },
+ "md/prim": {
+  "mode": "asis"
+ },
+ "md/renastere": {
+  "mode": "asis"
+ },
+ "md/pldm": {
+  "mode": "asis"
+ },
+ "md/pl": {
+  "mode": "asis"
+ },
+ "md/alde": {
+  "mode": "asis"
+ },
+ "pl/tak": {
+  "mode": "asis"
+ },
+ "pl/agro": {
+  "mode": "asis"
+ },
+ "pl/pps": {
+  "mode": "asis"
+ },
+ "pl/up": {
+  "mode": "asis"
+ },
+ "pl/ued": {
+  "mode": "asis"
+ },
+ "pl/np": {
+  "mode": "asis"
+ },
+ "pl/mjn": {
+  "mode": "asis"
+ },
+ "pl/ndt": {
+  "mode": "asis"
+ },
+ "pl/mn": {
+  "mode": "asis"
+ },
+ "pl/por": {
+  "mode": "asis"
+ },
+ "pl/lepsza": {
+  "mode": "asis"
+ },
+ "pl/knp": {
+  "mode": "asis"
+ },
+ "pl/sld": {
+  "mode": "asis"
+ },
+ "pl/zmiana": {
+  "mode": "asis"
+ },
+ "pl/korwin": {
+  "mode": "asis"
+ },
+ "pl/wir": {
+  "mode": "asis"
+ },
+ "pl/front": {
+  "mode": "asis"
+ },
+ "pl/lpsp": {
+  "mode": "asis"
+ },
+ "pl/nf": {
+  "mode": "asis"
+ },
+ "pl/rdip": {
+  "mode": "asis"
+ },
+ "cz/trikolora": {
+  "mode": "asis"
+ },
+ "cz/tabor": {
+  "mode": "asis"
+ },
+ "cz/promost": {
+  "mode": "asis"
+ },
+ "cz/nez": {
+  "mode": "asis"
+ },
+ "cz/sdsn": {
+  "mode": "asis"
+ },
+ "cz/hg": {
+  "mode": "asis"
+ },
+ "cz/cnpm": {
+  "mode": "asis"
+ },
+ "cz/sd": {
+  "mode": "asis"
+ },
+ "cz/csns": {
+  "mode": "asis"
+ },
+ "cz/nsd": {
+  "mode": "asis"
+ },
+ "cz/voluntia": {
+  "mode": "asis"
+ },
+ "cz/kc": {
+  "mode": "asis"
+ },
+ "cz/volt": {
+  "mode": "asis"
+ },
+ "sk/zzd": {
+  "mode": "asis"
+ },
+ "sk/mf": {
+  "mode": "asis"
+ },
+ "hu/memo": {
+  "mode": "asis"
+ }
+});
+
+// ---- 29 Oct: Alliance for Democracy and Freedom, Socialist Labour Party, MERA25, your logos ----
+Object.assign(window.LOGO_TWEAKS, {"gb/adf": { "mode": "asis" }, "gb/slp": { "mode": "asis" }, "de/mera": { "mode": "asis" }});
+
+// ---- 29 Oct: Slovenia and Croatia + new Pirate Party of Slovenia logo, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "si/pirati": {
+  "mode": "asis"
+ },
+ "si/zzd": {
+  "mode": "asis"
+ },
+ "si/not": {
+  "mode": "asis"
+ },
+ "si/zaupanje": {
+  "mode": "asis"
+ },
+ "si/sg": {
+  "mode": "asis"
+ },
+ "si/resitev": {
+  "mode": "asis"
+ },
+ "hr/hds": {
+  "mode": "asis"
+ },
+ "hr/blok": {
+  "mode": "asis"
+ },
+ "hr/demokrati": {
+  "mode": "asis"
+ },
+ "hr/hl": {
+  "mode": "asis"
+ },
+ "hr/orah": {
+  "mode": "asis"
+ },
+ "hr/nl": {
+  "mode": "asis"
+ },
+ "hr/nsr": {
+  "mode": "asis"
+ },
+ "hr/sd": {
+  "mode": "asis"
+ }
+});
+
+// ---- 29 Oct: Romania to Bulgaria + new Democratic League, Movement for Changes and Vetëvendosje logos, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "me/ldsh": {
+  "mode": "asis"
+ },
+ "me/pzp": {
+  "mode": "asis"
+ },
+ "xk/vv": {
+  "mode": "asis"
+ },
+ "ro/unit": {
+  "mode": "asis"
+ },
+ "ro/gpmn": {
+  "mode": "asis"
+ },
+ "ro/pntcd": {
+  "mode": "asis"
+ },
+ "ro/demos": {
+  "mode": "asis"
+ },
+ "ro/ad": {
+  "mode": "asis"
+ },
+ "ro/pnrr": {
+  "mode": "asis"
+ },
+ "ua/sr": {
+  "mode": "asis"
+ },
+ "hu/szikra": {
+  "mode": "asis"
+ },
+ "lt/kartu": {
+  "mode": "asis"
+ },
+ "cz/budoucnost": {
+  "mode": "asis"
+ },
+ "ba/pokretda": {
+  "mode": "asis"
+ },
+ "ba/hrs": {
+  "mode": "asis"
+ },
+ "ba/pomak": {
+  "mode": "asis"
+ },
+ "ba/sn": {
+  "mode": "asis"
+ },
+ "ba/hss": {
+  "mode": "asis"
+ },
+ "ba/pzp": {
+  "mode": "asis"
+ },
+ "ba/sbb": {
+  "mode": "asis"
+ },
+ "rs/snp": {
+  "mode": "asis"
+ },
+ "rs/spo": {
+  "mode": "asis"
+ },
+ "rs/nova": {
+  "mode": "asis"
+ },
+ "rs/nss": {
+  "mode": "asis"
+ },
+ "rs/sloga": {
+  "mode": "asis"
+ },
+ "rs/narodna": {
+  "mode": "asis"
+ },
+ "rs/ldp": {
+  "mode": "asis"
+ },
+ "rs/djb": {
+  "mode": "asis"
+ },
+ "rs/ssz": {
+  "mode": "asis"
+ },
+ "rs/dveri": {
+  "mode": "asis"
+ },
+ "rs/sds": {
+  "mode": "asis"
+ },
+ "rs/pss": {
+  "mode": "asis"
+ },
+ "rs/srs": {
+  "mode": "asis"
+ },
+ "mt/gharb": {
+  "mode": "asis"
+ },
+ "mt/floriana": {
+  "mode": "asis"
+ },
+ "mt/volt": {
+  "mode": "asis"
+ },
+ "me/pd": {
+  "mode": "asis"
+ },
+ "me/dp": {
+  "mode": "asis"
+ },
+ "me/pcg": {
+  "mode": "asis"
+ },
+ "me/dss": {
+  "mode": "asis"
+ },
+ "me/demos": {
+  "mode": "asis"
+ },
+ "me/lp": {
+  "mode": "asis"
+ },
+ "me/cpj": {
+  "mode": "asis"
+ },
+ "me/nl": {
+  "mode": "asis"
+ },
+ "me/sep": {
+  "mode": "asis"
+ },
+ "me/preokret": {
+  "mode": "asis"
+ },
+ "xk/guxo": {
+  "mode": "asis"
+ },
+ "xk/kdtp": {
+  "mode": "asis"
+ },
+ "xk/alternativa": {
+  "mode": "asis"
+ },
+ "xk/zspo": {
+  "mode": "asis"
+ },
+ "al/d1912": {
+  "mode": "asis"
+ },
+ "al/pks": {
+  "mode": "asis"
+ },
+ "bg/da": {
+  "mode": "asis"
+ },
+ "bg/dsb": {
+  "mode": "asis"
+ },
+ "bg/ataka": {
+  "mode": "asis"
+ }
+});
+
+// ---- 30 Oct: Bulgaria to Kazakhstan + new Solidary Bulgaria, ZNAM and Rebirth Party logos, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "bg/solb": {
+  "mode": "asis"
+ },
+ "mk/znam": {
+  "mode": "asis"
+ },
+ "cy/ydp": {
+  "mode": "asis"
+ },
+ "bg/rusofili": {
+  "mode": "asis"
+ },
+ "bg/bv": {
+  "mode": "asis"
+ },
+ "bg/zd": {
+  "mode": "asis"
+ },
+ "bg/vmro": {
+  "mode": "asis"
+ },
+ "bg/ndsv": {
+  "mode": "asis"
+ },
+ "bg/volt": {
+  "mode": "asis"
+ },
+ "mk/dpsm": {
+  "mode": "asis"
+ },
+ "mk/vmronp": {
+  "mode": "asis"
+ },
+ "mk/dom": {
+  "mode": "asis"
+ },
+ "mk/om": {
+  "mode": "asis"
+ },
+ "mk/grom": {
+  "mode": "asis"
+ },
+ "mk/zhg": {
+  "mode": "asis"
+ },
+ "gr/palmos": {
+  "mode": "asis"
+ },
+ "gr/alpg": {
+  "mode": "asis"
+ },
+ "gr/antarsya": {
+  "mode": "asis"
+ },
+ "gr/esy": {
+  "mode": "asis"
+ },
+ "gr/kkeml": {
+  "mode": "asis"
+ },
+ "gr/dimiourgia": {
+  "mode": "asis"
+ },
+ "gr/dnra": {
+  "mode": "asis"
+ },
+ "gr/mlkke": {
+  "mode": "asis"
+ },
+ "gr/em": {
+  "mode": "asis"
+ },
+ "gr/laos": {
+  "mode": "asis"
+ },
+ "gr/ek": {
+  "mode": "asis"
+ },
+ "cy/dnm": {
+  "mode": "asis"
+ },
+ "cy/animal": {
+  "mode": "asis"
+ },
+ "tr/abp": {
+  "mode": "asis"
+ },
+ "tr/btp": {
+  "mode": "asis"
+ },
+ "tr/hakpar": {
+  "mode": "asis"
+ },
+ "tr/hkp": {
+  "mode": "asis"
+ },
+ "tr/anahtar": {
+  "mode": "asis"
+ },
+ "tr/ysp": {
+  "mode": "asis"
+ },
+ "am/heritage": {
+  "mode": "asis"
+ },
+ "am/oek": {
+  "mode": "asis"
+ },
+ "am/apricot": {
+  "mode": "asis"
+ },
+ "am/ramgavar": {
+  "mode": "asis"
+ },
+ "am/sdhp": {
+  "mode": "asis"
+ },
+ "az/gip": {
+  "mode": "asis"
+ },
+ "az/mmp": {
+  "mode": "asis"
+ },
+ "ge/ftp": {
+  "mode": "asis"
+ },
+ "ge/fsq": {
+  "mode": "asis"
+ },
+ "ge/edg": {
+  "mode": "asis"
+ },
+ "ge/chven": {
+  "mode": "asis"
+ },
+ "ge/ua": {
+  "mode": "asis"
+ },
+ "ge/peda": {
+  "mode": "asis"
+ },
+ "ge/ainar": {
+  "mode": "asis"
+ },
+ "ge/ppa": {
+  "mode": "asis"
+ },
+ "ge/armcom": {
+  "mode": "asis"
+ },
+ "ge/irafarn": {
+  "mode": "asis"
+ },
+ "ge/unityp": {
+  "mode": "asis"
+ },
+ "ru/gp": {
+  "mode": "asis"
+ },
+ "kz/baytaq": {
+  "mode": "asis"
+ },
+ "kz/dck": {
+  "mode": "asis"
+ }
+});
+
+// ---- 30 Oct: Hungarian Workers' Party, Hungarian Solidarity Movement, your logos ----
+Object.assign(window.LOGO_TWEAKS, { "hu/munkaspart": { "mode": "asis" }, "hu/szolidaritas": { "mode": "asis" } });
+
+// ---- 31 Oct: Italy to Azerbaijan, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "it/spazio": {
+  "mode": "asis"
+ },
+ "it/tempinuovi": {
+  "mode": "asis"
+ },
+ "be/mcc": {
+  "mode": "asis"
+ },
+ "es/verdesequo": {
+  "mode": "asis"
+ },
+ "es/cxg": {
+  "mode": "asis"
+ },
+ "lv/kpar": {
+  "mode": "asis"
+ },
+ "ge/gpg": {
+  "mode": "asis"
+ },
+ "az/ayp": {
+  "mode": "asis"
+ }
+});
+
+// ---- 31 Oct: Bulgarian Left, Frisian National Party, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "bg/levica": {
+  "mode": "asis"
+ },
+ "nl/fnp": {
+  "mode": "asis"
+ }
+});
+
+// ---- 1 Nov: Jamaica, Dominica, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "jm/jpp": {
+  "mode": "asis"
+ },
+ "jm/uic": {
+  "mode": "asis"
+ },
+ "dm/tud": {
+  "mode": "asis"
+ },
+ "dm/uwp": {
+  "mode": "asis"
+ }
+});
+
+// ---- 3 Nov: The Left (CZ), PNȚ-MM (RO), your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "cz/levice": {
+  "mode": "asis"
+ },
+ "ro/pntmm": {
+  "mode": "asis"
+ }
+});
+
+// ---- 3 Nov: UK to El Salvador, plus new Party of the Greens and UDMR logos, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "gb/coop": {
+  "mode": "asis"
+ },
+ "gb/liberal": {
+  "mode": "asis"
+ },
+ "be/volksliga": {
+  "mode": "asis"
+ },
+ "ca/abadv": {
+  "mode": "asis"
+ },
+ "ca/abcomm": {
+  "mode": "asis"
+ },
+ "ca/absolid": {
+  "mode": "asis"
+ },
+ "ca/bccomm": {
+  "mode": "asis"
+ },
+ "ca/bcchp": {
+  "mode": "asis"
+ },
+ "ca/canwest": {
+  "mode": "asis"
+ },
+ "ca/onpop": {
+  "mode": "asis"
+ },
+ "ca/oncomm": {
+  "mode": "asis"
+ },
+ "ca/onmod": {
+  "mode": "asis"
+ },
+ "ca/oncent": {
+  "mode": "asis"
+ },
+ "ca/onfp": {
+  "mode": "asis"
+ },
+ "ca/snsea": {
+  "mode": "asis"
+ },
+ "ca/nop": {
+  "mode": "asis"
+ },
+ "ca/blocpot": {
+  "mode": "asis"
+ },
+ "ca/equipe": {
+  "mode": "asis"
+ },
+ "ca/pmlq": {
+  "mode": "asis"
+ },
+ "ca/culinaire": {
+  "mode": "asis"
+ },
+ "ca/qccomm": {
+  "mode": "asis"
+ },
+ "ca/ppq": {
+  "mode": "asis"
+ },
+ "ca/cfp": {
+  "mode": "asis"
+ },
+ "ca/appc": {
+  "mode": "asis"
+ },
+ "ca/marijuana": {
+  "mode": "asis"
+ },
+ "ca/centrist": {
+  "mode": "asis"
+ },
+ "us/plabor": {
+  "mode": "asis"
+ },
+ "us/salt": {
+  "mode": "asis"
+ },
+ "us/wwp": {
+  "mode": "asis"
+ },
+ "us/fsp": {
+  "mode": "asis"
+ },
+ "us/afp": {
+  "mode": "asis"
+ },
+ "us/sact": {
+  "mode": "asis"
+ },
+ "us/ustp": {
+  "mode": "asis"
+ },
+ "mx/paz": {
+  "mode": "asis"
+ },
+ "bz/bpf": {
+  "mode": "asis"
+ },
+ "bz/bpp": {
+  "mode": "asis"
+ },
+ "sv/ds": {
+  "mode": "asis"
+ },
+ "sv/pais": {
+  "mode": "asis"
+ },
+ "sv/fps": {
+  "mode": "asis"
+ },
+ "sv/cd": {
+  "mode": "asis"
+ },
+ "sv/ct": {
+  "mode": "asis"
+ },
+ "bg/pz": {
+  "mode": "asis"
+ },
+ "ro/udmr": {
+  "mode": "asis"
+ }
+});
