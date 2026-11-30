@@ -11,7 +11,7 @@
     FR: "France", NL: "Netherlands", DK: "Denmark", KN: "Saint Kitts and Nevis", TT: "Trinidad and Tobago", FED: "Federal level"
   }, window.COUNTRY_NAMES || {});
   const NO_EP_COLOR = "#9aa0a6";
-  const SITE_URL = "europe-party-map.vercel.app";
+  const SITE_URL = "europepartymap.app";
   const STORE_KEY = "europe-party-map:v1";
   const NS = "http://www.w3.org/2000/svg";
   // Opened from disk (the project folder or the Desktop copy) rather than the website.
