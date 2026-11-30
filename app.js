@@ -21,15 +21,23 @@
   // ---------- Maps ----------
   // Two continents, each its own SVG. A region id that appears in both (Greenland, "GL")
   // is the same region: one pick colours it on both maps.
-  // North America's drawing (na-map-svg.js) is only downloaded when it's first needed.
+  // Each continent also has a whole-countries map (Regions: off), where a country lists its own
+  // parties and all of its regions'. Every drawing but Europe's detailed one is only downloaded
+  // when it's first needed (the file named in its <meta>, else `file`).
+  const EU_HOME = { x: 650, y: 300, w: 4550, h: 3900 }; // mainland Europe + Iceland
+  // Save image adds this area, enlarged, beside the map: the islands are too small to read otherwise.
+  const NA_INSET = { title: "Eastern Caribbean", x: 7480, y: 6880, w: 2490, h: 2180 };
   const MAPS = {
-    eu: { key: "eu", title: "Europe", src: window.MAP_SVG, home: { x: 650, y: 300, w: 4550, h: 3900 } }, // mainland Europe + Iceland
-    na: { key: "na", title: "North America", src: window.MAP_SVG_NA,
-      // Save image adds this area, enlarged, beside the map: the islands are too small to read otherwise.
-      inset: { title: "Eastern Caribbean", x: 7480, y: 6880, w: 2490, h: 2180 },
+    eu: { key: "eu", continent: "eu", title: "Europe", src: window.MAP_SVG, home: Object.assign({}, EU_HOME) },
+    na: { key: "na", continent: "na", title: "North America", src: window.MAP_SVG_NA,
+      meta: "na-map", file: "na-map-svg.js", global: "MAP_SVG_NA", inset: NA_INSET,
       // No region falls back to its group's parties here: "US" and "CA" hold the federal parties
       // (not every state's), and Bermuda, Aruba... shouldn't get their European country's parties.
-      inherit: new Set() }
+      inherit: new Set() },
+    euC: { key: "euC", continent: "eu", countries: true, title: "Europe", home: Object.assign({}, EU_HOME),
+      meta: "eu-countries-map", file: "map-svg-countries.js", global: "MAP_SVG_COUNTRIES" },
+    naC: { key: "naC", continent: "na", countries: true, title: "North America", inset: NA_INSET,
+      meta: "na-countries-map", file: "na-map-svg-countries.js", global: "MAP_SVG_NA_COUNTRIES" }
   };
   const host = document.getElementById("map");
   const allShapes = {}; // id -> [svg elements on every map]
@@ -59,10 +67,12 @@
         const g = p.dataset.group;
         p.setAttribute("aria-label", p.dataset.name + (g && g !== p.id && NAMES[g] ? `, ${NAMES[g]}` : ""));
       }
-      m.regions[p.id] = { id: p.id, name: p.dataset.name, group: p.dataset.group, map: m.key };
+      // members: on a whole-countries map, the detailed map's regions this country covers.
+      m.regions[p.id] = { id: p.id, name: p.dataset.name, group: p.dataset.group, map: m.key,
+        members: p.dataset.members ? p.dataset.members.split(" ") : null };
       (m.shapes[p.id] = m.shapes[p.id] || []).push(p);
       (allShapes[p.id] = allShapes[p.id] || []).push(p);
-      if (m.key !== "eu") p.getAttribute("d").replace(/(-?\d*\.?\d+),(-?\d*\.?\d+)/g, (_, a, b) => {
+      if (m.continent !== "eu") p.getAttribute("d").replace(/(-?\d*\.?\d+),(-?\d*\.?\d+)/g, (_, a, b) => {
         x0 = Math.min(x0, +a); x1 = Math.max(x1, +a); y0 = Math.min(y0, +b); y1 = Math.max(y1, +b);
       });
     });
@@ -70,7 +80,7 @@
       (m.shapes[c.dataset.for] = m.shapes[c.dataset.for] || []).push(c);
       (allShapes[c.dataset.for] = allShapes[c.dataset.for] || []).push(c);
     });
-    if (m.key !== "eu" && x1 > x0) {
+    if (m.continent !== "eu" && x1 > x0) {
       const pad = Math.max(x1 - x0, y1 - y0) * 0.02;
       m.full = { x: x0 - pad, y: y0 - pad, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad };
     }
@@ -93,25 +103,27 @@
   mountMap(MAPS.eu);
   if (MAPS.na.src) mountMap(MAPS.na);
   let cur = MAPS.eu; // the map on screen
-  const regionOf = id => (cur.regions && cur.regions[id]) || MAPS.eu.regions[id] || (MAPS.na.regions && MAPS.na.regions[id]) || null;
+  const regionOf = id => (cur.regions && cur.regions[id]) ||
+    ["eu", "na", "euC", "naC"].map(k => MAPS[k].regions && MAPS[k].regions[id]).find(Boolean) || null;
+  // The map a continent is shown with: detailed, or whole countries when Regions is off.
+  const mapFor = continent => MAPS[state.regions === false ? continent + "C" : continent];
 
-  const naMeta = document.querySelector('meta[name="na-map"]');
-  const NA_SRC = (naMeta && naMeta.dataset.src) || "na-map-svg.js";
-  let naLoading = null;
-  function loadNA() {
-    if (mounted(MAPS.na)) return Promise.resolve(true);
-    return naLoading = naLoading || new Promise(res => {
+  const loading = {};
+  function loadMap(m) {
+    if (mounted(m)) return Promise.resolve(true);
+    return loading[m.key] = loading[m.key] || new Promise(res => {
+      const meta = document.querySelector(`meta[name="${m.meta}"]`);
       const s = document.createElement("script");
-      s.src = NA_SRC;
+      s.src = (meta && meta.dataset.src) || m.file;
       s.onload = () => {
-        MAPS.na.src = window.MAP_SVG_NA;
-        if (!MAPS.na.src) { res(false); return; }
-        mountMap(MAPS.na);
-        MAPS.na.svg.style.display = "none";
-        Object.keys(MAPS.na.shapes).forEach(paint);
+        m.src = window[m.global];
+        if (!m.src) { delete loading[m.key]; res(false); return; }
+        mountMap(m);
+        m.svg.style.display = "none";
+        Object.keys(m.shapes).forEach(paint);
         res(true);
       };
-      s.onerror = () => { naLoading = null; res(false); };
+      s.onerror = () => { delete loading[m.key]; res(false); };
       document.head.appendChild(s);
     });
   }
@@ -135,6 +147,18 @@
 
   function partiesFor(id) {
     const r = regionOf(id);
+    if (!r || !r.members) return regionParties(id);
+    // A whole country (Regions: off): its own parties, then each region's, each party once.
+    const list = [], seen = new Set();
+    r.members.forEach(mid => regionParties(mid).forEach(p => {
+      if (!seen.has(p.id)) { seen.add(p.id); list.push(p); }
+    }));
+    return list;
+  }
+  // A region of a detailed map (looked up there, the current continent's first).
+  function regionParties(id) {
+    const sub = k => MAPS[k].regions && MAPS[k].regions[id];
+    const r = sub(cur.continent) || sub("eu") || sub("na") || null;
     const own = entry(id);
     const inherits = r && r.group !== id && (!MAPS[r.map].inherit || MAPS[r.map].inherit.has(r.group));
     const parent = inherits ? entry(r.group) : null;
@@ -252,7 +276,8 @@
     "JE JM KN KN-N KY KZ LC LI LT LU LV MC MD MD-TR ME MF MK MQ MS MT MX NI NL NO PA PL PM PR PT RO RS RU SE SI SK SM SV SX TC TR TT " +
     "TT-TOB UA US US-AK US-AL US-AR US-AZ US-CA US-CO US-CT US-DC US-DE US-FL US-GA US-HI US-IA US-ID US-IL US-IN US-KS US-KY US-LA " +
     "US-MA US-MD US-ME US-MI US-MN US-MO US-MS US-MT US-NC US-ND US-NE US-NH US-NJ US-NM US-NV US-NY US-OH US-OK US-OR US-PA US-RI " +
-    "US-SC US-SD US-TN US-TX US-UT US-VA US-VT US-WA US-WI US-WV US-WY VA VC VG VI XK").split(" ");
+    "US-SC US-SD US-TN US-TX US-UT US-VA US-VT US-WA US-WI US-WV US-WY VA VC VG VI XK " +
+    "ES-AN FR-20R IT-23 IT-BZ IT-TN BE GB BQ").split(" ");
   const LINK_INDEX = new Set(LINK_REGIONS);
   const ownCode = id => (id.includes("-") ? id.split("-").pop().toLowerCase() : null);
   function packPicks(choices) {
@@ -280,6 +305,7 @@
     if (!ids.length) return "";
     const q = new URLSearchParams();
     if (state.continent === "na") q.set("map", "na");
+    if (state.regions === false) q.set("sub", "0"); // shown without regions
     const packed = packPicks(state.choices);
     if (packed) {
       let z = null;
@@ -330,14 +356,14 @@
       try { unpackPicks(p[0] === "1" ? await inflate(p.slice(1)) : p.slice(1), choices); } catch (e) { /* damaged link */ }
     }
     q.forEach((v, k) => { if (/^[A-Z]/.test(k) && v) choices[k] = v; });
-    return Object.keys(choices).length ? { choices, map: q.get("map") === "na" ? "na" : "eu" } : null;
+    return Object.keys(choices).length ? { choices, map: q.get("map") === "na" ? "na" : "eu", regions: q.get("sub") !== "0" } : null;
   }
   const sameChoices = (a, b) => Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(k => a[k] === b[k]);
   // Read before anything saves (saving rewrites the address with your own picks).
   const sharedAtStart = readHash();
   // Opening someone's link: show their map (asking first if it would replace picks of your own).
   async function applyHash(h) {
-    if (!h || sameChoices(h.choices, state.choices)) return false;
+    if (!h || (sameChoices(h.choices, state.choices) && h.regions === (state.regions !== false))) return false;
     const mine = Object.keys(state.choices).length;
     if (mine) {
       const n = Object.keys(h.choices).length;
@@ -346,6 +372,8 @@
     }
     state.choices = h.choices;
     state.continent = h.map;
+    state.regions = h.regions;
+    showRegionsBtn();
     return true;
   }
 
@@ -465,7 +493,8 @@
     // R = radius of the circle the logo is fitted into (grows with the country's size).
     const scale = window.MAP_LOGO_SCALE || 1;
     let a = null;
-    if (LABEL_POS[id] && m.key === "eu") a = { x: LABEL_POS[id].x, y: LABEL_POS[id].y, R: (LABEL_POS[id].size || 90) / 2 };
+    // (Hand-placed spots are in Europe's coordinates, and still fit the whole-countries shapes.)
+    if (LABEL_POS[id] && m.continent === "eu") a = { x: LABEL_POS[id].x, y: LABEL_POS[id].y, R: (LABEL_POS[id].size || 90) / 2 };
     else if (micro) a = { x: +micro.getAttribute("cx"), y: +micro.getAttribute("cy"), R: 20 };
     else if (path) {
       const p = poleOf(path.getAttribute("d"));
@@ -597,7 +626,7 @@
 
   function renderSidebar(focusPid) {
     if (!selected) {
-      const pop = POPULAR[cur.key].filter(id => cur.regions[id] && partiesFor(id).length);
+      const pop = POPULAR[cur.continent].filter(id => cur.regions[id] && partiesFor(id).length);
       sidebar.innerHTML = `
         <div class="empty intro">
           <h2>Pick a country</h2>
@@ -740,8 +769,9 @@
   }
   // Opens a region from anywhere (search, the "Start with" chips), switching continent if needed.
   async function goTo(id, key) {
-    key = key || (cur.regions[id] ? cur.key : MAPS.eu.regions[id] ? "eu" : "na");
-    if (key !== cur.key) await setContinent(key);
+    const eu = mapFor("eu");
+    const m = key ? MAPS[key] : cur.regions[id] ? cur : eu.regions && eu.regions[id] ? eu : mapFor("na");
+    if (m !== cur) await setContinent(m.continent);
     if (!cur.regions[id]) return;
     if (selected !== id) selectRegion(id);
     showRegion(id);
@@ -763,7 +793,7 @@
     hits = [];
     if (q) {
       const seen = new Set();
-      [cur, MAPS.eu, MAPS.na].forEach(m => {
+      [cur, mapFor("eu"), mapFor("na")].forEach(m => {
         if (!mounted(m)) return;
         Object.values(m.regions).forEach(r => {
           if (seen.has(r.id)) return;
@@ -800,7 +830,9 @@
     drawHits();
     goTo(h.r.id, h.r.map);
   }
-  search.addEventListener("focus", () => { loadNA().then(ok => { if (ok && search.value) runSearch(); }); });
+  search.addEventListener("focus", () => {
+    Promise.all([loadMap(mapFor("eu")), loadMap(mapFor("na"))]).then(() => { if (search.value) runSearch(); });
+  });
   search.addEventListener("input", runSearch);
   search.addEventListener("keydown", e => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -963,17 +995,26 @@
   const contBtns = document.querySelectorAll("[data-continent]");
   const titleEl = document.getElementById("map-title");
   const resetBtn = document.getElementById("btn-reset");
-  async function setContinent(key) {
-    if (!MAPS[key]) key = "eu";
-    contBtns.forEach(b => b.classList.toggle("on", b.dataset.continent === key));
-    if (key === "na" && !(await loadNA())) {
-      key = "eu";
-      contBtns.forEach(b => b.classList.toggle("on", b.dataset.continent === key));
-      notice("The North America map couldn't be loaded. Check your connection and try again.");
+  async function setContinent(continent) {
+    if (continent !== "na") continent = "eu";
+    contBtns.forEach(b => b.classList.toggle("on", b.dataset.continent === continent));
+    let m = mapFor(continent);
+    if (!(await loadMap(m))) {
+      notice(`The ${m.title} map${m.countries ? " without regions" : ""} couldn't be loaded. Check your connection and try again.`);
+      m = mounted(MAPS[continent]) ? MAPS[continent] : MAPS.eu;
+      state.regions = true;
+      showRegionsBtn();
+      contBtns.forEach(b => b.classList.toggle("on", b.dataset.continent === m.continent));
     }
     if (selected) { selected = null; outline("sel"); }
-    cur = MAPS[key];
-    state.continent = key;
+    // Turning Regions on or off keeps the view where it was.
+    if (m.continent === cur.continent && m !== cur) m.vb = Object.assign({}, cur.vb);
+    const levelChanged = !!m.countries !== !!cur.countries;
+    cur = m;
+    state.continent = m.continent;
+    // A region code can mean less (Italy without its regions) or more (all of Italy) on the
+    // other kind of map, so every colour and logo is worked out again.
+    if (levelChanged) paintAll();
     Object.values(MAPS).forEach(m => { if (mounted(m)) m.svg.style.display = m === cur ? "" : "none"; });
     titleEl.textContent = `${cur.title} Party Map`;
     host.setAttribute("aria-label", `Map of ${cur.title}`);
@@ -1005,6 +1046,20 @@
     Object.keys(allShapes).forEach(renderMapLogo);
   }
   logosBtn.onclick = () => setShowLogos(!state.showLogos);
+
+  // Regions: on shows regions (Scotland, Bavaria...) as their own areas; off shows whole countries,
+  // each listing its regions' parties too.
+  const regionsBtn = document.getElementById("btn-regions");
+  function showRegionsBtn() {
+    const on = state.regions !== false;
+    regionsBtn.textContent = on ? "Regions: on" : "Regions: off";
+    regionsBtn.setAttribute("aria-pressed", String(on));
+  }
+  regionsBtn.onclick = async () => {
+    state.regions = state.regions === false;
+    showRegionsBtn();
+    await setContinent(cur.continent);
+  };
 
   // Clears the picks on the map that's on screen.
   resetBtn.onclick = async () => {
@@ -1197,7 +1252,7 @@
       c.toBlob(b => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(b);
-        a.download = cur.key === "na" ? "my-north-america-map.png" : "my-europe-map.png";
+        a.download = cur.continent === "na" ?"my-north-america-map.png" : "my-europe-map.png";
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       });
@@ -1227,6 +1282,7 @@
   // ---------- Init ----------
   (async () => {
     logosBtn.textContent = state.showLogos ? "Logos: on" : "Logos: off";
+    showRegionsBtn();
     setPanel(!!state.panelHidden);
     setMode(state.mode === "ep" ? "ep" : "party");
     await setContinent(state.continent || "eu");

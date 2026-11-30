@@ -4803,3 +4803,121 @@ Object.assign(window.LOGO_TWEAKS, {
   "mode": "asis"
  }
 });
+
+// ---- 30 Nov: South Tyrol to Corsica, and Fine Gael's new logo, your logos ----
+Object.assign(window.LOGO_TWEAKS, {
+ "it/teamk": {
+  "mode": "asis"
+ },
+ "it/stf": {
+  "mode": "asis"
+ },
+ "it/greensst": {
+  "mode": "asis"
+ },
+ "it/freiheitl": {
+  "mode": "asis"
+ },
+ "it/civicast": {
+  "mode": "asis"
+ },
+ "it/jwa": {
+  "mode": "asis"
+ },
+ "it/widmann": {
+  "mode": "asis"
+ },
+ "it/vita": {
+  "mode": "asis"
+ },
+ "it/freefr": {
+  "mode": "asis"
+ },
+ "it/wirbuerger": {
+  "mode": "asis"
+ },
+ "it/legaaa": {
+  "mode": "asis"
+ },
+ "it/campobase": {
+  "mode": "asis"
+ },
+ "it/patt": {
+  "mode": "asis"
+ },
+ "it/fassa": {
+  "mode": "asis"
+ },
+ "it/civicatn": {
+  "mode": "asis"
+ },
+ "it/ual": {
+  "mode": "asis"
+ },
+ "it/casaaut": {
+  "mode": "asis"
+ },
+ "it/dsp": {
+  "mode": "asis"
+ },
+ "it/alternativa": {
+  "mode": "asis"
+ },
+ "it/unpop": {
+  "mode": "asis"
+ },
+ "it/uv": {
+  "mode": "asis"
+ },
+ "it/rv": {
+  "mode": "asis"
+ },
+ "it/adc": {
+  "mode": "asis"
+ },
+ "it/plauto": {
+  "mode": "asis"
+ },
+ "it/retecivica": {
+  "mode": "asis"
+ },
+ "it/vdaaperta": {
+  "mode": "asis"
+ },
+ "it/vdafutura": {
+  "mode": "asis"
+ },
+ "es/adelante": {
+  "mode": "asis"
+ },
+ "es/porand": {
+  "mode": "asis"
+ },
+ "es/cienxcien": {
+  "mode": "asis"
+ },
+ "es/ipa": {
+  "mode": "asis"
+ },
+ "es/andporsi": {
+  "mode": "asis"
+ },
+ "es/jaenmas": {
+  "mode": "asis"
+ },
+ "fr/femu": {
+  "mode": "asis"
+ },
+ "fr/pnc": {
+  "mode": "asis"
+ },
+ "fr/corslib": {
+  "mode": "asis"
+ },
+ "fr/rinnovu": {
+  "mode": "asis"
+ },
+ "ie/fg": {
+  "mode": "asis"
+ }
+});

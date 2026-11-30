@@ -6,8 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Europe Party Map</title>
   <meta name="description" content="Pick a political party in every country and region of Europe and North America, colour the map with your choices, and share it or save it as an image.">
-  <meta name="data-updated" content="2026-11-03">
+  <meta name="data-updated" content="2026-11-30">
   <meta name="na-map" data-src="na-map-svg.js?v=c5b915091d96">
+  <meta name="eu-countries-map" data-src="map-svg-countries.js?v=01daf207d5c1">
+  <meta name="na-countries-map" data-src="na-map-svg-countries.js?v=b249af93810d">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://europepartymap.app/">
   <meta property="og:title" content="Europe Party Map">
@@ -40,6 +42,7 @@
           <button type="button" id="btn-more" class="btn btn-more" aria-haspopup="true" aria-expanded="false" aria-controls="more-menu" aria-label="More actions">&#x22EF;</button>
           <div class="more" id="more-menu">
             <button type="button" id="btn-logos" class="btn" aria-pressed="true">Logos: on</button>
+            <button type="button" id="btn-regions" class="btn" aria-pressed="true" title="Show regions such as Scotland and Bavaria separately, or whole countries only">Regions: on</button>
             <button type="button" id="btn-share" class="btn">Copy link</button>
             <button type="button" id="btn-png" class="btn">Save image</button>
             <button type="button" id="btn-reset" class="btn">Reset Europe</button>
@@ -81,10 +84,10 @@
     </form>
   </dialog>
 
-  <script defer src="map-svg.js?v=d3979091f4d0"></script>
-  <script defer src="parties.js?v=de472cfe0cc4"></script>
-  <script defer src="logo-tweaks.js?v=38e9cf84db8a"></script>
-  <script defer src="app.js?v=4044d9cc97d1"></script>
-  <script defer src="logo-data.js?v=ca1e2039a704" id="logo-data"></script>
+  <script defer src="map-svg.js?v=c1202982a2c7"></script>
+  <script defer src="parties.js?v=9e9db912f7c1"></script>
+  <script defer src="logo-tweaks.js?v=bcfe3cc445ac"></script>
+  <script defer src="app.js?v=e440c9c7b1ed"></script>
+  <script defer src="logo-data.js?v=5931232f8f9a" id="logo-data"></script>
 </body>
 </html>

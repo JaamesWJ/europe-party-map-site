@@ -3002,3 +3002,84 @@ add("SV", [
   ["cd", "Democratic Change", "CD", "Democratic Change (El Salvador)", null, "#FFFF00"],
   ["ct", "Total Change", "CT", null, null, "#3D7E4E"]
 ]);
+
+// ---- 30 Nov: the new map regions (South Tyrol, Trentino, Aosta Valley, Andalusia, Corsica) ----
+// A party moved from a country to one of its regions is taken out of the country's list, so it
+// shows only there (and, with Regions off, still in the whole country's list).
+(() => {
+  const list = k => (Array.isArray(P[k]) ? P[k] : P[k].parties);
+  const take = (k, id) => { const l = list(k), i = l.findIndex(p => p.id === id); return l.splice(i, 1)[0]; };
+
+  // South Tyrol: the SVP moves here from Italy; Lega runs as Lega Alto Adige Südtirol.
+  const svp = take("IT", "svp");
+  svp.ep = "EPP";
+  P["IT-BZ"] = { inherit: true, exclude: ["lega"], parties: [svp] };
+  add("IT-BZ", [
+  ["teamk", "Team K", "Team K", "Team K", "Renew", "#FFED00"],
+  ["stf", "South Tyrolean Freedom", "STF", "South Tyrolean Freedom", null, "#C00D1E"],
+  ["greensst", "Greens", "Greens", "Greens (South Tyrol)", "Greens/EFA", "#7BC242"],
+  ["freiheitl", "Die Freiheitlichen", "dF", "Die Freiheitlichen", null, "#1C5CA6"],
+  ["civicast", "The Civic List", "Civica", "The Civic List (South Tyrol)", null, "#6295C8"],
+  ["jwa", "JWA List", "JWA", "JWA List", null, "#E84617"],
+  ["widmann", "For South Tyrol with Widmann", "Widmann", "For South Tyrol with Widmann", null, "#353840"],
+  ["vita", "Life", "Vita", null, null, "#0058C8"],
+  ["freefr", "Free Group", "FF", null, null, "#0B6E82"],
+  ["wirbuerger", "Us Citizens", "WB-NC", null, null, "#B54229"],
+  ["legaaa", "Lega Alto Adige Südtirol", "Lega", "Lega Alto Adige Südtirol", "PfE", "#008000"]
+  ]);
+  const st = id => P["IT-BZ"].parties.find(p => p.id === id);
+
+  // Trentino: shares several parties with South Tyrol (the same entries); Green Europe comes from Italy.
+  P["IT-TN"] = { inherit: true, parties: [svp] };
+  add("IT-TN", [
+  ["campobase", "Campobase", "Campobase", "Campobase", null, "#96BF0D"],
+  ["patt", "Trentino Tyrolean Autonomist Party", "PATT", "Trentino Tyrolean Autonomist Party", "EPP", "#1A171E"],
+  ["fassa", "Fassa Association", "Fassa", "Fassa Association", null, "#39B5BD"]
+  ]);
+  list("IT-TN").push(st("teamk"), st("stf"), st("greensst"));
+  add("IT-TN", [ ["civicatn", "The Civic List", "La Civica", "The Civic List (Trentino)", null, "#A11542"] ]);
+  list("IT-TN").push(st("vita"), st("wirbuerger"), st("civicast"));
+  add("IT-TN", [
+  ["ual", "Ladin Autonomist Union", "UAL", "Ladin Autonomist Union", null, "#2BA9DC"],
+  ["casaaut", "Autonomy House", "CA.eu", "Autonomy House", null, "#FFFF01"]
+  ]);
+
+  add("IT", [
+  ["dsp", "Sovereign Popular Democracy", "DSP", "Sovereign Popular Democracy", null, "#48061C"],
+  ["alternativa", "Alternativa", "Alt", "Alternativa (Italian political party)", null, "#EE7622"],
+  ["unpop", "People's Union", "UP", "People's Union (Italy)", null, "#71256A"]
+  ]);
+
+  P["IT-23"] = { inherit: true, parties: [] };
+  add("IT-23", [
+  ["uv", "Valdostan Union", "UV", "Valdostan Union", null, "#4A9FD5"],
+  ["rv", "Valdostan Renaissance", "RV", "The Valdostan Renaissance", null, "#54A5D9"],
+  ["adc", "Autonomists of the Centre", "AdC", "Autonomists of the Centre", null, "#113160"],
+  ["plauto", "For Autonomy", "PlA", "For Autonomy", null, "#9DD4F3"],
+  ["retecivica", "Civic Network", "RC", "Civic Network", null, "#F77321"],
+  ["vdaaperta", "Open Aosta Valley", "VdAA", "Open Aosta Valley", null, "#4DA130"],
+  ["vdafutura", "Future Aosta Valley", "VdAF", "Future Aosta Valley", null, "#5A99C1"]
+  ]);
+
+  // Greens Equo: all of Spain, not just Galicia.
+  list("ES").push(take("ES-GA", "verdesequo"));
+  P["ES-AN"] = { inherit: true, parties: [] };
+  add("ES-AN", [
+  ["adelante", "Forward Andalusia", "AA", "Adelante Andalucía (2021)", null, "#24C87F"],
+  ["porand", "For Andalusia", "PorA", "Por Andalucía", null, "#009B7D"],
+  ["cienxcien", "100x100 United", "100x100", null, null, "#E96211"],
+  ["ipa", "Andalusian People's Initiative", "IPA", "Andalusian People's Initiative", null, "#004B22"],
+  ["andporsi", "Andalusia by Itself", "AxSí", "Andalucía por Sí", null, "#73B000"],
+  ["jaenmas", "Jaén Merece Más", "JM+", "Jaén Merece Más", null, "#6D6B3B"]
+  ]);
+
+  // Corsica: the Bonapartist Central Committee moves here from France, second on the list.
+  P["FR-20R"] = { inherit: true, parties: [] };
+  add("FR-20R", [ ["femu", "Femu a Corsica", "Femu", "Femu a Corsica", null, "#E7511E"] ]);
+  list("FR-20R").push(take("FR", "ccb"));
+  add("FR-20R", [
+  ["pnc", "Party of the Corsican Nation", "PNC", "Party of the Corsican Nation", null, "#ED7403"],
+  ["corslib", "Corsica Libera", "CL", "Corsica Libera", null, "#E50001"],
+  ["rinnovu", "Rinnovu", "Rinnovu", "Rinnovu", null, "#500F0B"]
+  ]);
+})();

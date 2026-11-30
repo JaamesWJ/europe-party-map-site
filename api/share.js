@@ -11,7 +11,7 @@ const MAX = 8000;
 const ID = /^[0-9A-Za-z]{8,12}$/;
 const B62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 
-// Only what the site writes into links: map=na, p=<packed picks>, REGION=party.
+// Only what the site writes into links: map=na, sub=0, p=<packed picks>, REGION=party.
 function valid(text) {
   if (typeof text !== "string" || !text || text.length > MAX) return false;
   const q = new URLSearchParams(text);
@@ -19,6 +19,7 @@ function valid(text) {
   for (const [k, v] of q) {
     n++;
     if (k === "map") { if (v !== "na" && v !== "eu") return false; }
+    else if (k === "sub") { if (v !== "0") return false; } // shown without regions
     else if (k === "p") { if (!/^[01][\w,~.%\-À-ɏ]*$/.test(v)) return false; }
     else if (!/^[A-Z][A-Z0-9-]{0,9}$/.test(k) || !/^[\wÀ-ɏ-]{1,40}$/.test(v)) return false;
   }
