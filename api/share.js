@@ -18,7 +18,7 @@ function valid(text) {
   let n = 0;
   for (const [k, v] of q) {
     n++;
-    if (k === "map") { if (v !== "na" && v !== "eu") return false; }
+    if (k === "map") { if (v !== "na" && v !== "eu" && v !== "as") return false; }
     else if (k === "sub") { if (v !== "0") return false; } // shown without regions
     else if (k === "p") { if (!/^[01][\w,~.%\-À-ɏ]*$/.test(v)) return false; }
     else if (!/^[A-Z][A-Z0-9-]{0,9}$/.test(k) || !/^[\wÀ-ɏ-]{1,40}$/.test(v)) return false;

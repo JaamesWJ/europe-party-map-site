@@ -37,8 +37,13 @@
     euC: { key: "euC", continent: "eu", countries: true, title: "Europe", home: Object.assign({}, EU_HOME),
       meta: "eu-countries-map", file: "map-svg-countries.js", global: "MAP_SVG_COUNTRIES" },
     naC: { key: "naC", continent: "na", countries: true, title: "North America", inset: NA_INSET,
-      meta: "na-countries-map", file: "na-map-svg-countries.js", global: "MAP_SVG_NA_COUNTRIES" }
+      meta: "na-countries-map", file: "na-map-svg-countries.js", global: "MAP_SVG_NA_COUNTRIES" },
+    // Asia: regions without their own entry fall back to their country's parties (Kerala -> India).
+    as: { key: "as", continent: "as", title: "Asia", meta: "asia-map", file: "asia-map-svg.js", global: "MAP_SVG_ASIA" },
+    asC: { key: "asC", continent: "as", countries: true, title: "Asia",
+      meta: "asia-countries-map", file: "asia-map-svg-countries.js", global: "MAP_SVG_ASIA_COUNTRIES" }
   };
+  const CONTINENTS = ["eu", "na", "as"];
   const host = document.getElementById("map");
   const allShapes = {}; // id -> [svg elements on every map]
 
@@ -104,7 +109,7 @@
   if (MAPS.na.src) mountMap(MAPS.na);
   let cur = MAPS.eu; // the map on screen
   const regionOf = id => (cur.regions && cur.regions[id]) ||
-    ["eu", "na", "euC", "naC"].map(k => MAPS[k].regions && MAPS[k].regions[id]).find(Boolean) || null;
+    ["eu", "na", "as", "euC", "naC", "asC"].map(k => MAPS[k].regions && MAPS[k].regions[id]).find(Boolean) || null;
   // The map a continent is shown with: detailed, or whole countries when Regions is off.
   const mapFor = continent => MAPS[state.regions === false ? continent + "C" : continent];
 
@@ -158,7 +163,7 @@
   // A region of a detailed map (looked up there, the current continent's first).
   function regionParties(id) {
     const sub = k => MAPS[k].regions && MAPS[k].regions[id];
-    const r = sub(cur.continent) || sub("eu") || sub("na") || null;
+    const r = sub(cur.continent) || sub("eu") || sub("na") || sub("as") || null;
     const own = entry(id);
     const inherits = r && r.group !== id && (!MAPS[r.map].inherit || MAPS[r.map].inherit.has(r.group));
     const parent = inherits ? entry(r.group) : null;
@@ -304,7 +309,7 @@
     const ids = Object.keys(state.choices);
     if (!ids.length) return "";
     const q = new URLSearchParams();
-    if (state.continent === "na") q.set("map", "na");
+    if (state.continent === "na" || state.continent === "as") q.set("map", state.continent);
     if (state.regions === false) q.set("sub", "0"); // shown without regions
     const packed = packPicks(state.choices);
     if (packed) {
@@ -356,7 +361,7 @@
       try { unpackPicks(p[0] === "1" ? await inflate(p.slice(1)) : p.slice(1), choices); } catch (e) { /* damaged link */ }
     }
     q.forEach((v, k) => { if (/^[A-Z]/.test(k) && v) choices[k] = v; });
-    return Object.keys(choices).length ? { choices, map: q.get("map") === "na" ? "na" : "eu", regions: q.get("sub") !== "0" } : null;
+    return Object.keys(choices).length ? { choices, map: CONTINENTS.includes(q.get("map")) ? q.get("map") : "eu", regions: q.get("sub") !== "0" } : null;
   }
   const sameChoices = (a, b) => Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(k => a[k] === b[k]);
   // Read before anything saves (saving rewrites the address with your own picks).
@@ -595,7 +600,8 @@
   const updatedMeta = document.querySelector('meta[name="data-updated"]');
   const UPDATED = updatedMeta && updatedMeta.content
     ? new Date(updatedMeta.content + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
-  const POPULAR = { eu: ["DE", "FR", "GB", "IT", "ES", "PL", "UA", "NL"], na: ["US", "CA", "MX", "CU"] };
+  const POPULAR = { eu: ["DE", "FR", "GB", "IT", "ES", "PL", "UA", "NL"], na: ["US", "CA", "MX", "CU"],
+    as: ["IN", "JP", "KR", "TW", "ID", "PH", "PK", "BD"] };
 
   // The logo goes straight into the row when its address is known (always, once logo-data.js
   // has loaded), so the browser fetches every logo at once and nothing is swapped in later.
@@ -769,8 +775,8 @@
   }
   // Opens a region from anywhere (search, the "Start with" chips), switching continent if needed.
   async function goTo(id, key) {
-    const eu = mapFor("eu");
-    const m = key ? MAPS[key] : cur.regions[id] ? cur : eu.regions && eu.regions[id] ? eu : mapFor("na");
+    const m = key ? MAPS[key] : cur.regions[id] ? cur :
+      CONTINENTS.map(mapFor).find(x => x.regions && x.regions[id]) || mapFor("na");
     if (m !== cur) await setContinent(m.continent);
     if (!cur.regions[id]) return;
     if (selected !== id) selectRegion(id);
@@ -793,7 +799,7 @@
     hits = [];
     if (q) {
       const seen = new Set();
-      [cur, mapFor("eu"), mapFor("na")].forEach(m => {
+      [cur, ...CONTINENTS.map(mapFor)].forEach(m => {
         if (!mounted(m)) return;
         Object.values(m.regions).forEach(r => {
           if (seen.has(r.id)) return;
@@ -831,7 +837,7 @@
     goTo(h.r.id, h.r.map);
   }
   search.addEventListener("focus", () => {
-    Promise.all([loadMap(mapFor("eu")), loadMap(mapFor("na"))]).then(() => { if (search.value) runSearch(); });
+    Promise.all(CONTINENTS.map(c => loadMap(mapFor(c)))).then(() => { if (search.value) runSearch(); });
   });
   search.addEventListener("input", runSearch);
   search.addEventListener("keydown", e => {
@@ -996,7 +1002,7 @@
   const titleEl = document.getElementById("map-title");
   const resetBtn = document.getElementById("btn-reset");
   async function setContinent(continent) {
-    if (continent !== "na") continent = "eu";
+    if (!CONTINENTS.includes(continent)) continent = "eu";
     contBtns.forEach(b => b.classList.toggle("on", b.dataset.continent === continent));
     let m = mapFor(continent);
     if (!(await loadMap(m))) {
@@ -1252,7 +1258,7 @@
       c.toBlob(b => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(b);
-        a.download = cur.continent === "na" ?"my-north-america-map.png" : "my-europe-map.png";
+        a.download = { na: "my-north-america-map.png", as: "my-asia-map.png" }[cur.continent] || "my-europe-map.png";
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       });
