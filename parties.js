@@ -3083,3 +3083,6 @@ add("SV", [
   ["rinnovu", "Rinnovu", "Rinnovu", "Rinnovu", null, "#500F0B"]
   ]);
 })();
+
+// ---- 30 Nov: People's National Movement (Trinidad) ----
+add("TT", [ ["pnm", "People's National Movement", "PNM", "People's National Movement", null, "#EB1E26"] ]);

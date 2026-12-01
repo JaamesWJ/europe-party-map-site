@@ -4921,3 +4921,22 @@ Object.assign(window.LOGO_TWEAKS, {
   "mode": "asis"
  }
 });
+
+// ---- 30 Nov: new Widmann, Autonomists of the Centre, For Andalusia, 100x100 United logos; PNM ----
+Object.assign(window.LOGO_TWEAKS, {
+ "it/widmann": {
+  "mode": "asis"
+ },
+ "it/adc": {
+  "mode": "asis"
+ },
+ "es/porand": {
+  "mode": "asis"
+ },
+ "es/cienxcien": {
+  "mode": "asis"
+ },
+ "tt/pnm": {
+  "mode": "asis"
+ }
+});
