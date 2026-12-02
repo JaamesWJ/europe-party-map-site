@@ -51,7 +51,7 @@ window.LOGO_TWEAKS = {
   // Spain
   "es/sumar": { crop: [0, 0.2, 1, 0.8] },
   "es/cs":    { crop: [0, 0, 1, 0.62] },
-  "es/bng":   { crop: [0, 0, 1, 0.78] },
+  "es/bng":   { mode: "asis" },
   "es/gb":    { crop: [0.2, 0, 0.6, 0.7], mode: "white" },
 
   // Portugal
@@ -5090,9 +5090,6 @@ Object.assign(window.LOGO_TWEAKS, {
  "pk/tlp": {
   "mode": "asis"
  },
- "pk/juif2": {
-  "mode": "asis"
- },
  "pk/ji": {
   "mode": "asis"
  },
@@ -5244,6 +5241,262 @@ Object.assign(window.LOGO_TWEAKS, {
   "mode": "asis"
  },
  "kr/green": {
+  "mode": "asis"
+ }
+});
+
+// ---- 3 Dec: East Asian parties' logos (as given) ----
+Object.assign(window.LOGO_TWEAKS, {
+ "kr/nfdp": {
+  "mode": "asis"
+ },
+ "kr/pinetree": {
+  "mode": "asis"
+ },
+ "kr/nrp": {
+  "mode": "asis"
+ },
+ "kr/saenuri": {
+  "mode": "asis"
+ },
+ "kr/ldp": {
+  "mode": "asis"
+ },
+ "kr/christian": {
+  "mode": "asis"
+ },
+ "kr/gnup": {
+  "mode": "asis"
+ },
+ "kr/orp": {
+  "mode": "asis"
+ },
+ "kr/gkp": {
+  "mode": "asis"
+ },
+ "kr/women": {
+  "mode": "asis"
+ },
+ "kr/cip": {
+  "mode": "asis"
+ },
+ "kr/labor": {
+  "mode": "asis"
+ },
+ "jp/ldp": {
+  "mode": "asis"
+ },
+ "jp/drp": {
+  "mode": "asis"
+ },
+ "jp/komeito": {
+  "mode": "asis"
+ },
+ "jp/dpfp": {
+  "mode": "asis"
+ },
+ "jp/ishin": {
+  "mode": "asis"
+ },
+ "jp/sanseito": {
+  "mode": "asis"
+ },
+ "jp/mirai": {
+  "mode": "asis"
+ },
+ "jp/jcp": {
+  "mode": "asis"
+ },
+ "jp/life": {
+  "mode": "asis"
+ },
+ "jp/cpj": {
+  "mode": "asis"
+ },
+ "jp/genzei": {
+  "mode": "asis"
+ },
+ "jp/sdp": {
+  "mode": "asis"
+ },
+ "jp/nsp": {
+  "mode": "asis"
+ },
+ "jp/greens": {
+  "mode": "asis"
+ },
+ "jp/hrp": {
+  "mode": "asis"
+ },
+ "jp/tomin": {
+  "mode": "asis"
+ },
+ "jp/net": {
+  "mode": "asis"
+ },
+ "jp/osmp": {
+  "mode": "asis"
+ },
+ "tw/dpp": {
+  "mode": "asis"
+ },
+ "tw/kmt": {
+  "mode": "asis"
+ },
+ "tw/tpp": {
+  "mode": "asis"
+ },
+ "tw/npp": {
+  "mode": "asis"
+ },
+ "tw/obasang": {
+  "mode": "asis"
+ },
+ "tw/green": {
+  "mode": "asis"
+ },
+ "tw/tsp": {
+  "mode": "asis"
+ },
+ "tw/sdp": {
+  "mode": "asis"
+ },
+ "tw/pfp": {
+  "mode": "asis"
+ },
+ "tw/sor": {
+  "mode": "asis"
+ },
+ "tw/tsu": {
+  "mode": "asis"
+ },
+ "tw/newparty": {
+  "mode": "asis"
+ },
+ "tw/jrp": {
+  "mode": "asis"
+ },
+ "tw/iisw": {
+  "mode": "asis"
+ },
+ "tw/cupp": {
+  "mode": "asis"
+ },
+ "tw/formosa": {
+  "mode": "asis"
+ },
+ "tw/npsu": {
+  "mode": "asis"
+ },
+ "tw/zsm": {
+  "mode": "asis"
+ },
+ "tw/pdp": {
+  "mode": "asis"
+ },
+ "cn/impp": {
+  "mode": "asis"
+ },
+ "cn/smc": {
+  "mode": "asis"
+ },
+ "cn/etge": {
+  "mode": "asis"
+ },
+ "cn/tip": {
+  "mode": "asis"
+ },
+ "cn/ndpt": {
+  "mode": "asis"
+ },
+ "cn/ppt": {
+  "mode": "asis"
+ },
+ "hk/dab": {
+  "mode": "asis"
+ },
+ "hk/bpa": {
+  "mode": "asis"
+ },
+ "hk/ftu": {
+  "mode": "asis"
+ },
+ "hk/liberal": {
+  "mode": "asis"
+ },
+ "hk/hkfew": {
+  "mode": "asis"
+ },
+ "hk/npp": {
+  "mode": "asis"
+ },
+ "hk/kwnd": {
+  "mode": "asis"
+ },
+ "hk/flu": {
+  "mode": "asis"
+ },
+ "hk/roundtable": {
+  "mode": "asis"
+ },
+ "hk/pp": {
+  "mode": "asis"
+ },
+ "hk/ps": {
+  "mode": "asis"
+ },
+ "hk/ntas": {
+  "mode": "asis"
+ },
+ "hk/tuc": {
+  "mode": "asis"
+ },
+ "hk/adpl": {
+  "mode": "asis"
+ },
+ "hk/cra": {
+  "mode": "asis"
+ },
+ "hk/civic": {
+  "mode": "asis"
+ },
+ "hk/labour": {
+  "mode": "asis"
+ },
+ "hk/nwsc": {
+  "mode": "asis"
+ },
+ "hk/ncf": {
+  "mode": "asis"
+ },
+ "hk/nphk": {
+  "mode": "asis"
+ },
+ "hk/pod": {
+  "mode": "asis"
+ },
+ "hk/pc": {
+  "mode": "asis"
+ },
+ "hk/third": {
+  "mode": "asis"
+ },
+ "mo/ucam": {
+  "mode": "asis"
+ },
+ "mo/newhope": {
+  "mode": "asis"
+ },
+ "mo/ugamm": {
+  "mode": "asis"
+ },
+ "mo/faom": {
+  "mode": "asis"
+ },
+ "mo/umg": {
+  "mode": "asis"
+ },
+ "mo/women": {
   "mode": "asis"
  }
 });

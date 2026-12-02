@@ -499,7 +499,10 @@
     const scale = window.MAP_LOGO_SCALE || 1;
     let a = null;
     // (Hand-placed spots are in Europe's coordinates, and still fit the whole-countries shapes.)
+    const LPA = window.LABEL_POS_AS || {};
     if (LABEL_POS[id] && m.continent === "eu") a = { x: LABEL_POS[id].x, y: LABEL_POS[id].y, R: (LABEL_POS[id].size || 90) / 2 };
+    // Asia's hand-placed spots are in the Asia map's coordinates.
+    else if (LPA[id] && m.continent === "as") a = { x: LPA[id].x, y: LPA[id].y, R: (LPA[id].size || 90) / 2 };
     else if (micro) a = { x: +micro.getAttribute("cx"), y: +micro.getAttribute("cy"), R: 20 };
     else if (path) {
       const p = poleOf(path.getAttribute("d"));
@@ -658,6 +661,9 @@
 
     // A radio group: one party per region. The Wikipedia link sits beside the radio, not inside it.
     const focusable = chosen ? chosen.id : list.length && list[0].id;
+    // A party with no Wikipedia article links to the country's list of political parties.
+    const LISTS = window.PARTY_LISTS || {};
+    const wikiOf = p => p.wiki || LISTS[selected] || LISTS[r.group] || LISTS[(p._folder || "").toUpperCase()] || null;
     const body = list.length
       ? `<div class="party-list" role="radiogroup" aria-label="Parties in ${esc(r.name)}">${list.map(p => `
           <div class="party${chosen && chosen.id === p.id ? " selected" : ""}" data-pid="${esc(p.id)}" style="--pc:${p.color}">
@@ -665,7 +671,7 @@
               ${logoHTML(p)}
               <span class="ptext"><span class="pname">${esc(p.name)}</span>${p.abbr ? `<span class="pabbr">${esc(p.abbr)}</span>` : ""}</span>
             </button>
-            ${p.wiki ? `<a class="wiki" href="${esc(wikiURL(p.wiki))}" target="_blank" rel="noopener" title="${esc(p.name)} on Wikipedia" aria-label="${esc(p.name)} on Wikipedia">W</a>` : ""}
+            ${wikiOf(p) ? `<a class="wiki" href="${esc(wikiURL(wikiOf(p)))}" target="_blank" rel="noopener" title="${esc(p.name)} on Wikipedia" aria-label="${esc(p.name)} on Wikipedia">W</a>` : ""}
             ${epHTML(p)}
           </div>`).join("")}</div>`
       : `<div class="empty"><p>No parties are listed for <strong>${esc(r.name)}</strong> yet.</p>${LOCAL

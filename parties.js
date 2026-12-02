@@ -52,6 +52,13 @@ window.LABEL_POS = {
   "IT": { x: 2710, y: 3450, size: 250 }
 };
 
+// The same for the Asia map (in its own coordinates).
+window.LABEL_POS_AS = {
+  "RU": { x: 2700, y: 1450, size: 1240 },
+  "KP": { x: 3928, y: 3085, size: 125 },
+  "CN-NM": { x: 3495, y: 2830, size: 290 }
+};
+
 // Makes every map logo bigger (>1) or smaller (<1).
 window.MAP_LOGO_SCALE = 1;
 // The same, per country (region id or country group).
@@ -3157,7 +3164,6 @@ add("PK", [
   ["sic", "Sunni Ittihad Council", "SIC", "Sunni Ittihad Council", null, "#2F4F4F"],
   ["mwm", "Majlis Wahdat-e-Muslimeen", "MWM", "Majlis Wahdat-e-Muslimeen", null, "#0B9A51"],
   ["tlp", "Tehreek-e-Labbaik Pakistan", "TLP", "Tehreek-e-Labbaik Pakistan", null, "#118642"],
-  ["juif2", "Jamiat Ulema-e-Islam – F", "JUI(F)", "Jamiat Ulema-e-Islam – F", null, "#100D0F"],
   ["ji", "Jamaat-e-Islami Pakistan", "JI", "Jamaat-e-Islami Pakistan", null, "#078EDF"],
   ["anp", "Awami National Party", "ANP", "Awami National Party", null, "#D92919"],
   ["pmml", "Pakistan Markazi Muslim League", "PMML", "Pakistan Markazi Muslim League", null, "#086642"],
@@ -3223,3 +3229,158 @@ add("KR", [
   ["lup", "Liberal Unification Party", "LUP", "Liberal Unification Party", null, "#060A72"],
   ["green", "Green Party Korea", "GPK", "Green Party Korea", null, "#4EB233"]
 ]);
+
+// ---- 3 Dec: East Asian party lists ----
+P["KR"] = P["KR"] || [];
+add("KR", [
+  ["nfdp", "New Future Democratic Party", "NFDP", "New Future Democratic Party", null, "#3DBABD"],
+  ["pinetree", "Pine Tree Party", "Pine Tree", "Pine Tree Party (South Korea)", null, "#1A246B"],
+  ["nrp", "National Revolutionary Party", "NRP", "National Revolutionary Party (South Korea, 2020)", null, "#E7312E"],
+  ["gnp", "Grand National Party", "GNP", "Liberty Korea Party", null, "#E32B34"],
+  ["saenuri", "Saenuri Party", "Saenuri", "Saenuri Party (2017)", null, "#9E1737"],
+  ["ldp", "Liberal Democratic Party", "LDP", "Liberal Democratic Party (South Korea)", null, "#054EA0"],
+  ["christian", "Christian Party", "CPK", "ko:기독당 (대한민국)", null, "#0167B7"],
+  ["gnup", "Grand National Unity Party", "GNUP", "ko:국민대통합당 (2017년)", null, "#002C5B"],
+  ["orp", "Our Republican Party", "ORP", "Our Republican Party (2020)", null, "#009942"],
+  ["gkp", "Great Korea Party", "GKP", "Great Korea Party", null, "#005FB1"],
+  ["women", "Women's Party", "WP", "Women's Party (South Korea)", null, "#6400AA"],
+  ["cip", "Centre Innovation Party", "CIP", "Centre Innovation Party", null, "#553F76"],
+  ["labor", "Labor Party", "Labor", "Labor Party (South Korea)", null, "#FF0000"]
+]);
+P["JP"] = P["JP"] || [];
+add("JP", [
+  ["ldp", "Liberal Democratic Party", "LDP", "Liberal Democratic Party (Japan)", null, "#D7003A"],
+  ["drp", "Democratic Reform Party", "DRP", "Democratic Reform Party (Japan, 2026)", null, "#1446B4"],
+  ["komeito", "Komeito", "Komeito", "Komeito", null, "#F55881"],
+  ["dpfp", "Democratic Party For the People", "DPFP", "Democratic Party For the People", null, "#FFBA00"],
+  ["ishin", "Japan Innovation Party", "Ishin", "Japan Innovation Party", null, "#B8CE43"],
+  ["sanseito", "Sanseitō", "Sanseitō", "Sanseitō", null, "#EB6800"],
+  ["mirai", "Team Mirai", "Mirai", "Team Mirai", null, "#88E0CB"],
+  ["jcp", "Japanese Communist Party", "JCP", "Japanese Communist Party", null, "#CC0099"],
+  ["life", "Party of Life", "PoL", "Party of Life (Japan)", null, "#E3007E"],
+  ["cpj", "Conservative Party of Japan", "CPJ", "Conservative Party of Japan", null, "#0A82DC"],
+  ["genzei", "Tax Cuts Japan and Yukoku Alliance", "Genzei", "Tax Cuts Japan and Yukoku Alliance", null, "#18378A"],
+  ["sdp", "Social Democratic Party", "SDP", "Social Democratic Party (Japan)", null, "#01A8EC"],
+  ["nsp", "New Socialist Party", "NSP", "New Socialist Party of Japan", null, "#6EB92B"],
+  ["greens", "Greens Japan", "Greens", "Greens Japan", null, "#59C134"],
+  ["hrp", "Happiness Realization Party", "HRP", "Happiness Realization Party", null, "#00ACDF"]
+]);
+P["JP-13"] = P["JP-13"] || { inherit: true, parties: [] };
+add("JP-13", [
+  ["tomin", "Tomin First no Kai", "Tomin First", "Tomin First no Kai", null, "#007647"],
+  ["net", "Tokyo Seikatsusha Network", "NET", "Tokyo Seikatsusha Network", null, "#189C7D"]
+]);
+P["JP-27"] = P["JP-27"] || { inherit: true, parties: [] };
+add("JP-27", [
+  ["oishin", "Osaka Restoration Association", "Osaka Ishin", "Osaka Restoration Association", null, "#7AC743"]
+]);
+P["JP-47"] = P["JP-47"] || { inherit: true, parties: [] };
+add("JP-47", [
+  ["osmp", "Okinawa Social Mass Party", "OSMP", "Okinawa Social Mass Party", null, "#009140"]
+]);
+P["TW"] = P["TW"] || [];
+add("TW", [
+  ["dpp", "Democratic Progressive Party", "DPP", "Democratic Progressive Party", null, "#009A00"],
+  ["kmt", "Kuomintang", "KMT", "Kuomintang", null, "#0000AA"],
+  ["tpp", "Taiwan People's Party", "TPP", "Taiwan People's Party", null, "#28C8C8"],
+  ["npp", "New Power Party", "NPP", "New Power Party", null, "#FFE221"],
+  ["obasang", "Taiwan Obasang Political Equality Party", "TOPEP", "Taiwan Obasang Political Equality Party", null, "#F2E7D3"],
+  ["green", "Green Party Taiwan", "GPT", "Green Party Taiwan", null, "#67B37E"],
+  ["tsp", "Taiwan Statebuilding Party", "TSP", "Taiwan Statebuilding Party", null, "#A63F24"],
+  ["sdp", "Social Democratic Party", "SDP", "Social Democratic Party (Taiwan)", null, "#FF3366"],
+  ["pfp", "People First Party", "PFP", "People First Party (Taiwan)", null, "#FE6407"],
+  ["sor", "FoRmosan SoR Party", "SoR", "FoRmosan SoR Party", null, "#CEBAC6"],
+  ["tsu", "Taiwan Solidarity Party", "TSU", "Taiwan Solidarity Party", null, "#AB6300"],
+  ["newparty", "New Party", "NP", "New Party (Taiwan)", null, "#FFDB00"],
+  ["jrp", "Judicial Revolution Party", "JRP", "zh:司法改革黨", null, "#549DC0"],
+  ["iisw", "Institutional Island of Saving the World", "IISW", "zh:永久和平自然法", null, "#5E843B"],
+  ["cupp", "Chinese Unification Promotion Party", "CUPP", "Chinese Unification Promotion Party", null, "#313370"],
+  ["formosa", "Formosa Alliance", "FA", "Formosa Alliance", null, "#009E96"],
+  ["npsu", "Non-Partisan Solidarity Union", "NPSU", "Non-Partisan Solidarity Union", null, "#C20F51"],
+  ["labor", "Labor Party", "Labor", "Labor Party (Taiwan)", null, "#FF0000"],
+  ["zsm", "Zheng Shen Min Party", "ZSM", "Zheng Shen Min Party", null, "#2EA3DD"],
+  ["pdp", "People's Democratic Party", "PDP", "People's Democratic Party (Taiwan)", null, "#FE0000"]
+]);
+P["CN-NM"] = P["CN-NM"] || { inherit: true, parties: [] };
+add("CN-NM", [
+  ["impp", "Inner Mongolian People's Party", "IMPP", "Inner Mongolian People's Party", null, "#1546C8"],
+  ["smc", "South Mongolia Congress", "SMC", null, null, "#1B294F"]
+]);
+P["CN-XJ"] = P["CN-XJ"] || { inherit: true, parties: [] };
+add("CN-XJ", [
+  ["etge", "East Turkistan Government in Exile", "ETGE", "East Turkistan Government in Exile", null, "#2B99FC"],
+  ["tip", "Turkistan Islamic Party", "TIP", "Turkistan Islamic Party", null, "#00AFDE"]
+]);
+P["CN-XZ"] = P["CN-XZ"] || { inherit: true, parties: [] };
+add("CN-XZ", [
+  ["ndpt", "National Democratic Party of Tibet", "NDPT", "National Democratic Party of Tibet", null, "#FF0000"],
+  ["ppt", "People's Party of Tibet", "PPT", "People's Party of Tibet", null, "#3E4095"]
+]);
+P["HK"] = P["HK"] || [];
+add("HK", [
+  ["dab", "Democratic Alliance for the Betterment and Progress of Hong Kong", "DAB", "Democratic Alliance for the Betterment and Progress of Hong Kong", null, "#0068B7"],
+  ["bpa", "Business and Professionals Alliance for Hong Kong", "BPA", "Business and Professionals Alliance for Hong Kong", null, "#27BBEB"],
+  ["ftu", "Hong Kong Federation of Trade Unions", "FTU", "Hong Kong Federation of Trade Unions", null, "#EB222D"],
+  ["liberal", "Liberal Party", "LP", "Liberal Party (Hong Kong)", null, "#008CD2"],
+  ["hkfew", "Hong Kong Federation of Education Workers", "HKFEW", "Hong Kong Federation of Education Workers", null, "#296329"],
+  ["npp", "New People's Party", "NPP", "New People's Party", null, "#208CCD"],
+  ["kwnd", "Kowloon West New Dynamic", "KWND", "Kowloon West New Dynamic", null, "#8DC35A"],
+  ["flu", "Federation of Hong Kong and Kowloon Labour Unions", "FLU", "Federation of Hong Kong and Kowloon Labour Unions", null, "#156836"],
+  ["roundtable", "Roundtable", "RT", "Roundtable (Hong Kong)", null, "#03AEF9"],
+  ["pp", "Professional Power", "PP", "Professional Power", null, "#1375BC"],
+  ["ps", "Positive Synergy", "PS", "Positive Synergy", null, "#EB0081"],
+  ["ntas", "New Territories Association of Societies", "NTAS", "New Territories Association of Societies", null, "#0095D8"],
+  ["tuc", "Hong Kong and Kowloon Trades Union Council", "TUC", "Hong Kong and Kowloon Trades Union Council", null, "#0000AA"],
+  ["adpl", "Hong Kong Association for Democracy and People's Livelihood", "ADPL", "Hong Kong Association for Democracy and People's Livelihood", null, "#FBF503"],
+  ["cra", "Hong Kong Chinese Reform Association", "CRA", "Hong Kong Chinese Reform Association", null, "#EA0001"],
+  ["civic", "Hong Kong Civic Association", "HKCA", "Hong Kong Civic Association", null, "#679866"],
+  ["labour", "Labour Party", "Labour", "Labour Party (Hong Kong)", null, "#F7941E"],
+  ["nwsc", "Neighbourhood and Worker's Service Centre", "NWSC", "Neighbourhood and Worker's Service Centre", null, "#FFC500"],
+  ["ncf", "New Century Forum", "NCF", "New Century Forum", null, "#005F6B"],
+  ["nphk", "New Prospect for Hong Kong", "NPHK", "New Prospect for Hong Kong", null, "#30D5C8"],
+  ["pod", "PoD Research Institute", "PoD", "PoD Research Institute", null, "#BF3673"],
+  ["pc", "Professional Commons", "PC", "Professional Commons", null, "#01458E"],
+  ["third", "Third Side", "TS", "Third Side", null, "#076662"]
+]);
+P["MO"] = P["MO"] || [];
+add("MO", [
+  ["ucam", "Macau United Citizens Association", "UCAM", "Macau United Citizens Association", null, "#E50012"],
+  ["newhope", "New Hope", "NH", "New Hope (Macau)", null, "#94BE3E"],
+  ["ugamm", "General Union of Neighbourhood Associations of Macau", "UGAMM", "General Union of Neighbourhood Associations of Macau", null, "#183B7D"],
+  ["faom", "Macau Federation of Trade Unions", "FAOM", "Macau Federation of Trade Unions", null, "#E42721"],
+  ["umg", "Macau-Guangdong Union", "UMG", "Macau-Guangdong Union", null, "#CE5B3A"],
+  ["women", "Women's General Association of Macau", "WGAM", "Women's General Association of Macau", null, "#FA5A78"]
+]);
+
+// A party with no Wikipedia article links to its country's list of political parties.
+window.PARTY_LISTS = {
+  "FR": "List of political parties in France",
+  "ES": "List of political parties in Spain",
+  "IM": "List of political parties in the Isle of Man",
+  "BE": "List of political parties in Belgium",
+  "MC": "List of political parties in Monaco",
+  "SM": "List of political parties in San Marino",
+  "IS": "List of political parties in Iceland",
+  "SI": "List of political parties in Slovenia",
+  "GR": "List of political parties in Greece",
+  "RO": "List of political parties in Romania",
+  "BA": "List of political parties in Bosnia and Herzegovina",
+  "ME": "List of political parties in Montenegro",
+  "AL": "List of political parties in Albania",
+  "AZ": "List of political parties in Azerbaijan",
+  "CA": "List of political parties in Canada",
+  "US": "List of political parties in the United States",
+  "JM": "List of political parties in Jamaica",
+  "DM": "List of political parties in Dominica",
+  "SV": "List of political parties in El Salvador",
+  "IT": "List of political parties in Italy",
+  "KG": "List of political parties in Kyrgyzstan",
+  "AF": "List of political parties in Afghanistan",
+  "MN": "List of political parties in Mongolia",
+  "JP": "List of political parties in Japan",
+  "TW": "List of political parties in Taiwan",
+  "KR": "List of political parties in South Korea",
+  "HK": "List of political parties in Hong Kong",
+  "MO": "List of political parties in Macau",
+  "CN": "List of political parties in China"
+};
