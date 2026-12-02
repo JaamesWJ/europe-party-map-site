@@ -4940,3 +4940,310 @@ Object.assign(window.LOGO_TWEAKS, {
   "mode": "asis"
  }
 });
+
+// ---- 2 Dec: first Asian parties' logos (as given) ----
+Object.assign(window.LOGO_TWEAKS, {
+ "uz/ldp": {
+  "mode": "asis"
+ },
+ "uz/milliy": {
+  "mode": "asis"
+ },
+ "uz/adolat": {
+  "mode": "asis"
+ },
+ "uz/xdp": {
+  "mode": "asis"
+ },
+ "uz/eco": {
+  "mode": "asis"
+ },
+ "kg/mekenchil": {
+  "mode": "asis"
+ },
+ "kg/atazhurt": {
+  "mode": "asis"
+ },
+ "kg/eldik": {
+  "mode": "asis"
+ },
+ "kg/adilet": {
+  "mode": "asis"
+ },
+ "kg/yntymak": {
+  "mode": "asis"
+ },
+ "kg/veterans": {
+  "mode": "asis"
+ },
+ "kg/alliance": {
+  "mode": "asis"
+ },
+ "kg/atajurt": {
+  "mode": "asis"
+ },
+ "kg/iyman": {
+  "mode": "asis"
+ },
+ "kg/sd": {
+  "mode": "asis"
+ },
+ "tm/tdp": {
+  "mode": "asis"
+ },
+ "tm/agrarian": {
+  "mode": "asis"
+ },
+ "tm/tstp": {
+  "mode": "asis"
+ },
+ "tm/rpt": {
+  "mode": "asis"
+ },
+ "tj/pdpt": {
+  "mode": "asis"
+ },
+ "tj/agrarian": {
+  "mode": "asis"
+ },
+ "tj/pert": {
+  "mode": "asis"
+ },
+ "tj/dpt": {
+  "mode": "asis"
+ },
+ "tj/spt": {
+  "mode": "asis"
+ },
+ "tj/cpt": {
+  "mode": "asis"
+ },
+ "tj/sdpt": {
+  "mode": "asis"
+ },
+ "af/taliban": {
+  "mode": "asis"
+ },
+ "af/watan": {
+  "mode": "asis"
+ },
+ "af/nupa": {
+  "mode": "asis"
+ },
+ "af/spa": {
+  "mode": "asis"
+ },
+ "af/hig": {
+  "mode": "asis"
+ },
+ "af/hik": {
+  "mode": "asis"
+ },
+ "af/rpa": {
+  "mode": "asis"
+ },
+ "af/jamiat": {
+  "mode": "asis"
+ },
+ "af/junbish": {
+  "mode": "asis"
+ },
+ "af/alo": {
+  "mode": "asis"
+ },
+ "af/green": {
+  "mode": "asis"
+ },
+ "af/nspa": {
+  "mode": "asis"
+ },
+ "af/hezbollah": {
+  "mode": "asis"
+ },
+ "pk/pmln": {
+  "mode": "asis"
+ },
+ "pk/pti": {
+  "mode": "asis"
+ },
+ "pk/ppp": {
+  "mode": "asis"
+ },
+ "pk/juif": {
+  "mode": "asis"
+ },
+ "pk/pmlq": {
+  "mode": "asis"
+ },
+ "pk/ipp": {
+  "mode": "asis"
+ },
+ "pk/pmlz": {
+  "mode": "asis"
+ },
+ "pk/sic": {
+  "mode": "asis"
+ },
+ "pk/mwm": {
+  "mode": "asis"
+ },
+ "pk/tlp": {
+  "mode": "asis"
+ },
+ "pk/juif2": {
+  "mode": "asis"
+ },
+ "pk/ji": {
+  "mode": "asis"
+ },
+ "pk/anp": {
+  "mode": "asis"
+ },
+ "pk/pmml": {
+  "mode": "asis"
+ },
+ "pk/rahehaq": {
+  "mode": "asis"
+ },
+ "pk/ptip": {
+  "mode": "asis"
+ },
+ "pk/awaam": {
+  "mode": "asis"
+ },
+ "pk/aml": {
+  "mode": "asis"
+ },
+ "pk/awp": {
+  "mode": "asis"
+ },
+ "pk/hkp": {
+  "mode": "asis"
+ },
+ "pk/mjah": {
+  "mode": "asis"
+ },
+ "mn/mpp": {
+  "mode": "asis"
+ },
+ "mn/dp": {
+  "mode": "asis"
+ },
+ "mn/hun": {
+  "mode": "asis"
+ },
+ "mn/natco": {
+  "mode": "asis"
+ },
+ "mn/cwgp": {
+  "mode": "asis"
+ },
+ "mn/cmp": {
+  "mode": "asis"
+ },
+ "mn/cup": {
+  "mode": "asis"
+ },
+ "mn/tr": {
+  "mode": "asis"
+ },
+ "mn/mtup": {
+  "mode": "asis"
+ },
+ "mn/new": {
+  "mode": "asis"
+ },
+ "mn/rp": {
+  "mode": "asis"
+ },
+ "cn/ccp": {
+  "mode": "asis"
+ },
+ "cn/rcck": {
+  "mode": "asis"
+ },
+ "cn/cdl": {
+  "mode": "asis"
+ },
+ "cn/cndca": {
+  "mode": "asis"
+ },
+ "cn/capd": {
+  "mode": "asis"
+ },
+ "cn/cpwdp": {
+  "mode": "asis"
+ },
+ "cn/zhigong": {
+  "mode": "asis"
+ },
+ "cn/jiusan": {
+  "mode": "asis"
+ },
+ "cn/tdsl": {
+  "mode": "asis"
+ },
+ "cn/dpc": {
+  "mode": "asis"
+ },
+ "cn/mcpc": {
+  "mode": "asis"
+ },
+ "cn/snp": {
+  "mode": "asis"
+ },
+ "kp/wpk": {
+  "mode": "asis"
+ },
+ "kp/ksdp": {
+  "mode": "asis"
+ },
+ "kp/chongu": {
+  "mode": "asis"
+ },
+ "kp/freejoseon": {
+  "mode": "asis"
+ },
+ "kp/nkfc": {
+  "mode": "asis"
+ },
+ "kp/ffnk": {
+  "mode": "asis"
+ },
+ "kp/nkplf": {
+  "mode": "asis"
+ },
+ "kr/dpk": {
+  "mode": "asis"
+ },
+ "kr/ppp": {
+  "mode": "asis"
+ },
+ "kr/rkp": {
+  "mode": "asis"
+ },
+ "kr/progressive": {
+  "mode": "asis"
+ },
+ "kr/reform": {
+  "mode": "asis"
+ },
+ "kr/bip": {
+  "mode": "asis"
+ },
+ "kr/sdp": {
+  "mode": "asis"
+ },
+ "kr/justice": {
+  "mode": "asis"
+ },
+ "kr/odp": {
+  "mode": "asis"
+ },
+ "kr/lup": {
+  "mode": "asis"
+ },
+ "kr/green": {
+  "mode": "asis"
+ }
+});

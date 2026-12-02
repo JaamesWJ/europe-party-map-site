@@ -3086,3 +3086,140 @@ add("SV", [
 
 // ---- 30 Nov: People's National Movement (Trinidad) ----
 add("TT", [ ["pnm", "People's National Movement", "PNM", "People's National Movement", null, "#EB1E26"] ]);
+
+// ---- 2 Dec: first Asian party lists ----
+P["UZ"] = P["UZ"] || [];
+add("UZ", [
+  ["ldp", "Uzbekistan Liberal Democratic Party", "UzLiDeP", "Uzbekistan Liberal Democratic Party", null, "#08678E"],
+  ["milliy", "Milliy Tiklanish", "MT", "Milliy Tiklanish", null, "#3291CF"],
+  ["adolat", "Justice Social Democratic Party", "Adolat", "Justice Social Democratic Party", null, "#E31E24"],
+  ["xdp", "People's Democratic Party of Uzbekistan", "XDP", "People's Democratic Party of Uzbekistan", null, "#8D3589"],
+  ["eco", "Ecological Party of Uzbekistan", "O'EP", "Ecological Party of Uzbekistan", null, "#318153"]
+]);
+P["KG"] = P["KG"] || [];
+add("KG", [
+  ["mekenchil", "Mekenchil", "Mekenchil", "Mekenchil", null, "#1F4B99"],
+  ["atazhurt", "Ata-Zhurt", "Ata-Zhurt", "Ata-Zhurt", null, "#1F4B99"],
+  ["eldik", "Eldik", "Eldik", "Eldik", null, "#0F1746"],
+  ["alatoo", "Ala-Too", "Ala-Too", null, null, "#203B66"],
+  ["adilet", "Adilet Kyrgyzstan", "Adilet", null, null, "#05908D"],
+  ["yntymak", "Yntymak", "Yntymak", "Yntymak (political party)", null, "#0092AA"],
+  ["veterans", "Party of Veterans of the Afghan War", "PVAW", "Party of Veterans of the Afghan War", null, "#644226"],
+  ["alliance", "Alliance", "Alliance", "Alliance (Kyrgyz political party)", null, "#181E6C"],
+  ["atajurt", "Ata-Jurt Kyrgyzstan", "Ata-Jurt", "Ata-Jurt Kyrgyzstan", null, "#09036B"],
+  ["iyman", "Light of Faith", "Iyman Nuru", "Light of Faith (political party)", null, "#0A00BD"],
+  ["sd", "Social Democrats", "SD", "Social Democrats (Kyrgyzstan)", null, "#01509F"]
+]);
+P["TM"] = P["TM"] || [];
+add("TM", [
+  ["tdp", "Democratic Party of Turkmenistan", "TDP", "Democratic Party of Turkmenistan", null, "#1CC858"],
+  ["agrarian", "Agrarian Party of Turkmenistan", "APT", "Agrarian Party of Turkmenistan", null, "#FADE08"],
+  ["tstp", "Party of Industrialists and Entrepreneurs of Turkmenistan", "TSTP", "Party of Industrialists and Entrepreneurs of Turkmenistan", null, "#006E61"],
+  ["rpt", "Republican Party of Turkmenistan", "RPT", "Republican Party of Turkmenistan", null, "#DB2428"]
+]);
+P["TJ"] = P["TJ"] || [];
+add("TJ", [
+  ["pdpt", "People's Democratic Party of Tajikistan", "PDPT", "People's Democratic Party of Tajikistan", null, "#EE973E"],
+  ["agrarian", "Agrarian Party of Tajikistan", "APT", "Agrarian Party of Tajikistan", null, "#FFEC16"],
+  ["pert", "Party of Economic Reforms of Tajikistan", "PERT", "Party of Economic Reforms of Tajikistan", null, "#4BC0BA"],
+  ["dpt", "Democratic Party of Tajikistan", "DPT", "Democratic Party of Tajikistan", null, "#1E7B08"],
+  ["spt", "Socialist Party of Tajikistan", "SPT", "Socialist Party of Tajikistan", null, "#CC0000"],
+  ["cpt", "Communist Party of Tajikistan", "CPT", "Communist Party of Tajikistan", null, "#DB2C2C"],
+  ["sdpt", "Social Democratic Party", "SDPT", "Social Democratic Party (Tajikistan)", null, "#213481"]
+]);
+P["AF"] = P["AF"] || [];
+add("AF", [
+  ["taliban", "Taliban", "Taliban", "Taliban", null, "#FFFFFF"],
+  ["watan", "Watan Party of Afghanistan", "Watan", "Watan Party of Afghanistan", null, "#03AEF5"],
+  ["nupa", "National United Party of Afghanistan", "NUPA", "National United Party of Afghanistan", null, "#4B92DB"],
+  ["spa", "Solidarity Party of Afghanistan", "SPA", "Solidarity Party of Afghanistan", null, "#74C5FA"],
+  ["apm", "Afghan Peace Movement", "APM", null, null, "#B2FFFF"],
+  ["hig", "Hezb-e Islami Gulbuddin", "HIG", "Hizb-i-Islami Afghanistan", null, "#017F3A"],
+  ["hik", "Hezb-i Islami Khalis", "HIK", "Hezb-i Islami Khalis", null, "#12B447"],
+  ["rpa", "Republican Party of Afghanistan", "RPA", "Republican Party of Afghanistan", null, "#1321FB"],
+  ["jamiat", "Jamiat-i Islami Afghanistan", "JIA", "Jamiat-i Islami Afghanistan", null, "#02923E"],
+  ["junbish", "National Islamic Movement of Afghanistan", "Junbish", "National Islamic Movement of Afghanistan", null, "#0886F4"],
+  ["alo", "Afghanistan Liberation Organization", "ALO", "Afghanistan Liberation Organization", null, "#FF0707"],
+  ["green", "Afghanistan Green Trend", "AGT", "Basej-e Milli", null, "#027F3D"],
+  ["nspa", "National Solidarity Party of Afghanistan", "NSPA", "National Solidarity Party of Afghanistan", null, "#498BC9"],
+  ["haqadalat", "Truth and Justice", "Haq wa Edalat", "Truth and Justice (Afghanistan)", null, "#8D0D6C"],
+  ["hezbollah", "Hezbollah Afghanistan", "HA", "Hezbollah Afghanistan", null, "#FBFC01"]
+]);
+P["PK"] = P["PK"] || [];
+add("PK", [
+  ["pmln", "Pakistan Muslim League – Nawaz", "PML(N)", "Pakistan Muslim League – Nawaz", null, "#228B22"],
+  ["pti", "Pakistan Tehreek-e-Insaf", "PTI", "Pakistan Tehreek-e-Insaf", null, "#E70A0A"],
+  ["ppp", "Pakistan People's Party", "PPP", "Pakistan People's Party", null, "#000000"],
+  ["juif", "Jamiat Ulema-e-Islam – F", "JUI(F)", "Jamiat Ulema-e-Islam – F", null, "#00562F"],
+  ["pmlq", "Pakistan Muslim League – Quaid", "PML(Q)", "Pakistan Muslim League – Quaid", null, "#00FF00"],
+  ["ipp", "Istehkam-e-Pakistan Party", "IPP", "Istehkam-e-Pakistan Party", null, "#0C6936"],
+  ["pmlz", "Pakistan Muslim League – Zia", "PML(Z)", "Pakistan Muslim League – Zia", null, "#036637"],
+  ["sic", "Sunni Ittihad Council", "SIC", "Sunni Ittihad Council", null, "#2F4F4F"],
+  ["mwm", "Majlis Wahdat-e-Muslimeen", "MWM", "Majlis Wahdat-e-Muslimeen", null, "#0B9A51"],
+  ["tlp", "Tehreek-e-Labbaik Pakistan", "TLP", "Tehreek-e-Labbaik Pakistan", null, "#118642"],
+  ["juif2", "Jamiat Ulema-e-Islam – F", "JUI(F)", "Jamiat Ulema-e-Islam – F", null, "#100D0F"],
+  ["ji", "Jamaat-e-Islami Pakistan", "JI", "Jamaat-e-Islami Pakistan", null, "#078EDF"],
+  ["anp", "Awami National Party", "ANP", "Awami National Party", null, "#D92919"],
+  ["pmml", "Pakistan Markazi Muslim League", "PMML", "Pakistan Markazi Muslim League", null, "#086642"],
+  ["rahehaq", "Pakistan Rah-e-Haq Party", "PRHP", "Pakistan Rah-e-Haq Party", null, "#00913F"],
+  ["ptip", "Pakistan Tehreek-e-Insaf – Parliamentarians", "PTI-P", "Pakistan Tehreek-e-Insaf – Parliamentarians", null, "#E57373"],
+  ["awaam", "Awaam Pakistan", "AP", "Awaam Pakistan", null, "#0054A6"],
+  ["aml", "Awami Muslim League Pakistan", "AML", "Awami Muslim League Pakistan", null, "#9ACD32"],
+  ["awp", "Awami Workers' Party", "AWP", "Awami Workers Party", null, "#DA251C"],
+  ["hkp", "Haqooq-e-Khalq Party", "HKP", "Haqooq-e-Khalq Party", null, "#D70F1C"],
+  ["mjah", "Markazi Jamiat Ahle Hadith", "MJAH", "Markazi Jamiat Ahle Hadith", null, "#008000"]
+]);
+P["MN"] = P["MN"] || [];
+add("MN", [
+  ["mpp", "Mongolian People's Party", "MPP", "Mongolian People's Party", null, "#FF0000"],
+  ["dp", "Democratic Party", "DP", "Democratic Party (Mongolia)", null, "#1053A1"],
+  ["hun", "HUN Party", "HUN", "HUN Party", null, "#552971"],
+  ["natco", "National Coalition", "NC", "National Coalition (Mongolia)", null, "#2E6956"],
+  ["cwgp", "Civil Will–Green Party", "CWGP", "Civil Will–Green Party", null, "#008F4D"],
+  ["cmp", "Civil Movement Party", "CMP", null, null, "#5C2D91"],
+  ["cup", "Civic Unity Party", "CUP", null, null, "#0A63B5"],
+  ["tr", "Truth and Right", "TR", null, null, "#001A52"],
+  ["mtup", "Mongolian Traditional United Party", "MTUP", "Mongolian Traditional United Party", null, "#085CB6"],
+  ["new", "NEW Party", "NEW", "NEW Party (Mongolia)", null, "#FF8C00"],
+  ["rp", "Republican Party", "RP", "Republican Party (Mongolia)", null, "#31347B"]
+]);
+P["CN"] = P["CN"] || [];
+add("CN", [
+  ["ccp", "Chinese Communist Party", "CCP", "Chinese Communist Party", null, "#ED2C25"],
+  ["rcck", "Revolutionary Committee of the Chinese Kuomintang", "RCCK", "Revolutionary Committee of the Chinese Kuomintang", null, "#1B65AF"],
+  ["cdl", "China Democratic League", "CDL", "China Democratic League", null, "#CB7E1F"],
+  ["cndca", "China National Democratic Construction Association", "CNDCA", "China National Democratic Construction Association", null, "#FF4500"],
+  ["capd", "China Association for Promoting Democracy", "CAPD", "China Association for Promoting Democracy", null, "#FFF500"],
+  ["cpwdp", "Chinese Peasants' and Workers' Democratic Party", "CPWDP", "Chinese Peasants' and Workers' Democratic Party", null, "#189DF0"],
+  ["zhigong", "China Zhi Gong Party", "CZGP", "China Zhi Gong Party", null, "#DD0029"],
+  ["jiusan", "Jiusan Society", "Jiusan", "Jiusan Society", null, "#E2261D"],
+  ["tdsl", "Taiwan Democratic Self-Government League", "TDSL", "Taiwan Democratic Self-Government League", null, "#005995"],
+  ["dpc", "Democracy Party of China", "DPC", "Democracy Party of China", null, "#000094"],
+  ["mcpc", "Maoist Communist Party of China", "MCPC", "Maoist Communist Party of China", null, "#CD0001"],
+  ["snp", "Shanghai National Party", "SNP", "Shanghai National Party", null, "#003298"]
+]);
+P["KP"] = P["KP"] || [];
+add("KP", [
+  ["wpk", "Workers' Party of Korea", "WPK", "Workers' Party of Korea", null, "#CE1126"],
+  ["ksdp", "Korean Social Democratic Party", "KSDP", "Korean Social Democratic Party", null, "#EC759E"],
+  ["chongu", "Chondoist Chongu Party", "CCP", "Chondoist Chongu Party", null, "#FF0000"],
+  ["chongryon", "Chongryon", "Chongryon", "Chongryon", null, "#C0C0C0"],
+  ["freejoseon", "Free Joseon", "FJ", "Free Joseon", null, "#223D7C"],
+  ["nkfc", "North Korea Freedom Coalition", "NKFC", "North Korea Freedom Coalition", null, "#962F1C"],
+  ["ffnk", "Fighters for a Free North Korea", "FFNK", "Fighters for a Free North Korea", null, "#F6F5F1"],
+  ["nkplf", "North Korean People's Liberation Front", "NKPLF", "North Korean People's Liberation Front", null, "#46902F"]
+]);
+P["KR"] = P["KR"] || [];
+add("KR", [
+  ["dpk", "Democratic Party of Korea", "DPK", "Democratic Party of Korea", null, "#152484"],
+  ["ppp", "People Power Party", "PPP", "People Power Party", null, "#E60024"],
+  ["rkp", "Rebuilding Korea Party", "RKP", "Rebuilding Korea Party", null, "#2267A3"],
+  ["progressive", "Progressive Party", "PP", "Progressive Party (South Korea, 2017)", null, "#D6001C"],
+  ["reform", "Reform Party", "Reform", "Reform Party (South Korea)", null, "#ED6C00"],
+  ["bip", "Basic Income Party", "BIP", "Basic Income Party", null, "#00D2C3"],
+  ["sdp", "Social Democratic Party", "SDP", "Social Democratic Party (South Korea)", null, "#F58400"],
+  ["justice", "Justice Party", "Justice", "Justice Party (South Korea)", null, "#FFCA05"],
+  ["odp", "Open Democratic Party", "ODP", "Open Democratic Party (2020)", null, "#164194"],
+  ["lup", "Liberal Unification Party", "LUP", "Liberal Unification Party", null, "#060A72"],
+  ["green", "Green Party Korea", "GPK", "Green Party Korea", null, "#4EB233"]
+]);
