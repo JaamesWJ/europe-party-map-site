@@ -5500,3 +5500,79 @@ Object.assign(window.LOGO_TWEAKS, {
   "mode": "asis"
  }
 });
+
+// ---- 3 Dec: Southeast Asian parties' logos, Osaka Ishin and Taiwan Labor (as given) ----
+Object.assign(window.LOGO_TWEAKS, {
+ "jp/oishin": {
+  "mode": "asis"
+ },
+ "tw/labor": {
+  "mode": "asis"
+ },
+ "vn/cpv": {
+  "mode": "asis"
+ },
+ "vn/viettan": {
+  "mode": "asis"
+ },
+ "vn/vnqdd": {
+  "mode": "asis"
+ },
+ "vn/daiviet": {
+  "mode": "asis"
+ },
+ "la/lprp": {
+  "mode": "asis"
+ },
+ "kh/cpp": {
+  "mode": "asis"
+ },
+ "kh/funcinpec": {
+  "mode": "asis"
+ },
+ "kh/kwp": {
+  "mode": "asis"
+ },
+ "kh/cyp": {
+  "mode": "asis"
+ },
+ "kh/candlelight": {
+  "mode": "asis"
+ },
+ "kh/knup": {
+  "mode": "asis"
+ },
+ "kh/gdp": {
+  "mode": "asis"
+ },
+ "kh/kampucheaniyum": {
+  "mode": "asis"
+ },
+ "kh/beehive": {
+  "mode": "asis"
+ },
+ "kh/dharmacracy": {
+  "mode": "asis"
+ },
+ "kh/cipdp": {
+  "mode": "asis"
+ },
+ "kh/kapp": {
+  "mode": "asis"
+ },
+ "th/bjt": {
+  "mode": "asis"
+ },
+ "th/pp": {
+  "mode": "asis"
+ },
+ "th/pt": {
+  "mode": "asis"
+ },
+ "th/klatham": {
+  "mode": "asis"
+ },
+ "th/dem": {
+  "mode": "asis"
+ }
+});

@@ -56,7 +56,8 @@ window.LABEL_POS = {
 window.LABEL_POS_AS = {
   "RU": { x: 2700, y: 1450, size: 1240 },
   "KP": { x: 3928, y: 3085, size: 125 },
-  "CN-NM": { x: 3495, y: 2830, size: 290 }
+  "CN-NM": { x: 3495, y: 2830, size: 290 },
+  "VN": { x: 2810, y: 4600, size: 145 }
 };
 
 // Makes every map logo bigger (>1) or smaller (<1).
@@ -3384,3 +3385,45 @@ window.PARTY_LISTS = {
   "MO": "List of political parties in Macau",
   "CN": "List of political parties in China"
 };
+
+// ---- 3 Dec: Southeast Asian party lists ----
+P["VN"] = P["VN"] || [];
+add("VN", [
+  ["cpv", "Communist Party of Vietnam", "CPV", "Communist Party of Vietnam", null, "#DA251D"],
+  ["viettan", "Vietnam Reform Revolutionary Party", "Việt Tân", "Việt Tân", null, "#0198F1"],
+  ["vnqdd", "Vietnamese Nationalist Party", "VNQDĐ", "Việt Nam Quốc Dân Đảng", null, "#EF4135"],
+  ["daiviet", "Great Viet Nationalist Party", "ĐVQDĐ", "Đại Việt Nationalist Party", null, "#EF4135"]
+]);
+P["LA"] = P["LA"] || [];
+add("LA", [
+  ["lprp", "Lao People's Revolutionary Party", "LPRP", "Lao People's Revolutionary Party", null, "#CE1126"]
+]);
+P["KH"] = P["KH"] || [];
+add("KH", [
+  ["cpp", "Cambodian People's Party", "CPP", "Cambodian People's Party", null, "#1E90FF"],
+  ["funcinpec", "National United Front for an Independent, Neutral, Peaceful and Cooperative Cambodia", "FUNCINPEC", "FUNCINPEC", null, "#FDD017"],
+  ["kwp", "Khmer Will Party", "KWP", "Khmer Will Party", null, "#EC3438"],
+  ["cyp", "Cambodian Youth Party", "CYP", "Cambodian Youth Party", null, "#0045BC"],
+  ["candlelight", "Candlelight Party", "CLP", "Candlelight Party", null, "#002A90"],
+  ["knup", "Khmer National Unity Party", "KNUP", "Khmer National United Party", null, "#283584"],
+  ["gdp", "Grassroots Democratic Party", "GDP", "Grassroots Democratic Party (Cambodia)", null, "#269721"],
+  ["kampucheaniyum", "Kampucheaniyum Party", "KNP", "km:គណបក្សកម្ពុជានិយម", null, "#2C697C"],
+  ["beehive", "Beehive Social Democratic Party", "BSDP", "Beehive Social Democratic Party", null, "#FFCD30"],
+  ["dharmacracy", "Dharmacracy Party", "DP", "Dharmacracy Party", null, "#F46A26"],
+  ["cipdp", "Cambodia Indigenous Peoples Democracy Party", "CIPDP", "Cambodia Indigenous Peoples Democracy Party", null, "#0E8009"],
+  ["kapp", "Khmer Anti-Poverty Party", "KAPP", "Khmer Anti-Poverty Party", null, "#25A4EB"]
+]);
+P["TH"] = P["TH"] || [];
+add("TH", [
+  ["bjt", "Bhumjaithai Party", "BJT", "Bhumjaithai Party", null, "#082680"],
+  ["pp", "People's Party", "PP", "People's Party (Thailand)", null, "#FF6413"],
+  ["pt", "Pheu Thai Party", "PT", "Pheu Thai Party", null, "#D9000D"],
+  ["klatham", "Kla Tham Party", "KT", "th:พรรคกล้าธรรม", null, "#4DC76F"],
+  ["dem", "Democrat Party", "DP", "Democrat Party (Thailand)", null, "#0078B9"]
+]);
+Object.assign(window.PARTY_LISTS, {
+  "VN": "List of political parties in Vietnam",
+  "LA": "List of political parties in Laos",
+  "KH": "List of political parties in Cambodia",
+  "TH": "List of political parties in Thailand"
+});
