@@ -5576,3 +5576,295 @@ Object.assign(window.LOGO_TWEAKS, {
   "mode": "asis"
  }
 });
+
+// ---- 4 Dec: South and Southeast Asian parties' logos (as given) ----
+Object.assign(window.LOGO_TWEAKS, {
+ "th/trp": {
+  "mode": "asis"
+ },
+ "th/pprp": {
+  "mode": "asis"
+ },
+ "th/prachachat": {
+  "mode": "asis"
+ },
+ "th/economic": {
+  "mode": "asis"
+ },
+ "th/tst": {
+  "mode": "asis"
+ },
+ "th/utn": {
+  "mode": "asis"
+ },
+ "th/newparty": {
+  "mode": "asis"
+ },
+ "th/nap": {
+  "mode": "asis"
+ },
+ "th/ndp": {
+  "mode": "asis"
+ },
+ "th/nop": {
+  "mode": "asis"
+ },
+ "th/pct": {
+  "mode": "asis"
+ },
+ "th/mitimai": {
+  "mode": "asis"
+ },
+ "th/rjt": {
+  "mode": "asis"
+ },
+ "th/tsth": {
+  "mode": "asis"
+ },
+ "th/tlp": {
+  "mode": "asis"
+ },
+ "th/thaipakdee": {
+  "mode": "asis"
+ },
+ "th/movement": {
+  "mode": "asis"
+ },
+ "th/tkm": {
+  "mode": "asis"
+ },
+ "th/npd": {
+  "mode": "asis"
+ },
+ "bn/ndp": {
+  "mode": "asis"
+ },
+ "np/rsp": {
+  "mode": "asis"
+ },
+ "np/nc": {
+  "mode": "asis"
+ },
+ "np/uml": {
+  "mode": "asis"
+ },
+ "np/ncp": {
+  "mode": "asis"
+ },
+ "np/ssp": {
+  "mode": "asis"
+ },
+ "np/rpp": {
+  "mode": "asis"
+ },
+ "np/pspn": {
+  "mode": "asis"
+ },
+ "np/rjm": {
+  "mode": "asis"
+ },
+ "np/psp": {
+  "mode": "asis"
+ },
+ "np/janamat": {
+  "mode": "asis"
+ },
+ "np/nwpp": {
+  "mode": "asis"
+ },
+ "np/dbp": {
+  "mode": "asis"
+ },
+ "np/plp": {
+  "mode": "asis"
+ },
+ "bt/pdp": {
+  "mode": "asis"
+ },
+ "bt/btp": {
+  "mode": "asis"
+ },
+ "bt/dpt": {
+  "mode": "asis"
+ },
+ "bt/dnt": {
+  "mode": "asis"
+ },
+ "bt/dtt": {
+  "mode": "asis"
+ },
+ "mv/pnc": {
+  "mode": "asis"
+ },
+ "mv/mdp": {
+  "mode": "asis"
+ },
+ "mv/mda": {
+  "mode": "asis"
+ },
+ "mv/jp": {
+  "mode": "asis"
+ },
+ "mv/mnp": {
+  "mode": "asis"
+ },
+ "mv/democrats": {
+  "mode": "asis"
+ },
+ "mv/adhaalath": {
+  "mode": "asis"
+ },
+ "mv/pnf": {
+  "mode": "asis"
+ },
+ "mm/usdp": {
+  "mode": "asis"
+ },
+ "mm/tatmadaw": {
+  "mode": "asis"
+ },
+ "mm/nup": {
+  "mode": "asis"
+ },
+ "mm/pp": {
+  "mode": "asis"
+ },
+ "mm/ppp": {
+  "mode": "asis"
+ },
+ "mm/mfdp": {
+  "mode": "asis"
+ },
+ "mm/nld": {
+  "mode": "asis"
+ },
+ "sg/pap": {
+  "mode": "asis"
+ },
+ "sg/wp": {
+  "mode": "asis"
+ },
+ "sg/psp": {
+  "mode": "asis"
+ },
+ "sg/rdu": {
+  "mode": "asis"
+ },
+ "sg/par": {
+  "mode": "asis"
+ },
+ "sg/sda": {
+  "mode": "asis"
+ },
+ "sg/spp": {
+  "mode": "asis"
+ },
+ "sg/sup": {
+  "mode": "asis"
+ },
+ "sg/ppp": {
+  "mode": "asis"
+ },
+ "sg/nsp": {
+  "mode": "asis"
+ },
+ "sg/mvp": {
+  "mode": "asis"
+ },
+ "tl/cnrt": {
+  "mode": "asis"
+ },
+ "tl/fretilin": {
+  "mode": "asis"
+ },
+ "tl/pd": {
+  "mode": "asis"
+ },
+ "tl/khunto": {
+  "mode": "asis"
+ },
+ "tl/plp": {
+  "mode": "asis"
+ },
+ "tl/pvt": {
+  "mode": "asis"
+ },
+ "tl/pudd": {
+  "mode": "asis"
+ },
+ "tl/casdt": {
+  "mode": "asis"
+ },
+ "tl/pst": {
+  "mode": "asis"
+ },
+ "tl/pr": {
+  "mode": "asis"
+ },
+ "id/pdip": {
+  "mode": "asis"
+ },
+ "id/golkar": {
+  "mode": "asis"
+ },
+ "id/gerindra": {
+  "mode": "asis"
+ },
+ "id/nasdem": {
+  "mode": "asis"
+ },
+ "id/pkb": {
+  "mode": "asis"
+ },
+ "id/pks": {
+  "mode": "asis"
+ },
+ "id/pan": {
+  "mode": "asis"
+ },
+ "id/demokrat": {
+  "mode": "asis"
+ },
+ "id/ppp": {
+  "mode": "asis"
+ },
+ "id/psi": {
+  "mode": "asis"
+ },
+ "id/perindo": {
+  "mode": "asis"
+ },
+ "id/gelora": {
+  "mode": "asis"
+ },
+ "id/hanura": {
+  "mode": "asis"
+ },
+ "id/buruh": {
+  "mode": "asis"
+ },
+ "id/pbb": {
+  "mode": "asis"
+ },
+ "id/garuda": {
+  "mode": "asis"
+ },
+ "id/pkn": {
+  "mode": "asis"
+ },
+ "id/aceh": {
+  "mode": "asis"
+ },
+ "id/pas": {
+  "mode": "asis"
+ },
+ "id/pna": {
+  "mode": "asis"
+ },
+ "id/pda": {
+  "mode": "asis"
+ },
+ "id/sira": {
+  "mode": "asis"
+ }
+});

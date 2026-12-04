@@ -3427,3 +3427,145 @@ Object.assign(window.PARTY_LISTS, {
   "KH": "List of political parties in Cambodia",
   "TH": "List of political parties in Thailand"
 });
+
+// ---- 4 Dec: South and Southeast Asian party lists ----
+P["TH"] = P["TH"] || [];
+add("TH", [
+  ["trp", "Thai Ruam Palang Party", "TRP", "Thai Ruam Palang Party", null, "#260570"],
+  ["pprp", "Palang Pracharath Party", "PPRP", "Palang Pracharath Party", null, "#12693E"],
+  ["prachachat", "Prachachat Party", "PCC", "Prachachat Party", null, "#A56F06"],
+  ["economic", "Economic Party", "EP", "Economic Party (Thailand)", null, "#FEBE2D"],
+  ["tst", "Thai Sang Thai Party", "TST", "Thai Sang Thai Party", null, "#7C26DF"],
+  ["utn", "United Thai Nation Party", "UTN", "United Thai Nation Party", null, "#2B307F"],
+  ["newparty", "New Party", "NP", "New Party (Thailand)", null, "#011749"],
+  ["nap", "New Alternative Party", "NAP", "New Alternative Party (Thailand)", null, "#28347C"],
+  ["ndp", "New Democracy Party", "NDP", "New Democracy Party (Thailand)", null, "#ED5E18"],
+  ["nop", "New Opportunity Party", "NOP", "New Opportunity Party", null, "#F1666A"],
+  ["pct", "Pheu Chart Thai Party", "PCT", "th:พรรคเพื่อชาติไทย", null, "#5A2B0B"],
+  ["mitimai", "New Dimension Party", "MM", null, null, "#2E3192"],
+  ["rjt", "Ruam Jai Thai Party", "RJT", "th:พรรครวมใจไทย", null, "#E00314"],
+  ["tsth", "Thai Sub Thawee Party", "TSTW", null, null, "#E61F26"],
+  ["tlp", "Thai Liberal Party", "TLP", "Thai Liberal Party", null, "#D8B720"],
+  ["thaipakdee", "Thai Pakdee Party", "TPD", "Thai Pakdee Party", null, "#31B446"],
+  ["movement", "Movement Party", "MP", "Movement Party (Thailand)", null, "#5CB947"],
+  ["tkm", "Thai Kao Mai Party", "TKM", "Thai Kao Mai Party", null, "#2D2A4A"],
+  ["npd", "New Palangdharma Party", "NPD", "New Palangdharma Party", null, "#2E3891"]
+]);
+P["BN"] = P["BN"] || [];
+add("BN", [
+  ["ndp", "National Development Party", "NDP", "National Development Party (Brunei)", null, "#00A739"]
+]);
+P["NP"] = P["NP"] || [];
+add("NP", [
+  ["rsp", "Rastriya Swatantra Party", "RSP", "Rastriya Swatantra Party", null, "#0094DA"],
+  ["nc", "Nepali Congress", "NC", "Nepali Congress", null, "#006837"],
+  ["uml", "Communist Party of Nepal (Unified Marxist–Leninist)", "CPN (UML)", "Communist Party of Nepal (Unified Marxist–Leninist)", null, "#EE1C25"],
+  ["ncp", "Nepali Communist Party", "NCP", "Nepali Communist Party", null, "#E01A22"],
+  ["ssp", "Shram Sanskriti Party", "SSP", "Shram Sanskriti Party", null, "#754D26"],
+  ["rpp", "Rastriya Prajatantra Party", "RPP", "Rastriya Prajatantra Party", null, "#FFD700"],
+  ["pspn", "People's Socialist Party, Nepal", "PSP-N", "People's Socialist Party, Nepal (2020)", null, "#FF4500"],
+  ["rjm", "Rastriya Janamorcha", "RJM", "Rastriya Janamorcha", null, "#B22222"],
+  ["psp", "People's Socialist Party", "PSP", "People's Socialist Party (Nepal, 2024)", null, "#DA251D"],
+  ["janamat", "Janamat Party", "JP", "Janamat Party", null, "#FF0080"],
+  ["nwpp", "Nepal Workers' and Peasants' Party", "NWPP", "Nepal Workers' and Peasants' Party", null, "#CC0000"],
+  ["dbp", "Desh Bikash Party", "DBP", "Desh Bikash Party", null, "#003594"],
+  ["plp", "Pragatisheel Loktantrik Party", "PLP", "Pragatisheel Loktantrik Party", null, "#2D369C"]
+]);
+P["BT"] = P["BT"] || [];
+add("BT", [
+  ["pdp", "People's Democratic Party", "PDP", "People's Democratic Party (Bhutan)", null, "#324D7A"],
+  ["btp", "Bhutan Tendrel Party", "BTP", "Bhutan Tendrel Party", null, "#812A2E"],
+  ["dpt", "Druk Phuensum Tshogpa", "DPT", "Druk Phuensum Tshogpa", null, "#E48400"],
+  ["dnt", "Druk Nyamrup Tshogpa", "DNT", "Druk Nyamrup Tshogpa", null, "#F9C6D9"],
+  ["dtt", "Druk Thuendrel Tshogpa", "DTT", "Druk Thuendrel Tshogpa", null, "#4A85C4"]
+]);
+P["MV"] = P["MV"] || [];
+add("MV", [
+  ["pnc", "People's National Congress", "PNC", "People's National Congress (Maldives)", null, "#42DFCB"],
+  ["mdp", "Maldivian Democratic Party", "MDP", "Maldivian Democratic Party", null, "#F8C301"],
+  ["mda", "Maldives Development Alliance", "MDA", "Maldives Development Alliance", null, "#DB3E01"],
+  ["jp", "Republican Party", "JP", "Jumhooree Party", null, "#E81C28"],
+  ["mnp", "Maldives National Party", "MNP", "Maldives National Party", null, "#1034A6"],
+  ["democrats", "The Democrats", "TD", "The Democrats (Maldives)", null, "#89CFF0"],
+  ["adhaalath", "Adhaalath Party", "AP", "Adhaalath Party", null, "#00A86A"],
+  ["pnf", "People's National Front", "PNF", null, null, "#9B519E"]
+]);
+P["MM"] = P["MM"] || [];
+add("MM", [
+  ["usdp", "Union Solidarity and Development Party", "USDP", "Union Solidarity and Development Party", null, "#00623D"],
+  ["tatmadaw", "Tatmadaw", "Military", "Tatmadaw", null, "#000000"],
+  ["nup", "National Unity Party", "NUP", "National Unity Party (Myanmar)", null, "#2189C8"],
+  ["pp", "People's Party", "PP", "People's Party (Myanmar)", null, "#FAFA0C"],
+  ["ppp", "People's Pioneer Party", "PPP", "People's Pioneer Party", null, "#0E51A0"],
+  ["mfdp", "Myanmar Farmers Development Party", "MFDP", "Myanmar Farmers Development Party", null, "#FE0002"],
+  ["nld", "National League for Democracy", "NLD", "National League for Democracy", null, "#EC1B23"]
+]);
+P["SG"] = P["SG"] || [];
+add("SG", [
+  ["pap", "People's Action Party", "PAP", "People's Action Party", null, "#2C59AC"],
+  ["wp", "Workers' Party", "WP", "Workers' Party (Singapore)", null, "#E71F05"],
+  ["psp", "Progress Singapore Party", "PSP", "Progress Singapore Party", null, "#ED2838"],
+  ["rdu", "Red Dot United", "RDU", "Red Dot United", null, "#D21615"],
+  ["sdp", "Singapore Democratic Party", "SDP", "Singapore Democratic Party", null, "#FF0000"],
+  ["par", "People's Alliance for Reform", "PAR", "People's Alliance for Reform", null, "#730826"],
+  ["sda", "Singapore Democratic Alliance", "SDA", "Singapore Democratic Alliance", null, "#002060"],
+  ["spp", "Singapore People's Party", "SPP", "Singapore People's Party", null, "#800080"],
+  ["sup", "Singapore United Party", "SUP", "Singapore United Party", null, "#A57F4E"],
+  ["ppp", "People's Power Party", "PPP", "People's Power Party (Singapore)", null, "#6C2D91"],
+  ["nsp", "National Solidarity Party", "NSP", "National Solidarity Party (Singapore)", null, "#FE0000"],
+  ["mvp", "Most Valuable Party", "MVP", "Most Valuable Party", null, "#1C7363"]
+]);
+P["TL"] = P["TL"] || [];
+add("TL", [
+  ["cnrt", "National Congress for Timorese Reconstruction", "CNRT", "National Congress for Timorese Reconstruction", null, "#1E90FF"],
+  ["fretilin", "Revolutionary Front for an Independent East Timor", "FRETILIN", "Fretilin", null, "#F30113"],
+  ["pd", "Democratic Party", "PD", "Democratic Party (Timor-Leste)", null, "#003FBD"],
+  ["khunto", "Kmanek Haburas Unidade Nasional Timor Oan", "KHUNTO", "KHUNTO", null, "#007F20"],
+  ["plp", "People's Liberation Party", "PLP", "People's Liberation Party (Timor-Leste)", null, "#00A85A"],
+  ["pvt", "Green Party of Timor", "PVT", "Green Party of Timor", null, "#00A54F"],
+  ["pudd", "Democratic Unity Development Party", "PUDD", null, null, "#FBD600"],
+  ["apmt", "Timorese Monarchist People's Association", "APMT", null, null, "#000000"],
+  ["plpa", "People's Freedom Party of the Aileba", "PLPA", null, null, "#7AB946"],
+  ["casdt", "Timorese Social Democratic Action Center", "CASDT", "Timorese Social Democratic Action Center", null, "#0000FE"],
+  ["pst", "Socialist Party of Timor", "PST", "Socialist Party of Timor", null, "#FB0000"],
+  ["pr", "Republican Party", "PR", "Republican Party (Timor-Leste)", null, "#24A236"]
+]);
+P["ID"] = P["ID"] || [];
+add("ID", [
+  ["pdip", "Indonesian Democratic Party of Struggle", "PDI-P", "Indonesian Democratic Party of Struggle", null, "#D51F27"],
+  ["golkar", "Party of Functional Groups", "Golkar", "Golkar", null, "#FFD83B"],
+  ["gerindra", "Great Indonesia Movement Party", "Gerindra", "Gerindra Party", null, "#B79164"],
+  ["nasdem", "NasDem Party", "NasDem", "NasDem Party", null, "#243881"],
+  ["pkb", "National Awakening Party", "PKB", "National Awakening Party", null, "#007744"],
+  ["pks", "Prosperous Justice Party", "PKS", "Prosperous Justice Party", null, "#FF5001"],
+  ["pan", "National Mandate Party", "PAN", "National Mandate Party", null, "#0154A2"],
+  ["demokrat", "Democratic Party", "PD", "Democratic Party (Indonesia)", null, "#004D99"],
+  ["ppp", "United Development Party", "PPP", "United Development Party", null, "#096309"],
+  ["psi", "Indonesian Solidarity Party", "PSI", "Indonesian Solidarity Party", null, "#FF0000"],
+  ["perindo", "Indonesian Unity Party", "Perindo", "Perindo Party", null, "#3F537F"],
+  ["gelora", "Gelora Party", "Gelora", "Gelora Party", null, "#06BCEC"],
+  ["hanura", "People's Conscience Party", "Hanura", "People's Conscience Party", null, "#FF7F00"],
+  ["buruh", "Labour Party", "Buruh", "Labour Party (Indonesia, 2021)", null, "#FF6800"],
+  ["ummat", "Ummah Party", "Ummat", "Ummah Party", null, "#000000"],
+  ["pbb", "Crescent Star Party", "PBB", "Crescent Star Party (Indonesia)", null, "#014224"],
+  ["garuda", "Change Indonesia Guardian Party", "Garuda", "Garuda Party", null, "#B3282B"],
+  ["pkn", "Nusantara Awakening Party", "PKN", "Nusantara Awakening Party", null, "#FE0000"]
+]);
+P["ID-AC"] = P["ID-AC"] || { inherit: true, parties: [] };
+add("ID-AC", [
+  ["aceh", "Aceh Party", "PA", "Aceh Party", null, "#DA2625"],
+  ["pas", "Aceh Just and Prosperous Party", "PAS", "Aceh Just and Prosperous Party", null, "#046637"],
+  ["pna", "Nanggroe Aceh Party", "PNA", "Nanggroe Aceh Party", null, "#F3631A"],
+  ["pda", "Aceh Abode Party", "PDA", "Aceh Abode Party", null, "#6BBDF7"],
+  ["sira", "Aceh People's Independent Solidarity Party", "SIRA", "SIRA Party", null, "#35A9E1"]
+]);
+Object.assign(window.PARTY_LISTS, {
+  "BN": "List of political parties in Brunei",
+  "NP": "List of political parties in Nepal",
+  "BT": "List of political parties in Bhutan",
+  "MV": "List of political parties in the Maldives",
+  "MM": "List of political parties in Myanmar",
+  "SG": "List of political parties in Singapore",
+  "TL": "List of political parties in Timor-Leste",
+  "ID": "List of political parties in Indonesia"
+});
