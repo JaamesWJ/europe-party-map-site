@@ -5868,3 +5868,220 @@ Object.assign(window.LOGO_TWEAKS, {
   "mode": "asis"
  }
 });
+
+// ---- 8 Dec: Bangladesh and Sri Lanka parties' logos (as given) ----
+Object.assign(window.LOGO_TWEAKS, {
+ "bd/bnp": {
+  "mode": "asis"
+ },
+ "bd/jamaat": {
+  "mode": "asis"
+ },
+ "bd/ncp": {
+  "mode": "asis"
+ },
+ "bd/bkm": {
+  "mode": "asis"
+ },
+ "bd/bjp": {
+  "mode": "asis"
+ },
+ "bd/gsa": {
+  "mode": "asis"
+ },
+ "bd/gop": {
+  "mode": "asis"
+ },
+ "bd/jagpa": {
+  "mode": "asis"
+ },
+ "bd/iab": {
+  "mode": "asis"
+ },
+ "bd/km": {
+  "mode": "asis"
+ },
+ "bd/ndm": {
+  "mode": "asis"
+ },
+ "bd/npp": {
+  "mode": "asis"
+ },
+ "bd/rwpb": {
+  "mode": "asis"
+ },
+ "bd/jui": {
+  "mode": "asis"
+ },
+ "bd/abp": {
+  "mode": "asis"
+ },
+ "bd/labour": {
+  "mode": "asis"
+ },
+ "bd/bka": {
+  "mode": "asis"
+ },
+ "bd/ldp": {
+  "mode": "asis"
+ },
+ "bd/nizam": {
+  "mode": "asis"
+ },
+ "bd/bdp": {
+  "mode": "asis"
+ },
+ "bd/cpb": {
+  "mode": "asis"
+ },
+ "bd/spb": {
+  "mode": "asis"
+ },
+ "bd/spbm": {
+  "mode": "asis"
+ },
+ "bd/bjsd": {
+  "mode": "asis"
+ },
+ "bd/ganofront": {
+  "mode": "asis"
+ },
+ "bd/jpe": {
+  "mode": "asis"
+ },
+ "bd/bsm": {
+  "mode": "asis"
+ },
+ "bd/bml": {
+  "mode": "asis"
+ },
+ "bd/jpm": {
+  "mode": "asis"
+ },
+ "bd/bif": {
+  "mode": "asis"
+ },
+ "bd/supreme": {
+  "mode": "asis"
+ },
+ "bd/ifb": {
+  "mode": "asis"
+ },
+ "bd/zaker": {
+  "mode": "asis"
+ },
+ "bd/insaniyat": {
+  "mode": "asis"
+ },
+ "bd/jsdrab": {
+  "mode": "asis"
+ },
+ "bd/ganoforum": {
+  "mode": "asis"
+ },
+ "bd/ksjl": {
+  "mode": "asis"
+ },
+ "bd/ganatantri": {
+  "mode": "asis"
+ },
+ "bd/napm": {
+  "mode": "asis"
+ },
+ "bd/wpb": {
+  "mode": "asis"
+ },
+ "bd/bikalpa": {
+  "mode": "asis"
+ },
+ "bd/jsd": {
+  "mode": "asis"
+ },
+ "bd/pcjss": {
+  "mode": "asis"
+ },
+ "bd/updf": {
+  "mode": "asis"
+ },
+ "lk/npp": {
+  "mode": "asis"
+ },
+ "lk/sjb": {
+  "mode": "asis"
+ },
+ "lk/ndf": {
+  "mode": "asis"
+ },
+ "lk/slpp": {
+  "mode": "asis"
+ },
+ "lk/sb": {
+  "mode": "asis"
+ },
+ "lk/unp": {
+  "mode": "asis"
+ },
+ "lk/acmc": {
+  "mode": "asis"
+ },
+ "lk/sllp": {
+  "mode": "asis"
+ },
+ "lk/slfp": {
+  "mode": "asis"
+ },
+ "lk/pufa": {
+  "mode": "asis"
+ },
+ "lk/mjp": {
+  "mode": "asis"
+ },
+ "lk/urf": {
+  "mode": "asis"
+ },
+ "lk/psa": {
+  "mode": "asis"
+ },
+ "lk/nc": {
+  "mode": "asis"
+ },
+ "lk/jnp": {
+  "mode": "asis"
+ },
+ "lk/pa": {
+  "mode": "asis"
+ },
+ "lk/cpsl": {
+  "mode": "asis"
+ },
+ "lk/itak": {
+  "mode": "asis"
+ },
+ "lk/dtna": {
+  "mode": "asis"
+ },
+ "lk/tnpf": {
+  "mode": "asis"
+ },
+ "lk/tpa": {
+  "mode": "asis"
+ },
+ "lk/cwc": {
+  "mode": "asis"
+ },
+ "lk/telo": {
+  "mode": "asis"
+ },
+ "lk/actc": {
+  "mode": "asis"
+ },
+ "lk/epdp": {
+  "mode": "asis"
+ },
+ "lk/slmc": {
+  "mode": "asis"
+ },
+ "lk/tmvp": {
+  "mode": "asis"
+ }
+});

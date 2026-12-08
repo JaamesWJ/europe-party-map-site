@@ -3569,3 +3569,106 @@ Object.assign(window.PARTY_LISTS, {
   "TL": "List of political parties in Timor-Leste",
   "ID": "List of political parties in Indonesia"
 });
+
+// ---- 8 Dec: Bangladesh and Sri Lanka party lists ----
+P["BD"] = P["BD"] || [];
+add("BD", [
+  ["bnp", "Bangladesh Nationalist Party", "BNP", "Bangladesh Nationalist Party", null, "#0087DC"],
+  ["jamaat", "Bangladesh Jamaat-e-Islami", "Jamaat", "Bangladesh Jamaat-e-Islami", null, "#32CD32"],
+  ["ncp", "National Citizen Party", "NCP", "National Citizen Party", null, "#026B32"],
+  ["bkm", "Bangladesh Khelafat Majlis", "BKM", "Bangladesh Khelafat Majlis", null, "#41B0A8"],
+  ["bjp", "Bangladesh Jatiya Party", "BJP", "Bangladesh Jatiya Party", null, "#C1C100"],
+  ["gsa", "Ganosanhati Andolan", "GSA", "Ganosanhati Andolan", null, "#ED1C24"],
+  ["gop", "Gono Odhikar Parishad", "GOP", "Gono Odhikar Parishad", null, "#02694B"],
+  ["jagpa", "Jatiya Ganotantrik Party", "JAGPA", "Jatiya Ganotantrik Party", null, "#298050"],
+  ["iab", "Islami Andolan Bangladesh", "IAB", "Islami Andolan Bangladesh", null, "#FFDF00"],
+  ["km", "Khelafat Majlis", "KM", "Khelafat Majlis", null, "#ABE1F9"],
+  ["ndm", "Nationalist Democratic Movement", "NDM", "Nationalist Democratic Movement (Bangladesh)", null, "#10532A"],
+  ["npp", "National People's Party", "NPP", "National People's Party (Bangladesh)", null, "#FED530"],
+  ["rwpb", "Revolutionary Workers Party of Bangladesh", "RWPB", "Revolutionary Workers Party of Bangladesh", null, "#E91A20"],
+  ["jui", "Jamiat Ulema-e-Islam Bangladesh", "JUI", "Jamiat Ulema-e-Islam Bangladesh", null, "#108743"],
+  ["abp", "Amar Bangladesh Party", "AB Party", "Amar Bangladesh Party", null, "#C28F0E"],
+  ["labour", "Bangladesh Labour Party", "BLP", null, null, "#0A3428"],
+  ["bka", "Bangladesh Khilafat Andolan", "BKA", "Bangladesh Khilafat Andolan", null, "#F3DA3F"],
+  ["ldp", "Liberal Democratic Party", "LDP", "Liberal Democratic Party (Bangladesh)", null, "#22396F"],
+  ["nizam", "Bangladesh Nizam-e-Islam Party", "BNIP", "Nizam-e-Islam Party", null, "#097446"],
+  ["bdp", "Bangladesh Development Party", "BDP", "Bangladesh Development Party", null, "#007B3A"],
+  ["cpb", "Communist Party of Bangladesh", "CPB", "Communist Party of Bangladesh", null, "#ED020F"],
+  ["spb", "Socialist Party of Bangladesh", "BASAD", "Socialist Party of Bangladesh", null, "#E00024"],
+  ["spbm", "Socialist Party of Bangladesh (Marxist)", "BASAD (M)", "Socialist Party of Bangladesh (Marxist)", null, "#E00024"],
+  ["bjsd", "Bangladesh Jatiya Samajtantrik Dal", "BJSD", "Bangladesh Jatiya Samajtantrik Dal", null, "#996EB6"],
+  ["ganofront", "Gano Front", "GF", "Gano Front", null, "#64A470"],
+  ["jpe", "Jatiya Party (Ershad)", "JP(E)", "Jatiya Party (Ershad)", null, "#FEF200"],
+  ["bsm", "Bangladesh Sangskritik Muktijote", "BSM", "Bangladesh Sangskritik Muktijote", null, "#076739"],
+  ["bml", "Bangladesh Muslim League", "BML", "Bangladesh Muslim League", null, "#037B43"],
+  ["jpm", "Jatiya Party (Manju)", "JP(M)", "Jatiya Party (Manju)", null, "#FF9800"],
+  ["bif", "Bangladesh Islami Front", "BIF", "Bangladesh Islami Front", null, "#14950B"],
+  ["supreme", "Bangladesh Supreme Party", "BSP", "Bangladesh Supreme Party", null, "#EC1A23"],
+  ["ifb", "Islamic Front Bangladesh", "IFB", "Islamic Front Bangladesh", null, "#8F674E"],
+  ["zaker", "Zaker Party", "ZP", "Zaker Party", null, "#0F6536"],
+  ["insaniyat", "Insaniyat Biplob Bangladesh", "IBB", null, null, "#41B749"],
+  ["jsdrab", "Jatiya Samajtantrik Dal (Rab)", "JSD (Rab)", "Jatiya Samajtantrik Dal (Rab)", null, "#0F5D49"],
+  ["ganoforum", "Gano Forum", "GF", "Gano Forum", null, "#47C187"],
+  ["ksjl", "Krishak Sramik Janata League", "KSJL", "Krishak Sramik Janata League", null, "#AC8531"],
+  ["ganatantri", "Ganatantri Party", "GP", "Ganatantri Party", null, "#6A9A62"],
+  ["napm", "National Awami Party (Muzaffar)", "NAP (M)", "National Awami Party (Muzaffar)", null, "#EF1C26"],
+  ["wpb", "Workers Party of Bangladesh", "WPB", "Workers Party of Bangladesh", null, "#FF2028"],
+  ["bikalpa", "Bikalpa Dhara Bangladesh", "BDB", "Bikalpa Dhara Bangladesh", null, "#080466"],
+  ["jsd", "Jatiya Samajtantrik Dal", "JSD", "Jatiya Samajtantrik Dal", null, "#E6403D"]
+]);
+P["BD-CHT"] = P["BD-CHT"] || { inherit: true, parties: [] };
+add("BD-CHT", [
+  ["pcjss", "Parbatya Chattagram Jana Samhati Samiti", "PCJSS", "Parbatya Chattagram Jana Samhati Samiti", null, "#FC2C04"],
+  ["updf", "United People's Democratic Front", "UPDF", "United People's Democratic Front", null, "#175684"],
+  ["pcjssml", "Parbatya Chattagram Jana Samhati Samiti (MN Larma)", "PCJSS (MNL)", "Parbatya Chattagram Jana Samhati Samiti (MN Larma)", null, "#FC2C04"],
+  ["updfd", "United People's Democratic Front (Democratic)", "UPDF (D)", "United People's Democratic Front (Democratic)", null, "#175684"]
+]);
+P["LK"] = P["LK"] || [];
+add("LK", [
+  ["npp", "National People's Power", "NPP", "National People's Power", null, "#C4094A"],
+  ["sjb", "Samagi Jana Balawegaya", "SJB", "Samagi Jana Balawegaya", null, "#01605C"],
+  ["ndf", "New Democratic Front", "NDF", "New Democratic Front (Sri Lanka)", null, "#2C5A45"],
+  ["slpp", "Sri Lanka People's Front", "SLPP", "Sri Lanka Podujana Peramuna", null, "#87171A"],
+  ["sb", "Sarvajana Balaya", "SB", "Sarvajana Balaya", null, "#072E6E"],
+  ["unp", "United National Party", "UNP", "United National Party", null, "#07AF14"],
+  ["acmc", "All Ceylon Makkal Congress", "ACMC", "All Ceylon Makkal Congress", null, "#9ACD32"],
+  ["sllp", "Sri Lanka Labour Party", "SLLP", "Sri Lanka Labour Party", null, "#0C9DD4"],
+  ["slfp", "Sri Lanka Freedom Party", "SLFP", "Sri Lanka Freedom Party", null, "#00438C"],
+  ["pufa", "People's United Freedom Alliance", "PUFA", null, null, "#7B0A24"],
+  ["mjp", "Mawbima Janatha Pakshaya", "MJP", "Mawbima Janatha Pakshaya", null, "#072E6E"],
+  ["urf", "United Republican Front", "URF", "United Republican Front", null, "#008080"],
+  ["psa", "People's Struggle Alliance", "PSA", "People's Struggle Alliance", null, "#D43344"],
+  ["nc", "National Congress", "NC", "National Congress (Sri Lanka)", null, "#9ACD32"],
+  ["jnp", "Jathika Nidahas Peramuna", "JNP", "Jathika Nidahas Peramuna", null, "#D1B621"],
+  ["pa", "People's Alliance", "PA", "People's Alliance (Sri Lanka)", null, "#0000FF"],
+  ["cpsl", "Communist Party of Sri Lanka", "CPSL", "Communist Party of Sri Lanka", null, "#ED020F"]
+]);
+P["LK-4"] = P["LK-4"] || { inherit: true, parties: [] };
+add("LK-4", [
+  ["itak", "Ilankai Tamil Arasu Kachchi", "ITAK", "Ilankai Tamil Arasu Kachchi", null, "#FEC013"],
+  ["dtna", "Democratic Tamil National Alliance", "DTNA", "Democratic Tamil National Alliance", null, "#FFFF00"],
+  ["tnpf", "Tamil National People's Front", "TNPF", "Tamil National People's Front", null, "#FFFF00"],
+  ["tpa", "Tamil Progressive Alliance", "TPA", "Tamil Progressive Alliance", null, "#FFA500"],
+  ["cwc", "Ceylon Workers' Congress", "CWC", "Ceylon Workers' Congress", null, "#DA251D"],
+  ["telo", "Tamil Eelam Liberation Organization", "TELO", "Tamil Eelam Liberation Organization", null, "#C30203"],
+  ["actc", "All Ceylon Tamil Congress", "ACTC", "All Ceylon Tamil Congress", null, "#FFFF00"],
+  ["epdp", "Eelam People's Democratic Party", "EPDP", "Eelam People's Democratic Party", null, "#FC2726"]
+]);
+P["LK-5"] = P["LK-5"] || { inherit: true, parties: [] };
+add("LK-5", [
+  ["itak", "Ilankai Tamil Arasu Kachchi", "ITAK", "Ilankai Tamil Arasu Kachchi", null, "#FEC013"],
+  ["dtna", "Democratic Tamil National Alliance", "DTNA", "Democratic Tamil National Alliance", null, "#FFFF00"],
+  ["tnpf", "Tamil National People's Front", "TNPF", "Tamil National People's Front", null, "#FFFF00"],
+  ["tpa", "Tamil Progressive Alliance", "TPA", "Tamil Progressive Alliance", null, "#FFA500"],
+  ["cwc", "Ceylon Workers' Congress", "CWC", "Ceylon Workers' Congress", null, "#DA251D"],
+  ["telo", "Tamil Eelam Liberation Organization", "TELO", "Tamil Eelam Liberation Organization", null, "#C30203"],
+  ["actc", "All Ceylon Tamil Congress", "ACTC", "All Ceylon Tamil Congress", null, "#FFFF00"],
+  ["epdp", "Eelam People's Democratic Party", "EPDP", "Eelam People's Democratic Party", null, "#FC2726"],
+  ["slmc", "Sri Lanka Muslim Congress", "SLMC", "Sri Lanka Muslim Congress", null, "#1D9148"],
+  ["acmc", "All Ceylon Makkal Congress", "ACMC", "All Ceylon Makkal Congress", null, "#9ACD32"],
+  ["tmvp", "Tamil Makkal Viduthalai Pulikal", "TMVP", "Tamil Makkal Viduthalai Pulikal", null, "#F13826"]
+]);
+Object.assign(window.PARTY_LISTS, {
+  "BD": "List of political parties in Bangladesh",
+  "LK": "List of political parties in Sri Lanka"
+});
