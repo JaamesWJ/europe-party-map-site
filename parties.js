@@ -57,7 +57,10 @@ window.LABEL_POS_AS = {
   "RU": { x: 2700, y: 1450, size: 1240 },
   "KP": { x: 3928, y: 3085, size: 125 },
   "CN-NM": { x: 3495, y: 2830, size: 290 },
-  "VN": { x: 2810, y: 4600, size: 145 }
+  "VN": { x: 2810, y: 4600, size: 145 },
+  // Japan on Hokkaido, so it never covers Tokyo; the Philippines in the middle of the islands.
+  "JP": { x: 4640, y: 2565, size: 270 },
+  "PH": { x: 4150, y: 5120, size: 260 }
 };
 
 // Makes every map logo bigger (>1) or smaller (<1).
@@ -65,9 +68,9 @@ window.MAP_LOGO_SCALE = 1;
 // The same, per country (region id or country group).
 window.COUNTRY_LOGO_SCALE = { "BE-VLG": 1.3, "CZ": 1.4, "HR": 1.5, "AM": 1.5, "PT": 1.9, "CH": 1.6,
   // Asia ("as:" = only on the regions map). A country's scale also reaches its regions, so those stay at 1.
-  "TL": 4.5, "JP": 3.2, "TW": 3, "TH": 1.5, "as:MM": 2.5, "ID": 1.6, "BD": 1.9,
-  "IN-KA": 1.5, "IN-AS": 2.2, "IN-AR": 2, "PK-KP": 2.5, "PK-SD": 1.6, "PK-BA": 1.6,
-  "ID-AC": 1, "BD-CHT": 1, "TH-DS": 1, "JP-13": 1, "JP-27": 1, "JP-47": 1 };
+  "TL": 3.8, "TW": 2.5, "TH": 1.3, "as:MM": 2.1, "ID": 1.6, "BD": 1.6,
+  "IN-KA": 1.5, "IN-AS": 1.8, "IN-AR": 2, "PK-KP": 2.5, "PK-SD": 1.6, "PK-BA": 1.6,
+  "ID-AC": 1.4, "IN-WB": 1.3, "IN-TN": 1.3, "IN-PB": 1.4, "BD-CHT": 1, "TH-DS": 1, "JP-13": 1, "JP-27": 1, "JP-47": 1 };
 
 const P = window.PARTIES = {};
 

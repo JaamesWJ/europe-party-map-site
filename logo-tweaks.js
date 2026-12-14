@@ -6761,3 +6761,6 @@ Object.assign(window.LOGO_TWEAKS, {
   "mode": "keep"
  }
 });
+
+// ---- 15 Dec: Indonesia's Ummah Party logo (was wrongly on Labour) ----
+Object.assign(window.LOGO_TWEAKS, { "id/ummat": { mode: "keep" } });
