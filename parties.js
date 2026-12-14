@@ -490,7 +490,7 @@ P["CZ"] = [
   { id: "auto",    name: "Motorists for Themselves",     abbr: "AUTO",   color: "#009EE3", ep: "PfE",        wiki: "Motorists for Themselves" },
   { id: "top09",   name: "TOP 09",                       abbr: "TOP 09", color: "#993366", ep: "EPP",        wiki: "TOP 09" },
   { id: "kdu",     name: "KDU-ČSL",                      abbr: "KDU",    color: "#FFDC00", ep: "EPP",        wiki: "KDU-ČSL" },
-  { id: "stacilo", name: "Enough!",                      abbr: "Stačilo!", color: "#C4161C", ep: "PfE",      wiki: "Stačilo!" },
+  { id: "stacilo", name: "Enough!",                      abbr: "Stačilo!", color: "#C4161C", ep: "ESN",      wiki: "Stačilo!" },
   { id: "prisaha", name: "Oath",                         abbr: "Přísaha", color: "#0033FF", ep: null,        wiki: "Přísaha" },
   { id: "sen21",   name: "Senator 21",                   abbr: "SEN 21", color: "#00A2AD", ep: null,         wiki: "Senator 21" },
   { id: "slk",     name: "Mayors for Liberec Region",    abbr: "SLK",    color: "#F39200", ep: null,         wiki: "Mayors for Liberec Region" },
