@@ -13,6 +13,7 @@
            "white"        the whole logo in one colour (white, or dark on light colours)
            "original"     the logo's own colours (minus the party colour)
            "asis"         the logo exactly as it is (only the outside removed)
+           "keep"         like asis, but near-white parts and soft edges keep their own colours too
      ink: "#hex"          colour used instead of white
      keys: ["#hex", ...]  extra colours to treat as "the logo colour"
      scale: 1.2           make this logo bigger/smaller on the map
@@ -6362,3 +6363,247 @@ Object.assign(window.LOGO_TWEAKS, {
   "mode": "asis"
  }
 });
+
+// ---- 14 Dec: Philippine and Malaysian parties' logos (as given) ----
+Object.assign(window.LOGO_TWEAKS, {
+ "ph/lakas": {
+  "mode": "keep"
+ },
+ "ph/nup": {
+  "mode": "keep"
+ },
+ "ph/pfp": {
+  "mode": "keep"
+ },
+ "ph/npc": {
+  "mode": "keep"
+ },
+ "ph/np": {
+  "mode": "keep"
+ },
+ "ph/lp": {
+  "mode": "keep"
+ },
+ "ph/htl": {
+  "mode": "keep"
+ },
+ "ph/onecebu": {
+  "mode": "keep"
+ },
+ "ph/cdp": {
+  "mode": "keep"
+ },
+ "ph/ldp": {
+  "mode": "keep"
+ },
+ "ph/pdp": {
+  "mode": "keep"
+ },
+ "ph/akbayan": {
+  "mode": "keep"
+ },
+ "ph/knp": {
+  "mode": "keep"
+ },
+ "ph/pmp": {
+  "mode": "keep"
+ },
+ "ph/aksyon": {
+  "mode": "keep"
+ },
+ "ph/prp": {
+  "mode": "keep"
+ },
+ "ph/una": {
+  "mode": "keep"
+ },
+ "ph/fourps": {
+  "mode": "keep"
+ },
+ "ph/tingog": {
+  "mode": "keep"
+ },
+ "ph/actcis": {
+  "mode": "keep"
+ },
+ "ph/akobicol": {
+  "mode": "keep"
+ },
+ "ph/dpp": {
+  "mode": "keep"
+ },
+ "ph/pdsp": {
+  "mode": "keep"
+ },
+ "ph/plm": {
+  "mode": "keep"
+ },
+ "ph/polphil": {
+  "mode": "keep"
+ },
+ "ph/promdi": {
+  "mode": "keep"
+ },
+ "ph/bfp": {
+  "mode": "keep"
+ },
+ "ph/ubjp": {
+  "mode": "keep"
+ },
+ "ph/bgc": {
+  "mode": "keep"
+ },
+ "ph/siap": {
+  "mode": "keep"
+ },
+ "ph/pbp": {
+  "mode": "keep"
+ },
+ "ph/rdp": {
+  "mode": "keep"
+ },
+ "ph/aimd": {
+  "mode": "keep"
+ },
+ "ph/bpp": {
+  "mode": "keep"
+ },
+ "ph/bapa": {
+  "mode": "keep"
+ },
+ "ph/best": {
+  "mode": "keep"
+ },
+ "ph/mahardika": {
+  "mode": "keep"
+ },
+ "ph/abot": {
+  "mode": "keep"
+ },
+ "ph/pcmp": {
+  "mode": "keep"
+ },
+ "ph/isama": {
+  "mode": "keep"
+ },
+ "ph/bangon": {
+  "mode": "keep"
+ },
+ "ph/csp": {
+  "mode": "keep"
+ },
+ "my/dap": {
+  "mode": "keep"
+ },
+ "my/pas": {
+  "mode": "keep"
+ },
+ "my/pkr": {
+  "mode": "keep"
+ },
+ "my/umno": {
+  "mode": "keep"
+ },
+ "my/bersatu": {
+  "mode": "keep"
+ },
+ "my/amanah": {
+  "mode": "keep"
+ },
+ "my/pvn": {
+  "mode": "keep"
+ },
+ "my/warisan": {
+  "mode": "keep"
+ },
+ "my/mca": {
+  "mode": "keep"
+ },
+ "my/pbm": {
+  "mode": "keep"
+ },
+ "my/muda": {
+  "mode": "keep"
+ },
+ "my/gerakan": {
+  "mode": "keep"
+ },
+ "my/kimma": {
+  "mode": "keep"
+ },
+ "my/mmsp": {
+  "mode": "keep"
+ },
+ "my/pcm": {
+  "mode": "keep"
+ },
+ "my/pejuang": {
+  "mode": "keep"
+ },
+ "my/putra": {
+  "mode": "keep"
+ },
+ "my/berjasa": {
+  "mode": "keep"
+ },
+ "my/iman": {
+  "mode": "keep"
+ },
+ "my/prm": {
+  "mode": "keep"
+ },
+ "my/psm": {
+  "mode": "keep"
+ },
+ "my/pbb": {
+  "mode": "keep"
+ },
+ "my/supp": {
+  "mode": "keep"
+ },
+ "my/prs": {
+  "mode": "keep"
+ },
+ "my/pdp": {
+  "mode": "keep"
+ },
+ "my/pbdsb": {
+  "mode": "keep"
+ },
+ "my/pbk": {
+  "mode": "keep"
+ },
+ "my/grs": {
+  "mode": "keep"
+ },
+ "my/pbs": {
+  "mode": "keep"
+ },
+ "my/upko": {
+  "mode": "keep"
+ },
+ "my/star": {
+  "mode": "keep"
+ },
+ "my/ldp": {
+  "mode": "keep"
+ },
+ "my/pbrs": {
+  "mode": "keep"
+ },
+ "my/kdm": {
+  "mode": "keep"
+ },
+ "my/usno": {
+  "mode": "keep"
+ },
+ "my/pcs": {
+  "mode": "keep"
+ },
+ "my/phrs": {
+  "mode": "keep"
+ }
+});
+
+// ---- 14 Dec: every Asia-map logo shown exactly as supplied (no recolouring) ----
+Object.assign(window.LOGO_TWEAKS, {"uz/ldp":{"mode":"keep"},"uz/milliy":{"mode":"keep"},"uz/adolat":{"mode":"keep"},"uz/xdp":{"mode":"keep"},"uz/eco":{"mode":"keep"},"kg/mekenchil":{"mode":"keep"},"kg/atazhurt":{"mode":"keep"},"kg/eldik":{"mode":"keep"},"kg/adilet":{"mode":"keep"},"kg/yntymak":{"mode":"keep"},"kg/veterans":{"mode":"keep"},"kg/alliance":{"mode":"keep"},"kg/atajurt":{"mode":"keep"},"kg/iyman":{"mode":"keep"},"kg/sd":{"mode":"keep"},"tm/tdp":{"mode":"keep"},"tm/agrarian":{"mode":"keep"},"tm/tstp":{"mode":"keep"},"tm/rpt":{"mode":"keep"},"tj/pdpt":{"mode":"keep"},"tj/agrarian":{"mode":"keep"},"tj/pert":{"mode":"keep"},"tj/dpt":{"mode":"keep"},"tj/spt":{"mode":"keep"},"tj/cpt":{"mode":"keep"},"tj/sdpt":{"mode":"keep"},"af/taliban":{"mode":"keep"},"af/watan":{"mode":"keep"},"af/nupa":{"mode":"keep"},"af/spa":{"mode":"keep"},"af/hig":{"mode":"keep"},"af/hik":{"mode":"keep"},"af/rpa":{"mode":"keep"},"af/jamiat":{"mode":"keep"},"af/junbish":{"mode":"keep"},"af/alo":{"mode":"keep"},"af/green":{"mode":"keep"},"af/nspa":{"mode":"keep"},"af/hezbollah":{"mode":"keep"},"pk/pmln":{"mode":"keep"},"pk/pti":{"mode":"keep"},"pk/ppp":{"mode":"keep"},"pk/juif":{"mode":"keep"},"pk/pmlq":{"mode":"keep"},"pk/ipp":{"mode":"keep"},"pk/pmlz":{"mode":"keep"},"pk/sic":{"mode":"keep"},"pk/mwm":{"mode":"keep"},"pk/tlp":{"mode":"keep"},"pk/ji":{"mode":"keep"},"pk/anp":{"mode":"keep"},"pk/pmml":{"mode":"keep"},"pk/rahehaq":{"mode":"keep"},"pk/ptip":{"mode":"keep"},"pk/awaam":{"mode":"keep"},"pk/aml":{"mode":"keep"},"pk/awp":{"mode":"keep"},"pk/hkp":{"mode":"keep"},"pk/mjah":{"mode":"keep"},"mn/mpp":{"mode":"keep"},"mn/dp":{"mode":"keep"},"mn/hun":{"mode":"keep"},"mn/natco":{"mode":"keep"},"mn/cwgp":{"mode":"keep"},"mn/cmp":{"mode":"keep"},"mn/cup":{"mode":"keep"},"mn/tr":{"mode":"keep"},"mn/mtup":{"mode":"keep"},"mn/new":{"mode":"keep"},"mn/rp":{"mode":"keep"},"cn/ccp":{"mode":"keep"},"cn/rcck":{"mode":"keep"},"cn/cdl":{"mode":"keep"},"cn/cndca":{"mode":"keep"},"cn/capd":{"mode":"keep"},"cn/cpwdp":{"mode":"keep"},"cn/zhigong":{"mode":"keep"},"cn/jiusan":{"mode":"keep"},"cn/tdsl":{"mode":"keep"},"cn/dpc":{"mode":"keep"},"cn/mcpc":{"mode":"keep"},"cn/snp":{"mode":"keep"},"kp/wpk":{"mode":"keep"},"kp/ksdp":{"mode":"keep"},"kp/chongu":{"mode":"keep"},"kp/freejoseon":{"mode":"keep"},"kp/nkfc":{"mode":"keep"},"kp/ffnk":{"mode":"keep"},"kp/nkplf":{"mode":"keep"},"kr/dpk":{"mode":"keep"},"kr/ppp":{"mode":"keep"},"kr/rkp":{"mode":"keep"},"kr/progressive":{"mode":"keep"},"kr/reform":{"mode":"keep"},"kr/bip":{"mode":"keep"},"kr/sdp":{"mode":"keep"},"kr/justice":{"mode":"keep"},"kr/odp":{"mode":"keep"},"kr/lup":{"mode":"keep"},"kr/green":{"mode":"keep"},"kr/nfdp":{"mode":"keep"},"kr/pinetree":{"mode":"keep"},"kr/nrp":{"mode":"keep"},"kr/saenuri":{"mode":"keep"},"kr/ldp":{"mode":"keep"},"kr/christian":{"mode":"keep"},"kr/gnup":{"mode":"keep"},"kr/orp":{"mode":"keep"},"kr/gkp":{"mode":"keep"},"kr/women":{"mode":"keep"},"kr/cip":{"mode":"keep"},"kr/labor":{"mode":"keep"},"jp/ldp":{"mode":"keep"},"jp/drp":{"mode":"keep"},"jp/komeito":{"mode":"keep"},"jp/dpfp":{"mode":"keep"},"jp/ishin":{"mode":"keep"},"jp/sanseito":{"mode":"keep"},"jp/mirai":{"mode":"keep"},"jp/jcp":{"mode":"keep"},"jp/life":{"mode":"keep"},"jp/cpj":{"mode":"keep"},"jp/genzei":{"mode":"keep"},"jp/sdp":{"mode":"keep"},"jp/nsp":{"mode":"keep"},"jp/greens":{"mode":"keep"},"jp/hrp":{"mode":"keep"},"jp/tomin":{"mode":"keep"},"jp/net":{"mode":"keep"},"jp/oishin":{"mode":"keep"},"jp/osmp":{"mode":"keep"},"tw/dpp":{"mode":"keep"},"tw/kmt":{"mode":"keep"},"tw/tpp":{"mode":"keep"},"tw/npp":{"mode":"keep"},"tw/obasang":{"mode":"keep"},"tw/green":{"mode":"keep"},"tw/tsp":{"mode":"keep"},"tw/sdp":{"mode":"keep"},"tw/pfp":{"mode":"keep"},"tw/sor":{"mode":"keep"},"tw/tsu":{"mode":"keep"},"tw/newparty":{"mode":"keep"},"tw/jrp":{"mode":"keep"},"tw/iisw":{"mode":"keep"},"tw/cupp":{"mode":"keep"},"tw/formosa":{"mode":"keep"},"tw/npsu":{"mode":"keep"},"tw/labor":{"mode":"keep"},"tw/zsm":{"mode":"keep"},"tw/pdp":{"mode":"keep"},"cn/impp":{"mode":"keep"},"cn/smc":{"mode":"keep"},"cn/etge":{"mode":"keep"},"cn/tip":{"mode":"keep"},"cn/ndpt":{"mode":"keep"},"cn/ppt":{"mode":"keep"},"hk/dab":{"mode":"keep"},"hk/bpa":{"mode":"keep"},"hk/ftu":{"mode":"keep"},"hk/liberal":{"mode":"keep"},"hk/hkfew":{"mode":"keep"},"hk/npp":{"mode":"keep"},"hk/kwnd":{"mode":"keep"},"hk/flu":{"mode":"keep"},"hk/roundtable":{"mode":"keep"},"hk/pp":{"mode":"keep"},"hk/ps":{"mode":"keep"},"hk/ntas":{"mode":"keep"},"hk/tuc":{"mode":"keep"},"hk/adpl":{"mode":"keep"},"hk/cra":{"mode":"keep"},"hk/civic":{"mode":"keep"},"hk/labour":{"mode":"keep"},"hk/nwsc":{"mode":"keep"},"hk/ncf":{"mode":"keep"},"hk/nphk":{"mode":"keep"},"hk/pod":{"mode":"keep"},"hk/pc":{"mode":"keep"},"hk/third":{"mode":"keep"},"mo/ucam":{"mode":"keep"},"mo/newhope":{"mode":"keep"},"mo/ugamm":{"mode":"keep"},"mo/faom":{"mode":"keep"},"mo/umg":{"mode":"keep"},"mo/women":{"mode":"keep"},"vn/cpv":{"mode":"keep"},"vn/viettan":{"mode":"keep"},"vn/vnqdd":{"mode":"keep"},"vn/daiviet":{"mode":"keep"},"la/lprp":{"mode":"keep"},"kh/cpp":{"mode":"keep"},"kh/funcinpec":{"mode":"keep"},"kh/kwp":{"mode":"keep"},"kh/cyp":{"mode":"keep"},"kh/candlelight":{"mode":"keep"},"kh/knup":{"mode":"keep"},"kh/gdp":{"mode":"keep"},"kh/kampucheaniyum":{"mode":"keep"},"kh/beehive":{"mode":"keep"},"kh/dharmacracy":{"mode":"keep"},"kh/cipdp":{"mode":"keep"},"kh/kapp":{"mode":"keep"},"th/bjt":{"mode":"keep"},"th/pp":{"mode":"keep"},"th/pt":{"mode":"keep"},"th/klatham":{"mode":"keep"},"th/dem":{"mode":"keep"},"th/trp":{"mode":"keep"},"th/pprp":{"mode":"keep"},"th/prachachat":{"mode":"keep"},"th/economic":{"mode":"keep"},"th/tst":{"mode":"keep"},"th/utn":{"mode":"keep"},"th/newparty":{"mode":"keep"},"th/nap":{"mode":"keep"},"th/ndp":{"mode":"keep"},"th/nop":{"mode":"keep"},"th/pct":{"mode":"keep"},"th/mitimai":{"mode":"keep"},"th/rjt":{"mode":"keep"},"th/tsth":{"mode":"keep"},"th/tlp":{"mode":"keep"},"th/thaipakdee":{"mode":"keep"},"th/movement":{"mode":"keep"},"th/tkm":{"mode":"keep"},"th/npd":{"mode":"keep"},"bn/ndp":{"mode":"keep"},"np/rsp":{"mode":"keep"},"np/nc":{"mode":"keep"},"np/uml":{"mode":"keep"},"np/ncp":{"mode":"keep"},"np/ssp":{"mode":"keep"},"np/rpp":{"mode":"keep"},"np/pspn":{"mode":"keep"},"np/rjm":{"mode":"keep"},"np/psp":{"mode":"keep"},"np/janamat":{"mode":"keep"},"np/nwpp":{"mode":"keep"},"np/dbp":{"mode":"keep"},"np/plp":{"mode":"keep"},"bt/pdp":{"mode":"keep"},"bt/btp":{"mode":"keep"},"bt/dpt":{"mode":"keep"},"bt/dnt":{"mode":"keep"},"bt/dtt":{"mode":"keep"},"mv/pnc":{"mode":"keep"},"mv/mdp":{"mode":"keep"},"mv/mda":{"mode":"keep"},"mv/jp":{"mode":"keep"},"mv/mnp":{"mode":"keep"},"mv/democrats":{"mode":"keep"},"mv/adhaalath":{"mode":"keep"},"mv/pnf":{"mode":"keep"},"mm/usdp":{"mode":"keep"},"mm/tatmadaw":{"mode":"keep"},"mm/nup":{"mode":"keep"},"mm/pp":{"mode":"keep"},"mm/ppp":{"mode":"keep"},"mm/mfdp":{"mode":"keep"},"mm/nld":{"mode":"keep"},"sg/pap":{"mode":"keep"},"sg/wp":{"mode":"keep"},"sg/psp":{"mode":"keep"},"sg/rdu":{"mode":"keep"},"sg/par":{"mode":"keep"},"sg/sda":{"mode":"keep"},"sg/spp":{"mode":"keep"},"sg/sup":{"mode":"keep"},"sg/ppp":{"mode":"keep"},"sg/nsp":{"mode":"keep"},"sg/mvp":{"mode":"keep"},"tl/cnrt":{"mode":"keep"},"tl/fretilin":{"mode":"keep"},"tl/pd":{"mode":"keep"},"tl/khunto":{"mode":"keep"},"tl/plp":{"mode":"keep"},"tl/pvt":{"mode":"keep"},"tl/pudd":{"mode":"keep"},"tl/casdt":{"mode":"keep"},"tl/pst":{"mode":"keep"},"tl/pr":{"mode":"keep"},"id/pdip":{"mode":"keep"},"id/golkar":{"mode":"keep"},"id/gerindra":{"mode":"keep"},"id/nasdem":{"mode":"keep"},"id/pkb":{"mode":"keep"},"id/pks":{"mode":"keep"},"id/pan":{"mode":"keep"},"id/demokrat":{"mode":"keep"},"id/ppp":{"mode":"keep"},"id/psi":{"mode":"keep"},"id/perindo":{"mode":"keep"},"id/gelora":{"mode":"keep"},"id/hanura":{"mode":"keep"},"id/buruh":{"mode":"keep"},"id/pbb":{"mode":"keep"},"id/garuda":{"mode":"keep"},"id/pkn":{"mode":"keep"},"id/aceh":{"mode":"keep"},"id/pas":{"mode":"keep"},"id/pna":{"mode":"keep"},"id/pda":{"mode":"keep"},"id/sira":{"mode":"keep"},"bd/bnp":{"mode":"keep"},"bd/jamaat":{"mode":"keep"},"bd/ncp":{"mode":"keep"},"bd/bkm":{"mode":"keep"},"bd/bjp":{"mode":"keep"},"bd/gsa":{"mode":"keep"},"bd/gop":{"mode":"keep"},"bd/jagpa":{"mode":"keep"},"bd/iab":{"mode":"keep"},"bd/km":{"mode":"keep"},"bd/ndm":{"mode":"keep"},"bd/npp":{"mode":"keep"},"bd/rwpb":{"mode":"keep"},"bd/jui":{"mode":"keep"},"bd/abp":{"mode":"keep"},"bd/labour":{"mode":"keep"},"bd/bka":{"mode":"keep"},"bd/ldp":{"mode":"keep"},"bd/nizam":{"mode":"keep"},"bd/bdp":{"mode":"keep"},"bd/cpb":{"mode":"keep"},"bd/spb":{"mode":"keep"},"bd/spbm":{"mode":"keep"},"bd/bjsd":{"mode":"keep"},"bd/ganofront":{"mode":"keep"},"bd/jpe":{"mode":"keep"},"bd/bsm":{"mode":"keep"},"bd/bml":{"mode":"keep"},"bd/jpm":{"mode":"keep"},"bd/bif":{"mode":"keep"},"bd/supreme":{"mode":"keep"},"bd/ifb":{"mode":"keep"},"bd/zaker":{"mode":"keep"},"bd/insaniyat":{"mode":"keep"},"bd/jsdrab":{"mode":"keep"},"bd/ganoforum":{"mode":"keep"},"bd/ksjl":{"mode":"keep"},"bd/ganatantri":{"mode":"keep"},"bd/napm":{"mode":"keep"},"bd/wpb":{"mode":"keep"},"bd/bikalpa":{"mode":"keep"},"bd/jsd":{"mode":"keep"},"bd/pcjss":{"mode":"keep"},"bd/updf":{"mode":"keep"},"lk/npp":{"mode":"keep"},"lk/sjb":{"mode":"keep"},"lk/ndf":{"mode":"keep"},"lk/slpp":{"mode":"keep"},"lk/sb":{"mode":"keep"},"lk/unp":{"mode":"keep"},"lk/acmc":{"mode":"keep"},"lk/sllp":{"mode":"keep"},"lk/slfp":{"mode":"keep"},"lk/pufa":{"mode":"keep"},"lk/mjp":{"mode":"keep"},"lk/urf":{"mode":"keep"},"lk/psa":{"mode":"keep"},"lk/nc":{"mode":"keep"},"lk/jnp":{"mode":"keep"},"lk/pa":{"mode":"keep"},"lk/cpsl":{"mode":"keep"},"lk/itak":{"mode":"keep"},"lk/dtna":{"mode":"keep"},"lk/tnpf":{"mode":"keep"},"lk/tpa":{"mode":"keep"},"lk/cwc":{"mode":"keep"},"lk/telo":{"mode":"keep"},"lk/actc":{"mode":"keep"},"lk/epdp":{"mode":"keep"},"lk/slmc":{"mode":"keep"},"lk/tmvp":{"mode":"keep"},"in/bjp":{"mode":"keep"},"in/inc":{"mode":"keep"},"in/cpim":{"mode":"keep"},"in/aap":{"mode":"keep"},"in/bsp":{"mode":"keep"},"in/npp":{"mode":"keep"},"in/jknc":{"mode":"keep"},"in/jkpdp":{"mode":"keep"},"in/aip":{"mode":"keep"},"in/jkpc":{"mode":"keep"},"in/apni":{"mode":"keep"},"in/sad":{"mode":"keep"},"in/adwpd":{"mode":"keep"},"in/sada":{"mode":"keep"},"in/inld":{"mode":"keep"},"in/jjp":{"mode":"keep"},"in/ads":{"mode":"keep"},"in/rld":{"mode":"keep"},"in/sbsp":{"mode":"keep"},"in/nishad":{"mode":"keep"},"in/jdl":{"mode":"keep"},"in/sp":{"mode":"keep"},"in/hams":{"mode":"keep"},"in/rlm":{"mode":"keep"},"in/iip":{"mode":"keep"},"in/jsp":{"mode":"keep"},"in/vip":{"mode":"keep"},"in/jdu":{"mode":"keep"},"in/ljprv":{"mode":"keep"},"in/rjd":{"mode":"keep"},"in/cpimll":{"mode":"keep"},"in/skm":{"mode":"keep"},"in/sdf":{"mode":"keep"},"in/caps":{"mode":"keep"},"in/ppa":{"mode":"keep"},"in/jds":{"mode":"keep"},"in/ncp":{"mode":"keep"},"in/npf":{"mode":"keep"},"in/ncpsp":{"mode":"keep"},"in/kpa":{"mode":"keep"},"in/cpi":{"mode":"keep"},"in/zpm":{"mode":"keep"},"in/mnf":{"mode":"keep"},"in/tmp":{"mode":"keep"},"in/ipft":{"mode":"keep"},"in/aitc":{"mode":"keep"},"in/hspdp":{"mode":"keep"},"in/vpp":{"mode":"keep"},"in/udp":{"mode":"keep"},"in/agp":{"mode":"keep"},"in/bpf":{"mode":"keep"},"in/aiudf":{"mode":"keep"},"in/raijor":{"mode":"keep"},"in/dtc":{"mode":"keep"},"in/aisf":{"mode":"keep"},"in/ajup":{"mode":"keep"},"in/bgpm":{"mode":"keep"},"in/jmm":{"mode":"keep"},"in/ajsu":{"mode":"keep"},"in/jlkm":{"mode":"keep"},"in/bjd":{"mode":"keep"},"in/shs":{"mode":"keep"},"in/ssubt":{"mode":"keep"},"in/rsp":{"mode":"keep"},"in/pwpi":{"mode":"keep"},"in/mgp":{"mode":"keep"},"in/gfp":{"mode":"keep"},"in/rgp":{"mode":"keep"},"in/brs":{"mode":"keep"},"in/tdp":{"mode":"keep"},"in/ysrcp":{"mode":"keep"},"in/aimim":{"mode":"keep"},"in/tvk":{"mode":"keep"},"in/vck":{"mode":"keep"},"in/dmdk":{"mode":"keep"},"in/pmk":{"mode":"keep"},"in/aiadmk":{"mode":"keep"},"in/dmk":{"mode":"keep"},"in/ainrc":{"mode":"keep"},"in/ljk":{"mode":"keep"},"in/kc":{"mode":"keep"},"in/cmp":{"mode":"keep"},"in/rmpi":{"mode":"keep"},"in/kdp":{"mode":"keep"},"in/isjd":{"mode":"keep"},"in/inl":{"mode":"keep"},"in/congs":{"mode":"keep"},"in/kcb":{"mode":"keep"},"in/rspl":{"mode":"keep"},"in/bdjs":{"mode":"keep"},"in/t20":{"mode":"keep"}});

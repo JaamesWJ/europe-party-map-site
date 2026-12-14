@@ -63,7 +63,11 @@ window.LABEL_POS_AS = {
 // Makes every map logo bigger (>1) or smaller (<1).
 window.MAP_LOGO_SCALE = 1;
 // The same, per country (region id or country group).
-window.COUNTRY_LOGO_SCALE = { "BE-VLG": 1.3, "CZ": 1.4, "HR": 1.5, "AM": 1.5, "PT": 1.9, "CH": 1.6 };
+window.COUNTRY_LOGO_SCALE = { "BE-VLG": 1.3, "CZ": 1.4, "HR": 1.5, "AM": 1.5, "PT": 1.9, "CH": 1.6,
+  // Asia ("as:" = only on the regions map). A country's scale also reaches its regions, so those stay at 1.
+  "TL": 4.5, "JP": 3.2, "TW": 3, "TH": 1.5, "as:MM": 2.5, "ID": 1.6, "BD": 1.9,
+  "IN-KA": 1.5, "IN-AS": 2.2, "IN-AR": 2, "PK-KP": 2.5, "PK-SD": 1.6, "PK-BA": 1.6,
+  "ID-AC": 1, "BD-CHT": 1, "TH-DS": 1, "JP-13": 1, "JP-27": 1, "JP-47": 1 };
 
 const P = window.PARTIES = {};
 
@@ -3863,3 +3867,112 @@ add("IN-KL", [
   ["jds", "Janata Dal (Secular)", "JD(S)", "Janata Dal (Secular)", null, "#00903D"]
 ]);
 Object.assign(window.PARTY_LISTS, { "IN": "List of political parties in India" });
+
+// ---- 14 Dec: the Philippines, Bangsamoro, Malaysia, Sarawak and Sabah ----
+P["PH"] = P["PH"] || [];
+add("PH", [
+  ["lakas", "Lakas–Christian Muslim Democrats", "Lakas–CMD", "Lakas–CMD", null, "#B0E0E6"],
+  ["nup", "National Unity Party", "NUP", "National Unity Party (Philippines)", null, "#173D19"],
+  ["pfp", "Partido Federal ng Pilipinas", "PFP", "Partido Federal ng Pilipinas", null, "#032ADB"],
+  ["npc", "Nationalist People's Coalition", "NPC", "Nationalist People's Coalition", null, "#009246"],
+  ["np", "Nacionalista Party", "NP", "Nacionalista Party", null, "#90EE90"],
+  ["lp", "Liberal Party", "LP", "Liberal Party (Philippines)", null, "#F0E68C"],
+  ["htl", "Hugpong sa Tawong Lungsod", "HTL", "Hugpong sa Tawong Lungsod", null, "#008543"],
+  ["mup", "Makatizens United Party", "MUP", "Makatizens United Party", null, "#1A8CFA"],
+  ["onecebu", "One Cebu", "1-Cebu", "One Cebu", null, "#11059D"],
+  ["cdp", "Centrist Democratic Party of the Philippines", "CDP", "Centrist Democratic Party of the Philippines", null, "#00569F"],
+  ["ldp", "Laban ng Demokratikong Pilipino", "LDP", "Laban ng Demokratikong Pilipino", null, "#002868"],
+  ["navoteno", "Partido Navoteño", "PN", "Partido Navoteño", null, "#568203"],
+  ["pdp", "Partido Demokratiko Pilipino-Lakas ng Bayan", "PDP–Laban", "PDP–Laban", null, "#FFD700"],
+  ["akbayan", "Akbayan Citizens' Action Party", "Akbayan", "Akbayan", null, "#FE0000"],
+  ["knp", "Katipunan ng Nagkakaisang Pilipino", "KANP", "Katipunan ng Nagkakaisang Pilipino", null, "#E50A4D"],
+  ["pmp", "Pwersa ng Masang Pilipino", "PMP", "Pwersa ng Masang Pilipino", null, "#FE7E00"],
+  ["aksyon", "Aksyon Demokratiko", "Aksyon", "Aksyon Demokratiko", null, "#023AA9"],
+  ["prp", "People's Reform Party", "PRP", "People's Reform Party", null, "#EB312D"],
+  ["uspp", "Unang Sigaw Partido ng Pagbabago", "USPP", "Unang Sigaw", null, "#000084"],
+  ["una", "United Nationalist Alliance", "UNA", "United Nationalist Alliance", null, "#FE4D00"],
+  ["unega", "United Negros Alliance", "UNegA", "United Negros Alliance", null, "#043927"],
+  ["onecapiz", "One Capiz", "1Capiz", "One Capiz", null, "#022F89"],
+  ["reformph", "Reform PH", "Reform PH", "Reform PH", null, "#800000"],
+  ["fourps", "4Ps Partylist", "4Ps", "4Ps Partylist", null, "#002E8D"],
+  ["tingog", "Tingog Party List", "Tingog", "Tingog Party List", null, "#2E3A86"],
+  ["actcis", "Anti-Crime and Terrorism Community Involvement and Support Inc.", "ACT-CIS", "ACT-CIS", null, "#791011"],
+  ["akobicol", "Ako Bicol", "AKB", "Ako Bicol", null, "#F9F301"],
+  ["akay", "Akay National Political Party", "Akay", null, null, "#FD0003"],
+  ["dpp", "Democratic Party of the Philippines", "DPP", "Democratic Party of the Philippines", null, "#0054A5"],
+  ["pdsp", "Partido Demokratiko Sosyalista ng Pilipinas", "PDSP", "Partido Demokratiko Sosyalista ng Pilipinas", null, "#FD0101"],
+  ["plm", "Partido Lakas ng Masa", "PLM", "Partido Lakas ng Masa", null, "#BE2D32"],
+  ["polphil", "The People's Progressive Humanist Liberal Party", "PolPHIL", null, null, "#3A80B1"],
+  ["promdi", "Progressive Movement for the Devolution of Initiatives", "PROMDI", "PROMDI", null, "#000000"]
+]);
+P["PH-14"] = P["PH-14"] || { inherit: true, parties: [] };
+add("PH-14", [
+  ["bfp", "Bangsamoro Federalist Party", "BFP", "Bangsamoro Federalist Party", null, "#223C75"],
+  ["ubjp", "United Bangsamoro Justice Party", "UBJP", "United Bangsamoro Justice Party", null, "#026701"],
+  ["bgc", "BARMM Grand Coalition", "BGC", "BARMM Grand Coalition", null, "#0E0F3D"],
+  ["siap", "Serbisyong Inklusibo–Alyansang Progresibo", "SIAP", "Serbisyong Inklusibo–Alyansang Progresibo", null, "#FEA100"],
+  ["pbp", "Progresibong Bangsamoro Party", "PBP", "Progresibong Bangsamoro Party", null, "#2C3093"],
+  ["rdp", "Raayat Democratic Party", "RDP", "Raayat Democratic Party", null, "#E5342C"],
+  ["aimd", "Al-Ittihad Mindanawe Darussalam–Ungaya Ku Kawagibu Bangsamoro", "AIMD–UKKB", null, null, "#FD0005"],
+  ["bpp", "Bangsamoro Peoples Party", "BPP", "Bangsamoro Peoples Party", null, "#024481"],
+  ["bapa", "Bangsamoro Party", "BaPa", "Bangsamoro Party", null, "#FE0000"],
+  ["best", "Bangsamoro Empowerment and Social Transformation Party", "BEST", "BEST Party (Bangsamoro)", null, "#F1BB4F"],
+  ["mahardika", "Mahardika Party", "Mahardika", "Mahardika Party", null, "#E94032"],
+  ["abot", "Alliance of Bangsamoro Tri-Peoples Party", "ABoT", "Alliance of Bangsamoro Tri-Peoples Party", null, "#5BA5D3"],
+  ["pcmp", "Mushawara Party", "PCMP", "Mushawara Party", null, "#174B18"],
+  ["isama", "ISAMA Party", "ISAMA", "ISAMA Party", null, "#FFF700"],
+  ["bangon", "Partido Bangon Bangsamoro", "PBB", "Partido Bangon Bangsamoro", null, "#1398F8"],
+  ["csp", "Christians Settler for Peace", "CSP", "Christians Settler for Peace", null, "#30A7DB"]
+]);
+P["MY"] = P["MY"] || [];
+add("MY", [
+  ["dap", "Democratic Action Party", "DAP", "Democratic Action Party", null, "#E21118"],
+  ["pas", "Malaysian Islamic Party", "PAS", "Malaysian Islamic Party", null, "#008800"],
+  ["pkr", "People's Justice Party", "PKR", "People's Justice Party (Malaysia)", null, "#00ADEF"],
+  ["umno", "United Malays National Organisation", "UMNO", "UMNO", null, "#C00000"],
+  ["bersatu", "Malaysian United Indigenous Party", "Bersatu", "Malaysian United Indigenous Party", null, "#E20010"],
+  ["amanah", "National Trust Party", "Amanah", "National Trust Party (Malaysia)", null, "#F7921F"],
+  ["pvn", "National Vision Party", "NVP", "National Vision Party (Malaysia)", null, "#122047"],
+  ["warisan", "Heritage Party", "Warisan", "Heritage Party (Malaysia)", null, "#52D0FC"],
+  ["mca", "Malaysian Chinese Association", "MCA", "Malaysian Chinese Association", null, "#102A7E"],
+  ["pbm", "Parti Bangsa Malaysia", "PBM", "Parti Bangsa Malaysia", null, "#6129AA"],
+  ["muda", "Malaysian United Democratic Alliance", "MUDA", "Malaysian United Democratic Alliance", null, "#000000"],
+  ["gerakan", "Parti Gerakan Rakyat Malaysia", "Gerakan", "Parti Gerakan Rakyat Malaysia", null, "#EC313A"],
+  ["kimma", "Malaysian Indian Muslim Congress", "KIMMA", "Malaysian Indian Muslim Congress", null, "#FFF200"],
+  ["mmsp", "Malaysia Makkal Sakti Party", "MMSP", "Malaysia Makkal Sakti Party", null, "#FDF11F"],
+  ["ipf", "All Malaysia Indian Progressive Front", "IPF", "All Malaysian Indian Progressive Front", null, "#D7242A"],
+  ["pcm", "Love Malaysia", "PCM", "Love Malaysia Party", null, "#DAE2EA"],
+  ["pejuang", "Homeland Fighter's Party", "Pejuang", "Homeland Fighter's Party", null, "#00678A"],
+  ["putra", "Malaysian Mighty Bumiputera Party", "Putra", "Parti Bumiputera Perkasa Malaysia", null, "#FFFF00"],
+  ["berjasa", "Pan-Malaysian Islamic Front", "Berjasa", "Pan-Malaysian Islamic Front", null, "#730947"],
+  ["iman", "Indian Muslim Alliance National Party", "IMAN", null, null, "#EB2023"],
+  ["prm", "Parti Rakyat Malaysia", "PRM", "Parti Rakyat Malaysia", null, "#CA2126"],
+  ["psm", "Socialist Party of Malaysia", "PSM", "Socialist Party of Malaysia", null, "#921A1C"]
+]);
+P["MY-13"] = P["MY-13"] || { inherit: true, parties: [] };
+add("MY-13", [
+  ["pbb", "Parti Pesaka Bumiputera Bersatu", "PBB", "Parti Pesaka Bumiputera Bersatu", null, "#FFEC00"],
+  ["supp", "Sarawak United Peoples' Party", "SUPP", "Sarawak United Peoples' Party", null, "#FFFF00"],
+  ["prs", "Sarawak Peoples' Party", "PRS", "Sarawak Peoples' Party", null, "#146D4F"],
+  ["pdp", "Progressive Democratic Party", "PDP", "Progressive Democratic Party (Malaysia)", null, "#28156E"],
+  ["pbdsb", "Parti Bansa Dayak Sarawak", "PBDS", "Parti Bansa Dayak Sarawak", null, "#000099"],
+  ["pbk", "Parti Bumi Kenyalang", "PBK", "Parti Bumi Kenyalang", null, "#FFCB05"]
+]);
+P["MY-12"] = P["MY-12"] || { inherit: true, parties: [] };
+add("MY-12", [
+  ["grs", "Sabah People's Ideas Party", "GRS", "Parti Gagasan Rakyat Sabah", null, "#EC2029"],
+  ["pbs", "United Sabah Party", "PBS", "United Sabah Party", null, "#ADD8E6"],
+  ["umno", "United Malays National Organisation of Sabah", "UMNO", "UMNO", null, "#C00000"],
+  ["upko", "United Progressive Kinabalu Organisation", "UPKO", "United Progressive Kinabalu Organisation", null, "#ABCDFF"],
+  ["star", "Homeland Solidarity Party", "STAR", "Homeland Solidarity Party", null, "#0094DA"],
+  ["ldp", "Liberal Democratic Party", "LDP", "Liberal Democratic Party (Malaysia)", null, "#FF6600"],
+  ["pbrs", "United Sabah People's Party", "PBRS", "United Sabah People's Party", null, "#FEFF01"],
+  ["kdm", "Social Democratic Harmony Party", "KDM", "Social Democratic Harmony Party", null, "#F6787F"],
+  ["usno", "United Sabah National Organisation (New)", "USNO Baru", "United Sabah National Organisation (New)", null, "#167112"],
+  ["pcs", "Love Sabah Party", "PCS", "Love Sabah Party", null, "#DD231B"],
+  ["phrs", "Sabah People's Hope Party", "PHRS", "Sabah People's Hope Party", null, "#6F91BE"]
+]);
+Object.assign(window.PARTY_LISTS, {
+  "PH": "List of political parties in the Philippines",
+  "MY": "List of political parties in Malaysia"
+});

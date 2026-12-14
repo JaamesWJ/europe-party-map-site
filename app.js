@@ -506,8 +506,11 @@
     else if (micro) a = { x: +micro.getAttribute("cx"), y: +micro.getAttribute("cy"), R: 20 };
     else if (path) {
       const p = poleOf(path.getAttribute("d"));
-      const cs = (window.COUNTRY_LOGO_SCALE || {})[id] || (window.COUNTRY_LOGO_SCALE || {})[(m.regions[id] || {}).group] || 1;
-      if (p) a = { x: p.x, y: p.y, R: Math.max(22, p.r * 0.85 * scale * cs) };
+      // "as:MM" = only on that map (as = Asia regions, asC = Asia countries...); then the id, then its country.
+      const CLS = window.COUNTRY_LOGO_SCALE || {};
+      const cs = CLS[m.key + ":" + id] || CLS[id] || CLS[(m.regions[id] || {}).group] || 1;
+      // (The scale applies after the minimum size, so tiny countries grow too.)
+      if (p) a = { x: p.x, y: p.y, R: Math.max(22, p.r * 0.85 * scale) * cs };
     }
     return (anchors[id] = a);
   }
