@@ -3437,7 +3437,6 @@ P["TH"] = P["TH"] || [];
 add("TH", [
   ["trp", "Thai Ruam Palang Party", "TRP", "Thai Ruam Palang Party", null, "#260570"],
   ["pprp", "Palang Pracharath Party", "PPRP", "Palang Pracharath Party", null, "#12693E"],
-  ["prachachat", "Prachachat Party", "PCC", "Prachachat Party", null, "#A56F06"],
   ["economic", "Economic Party", "EP", "Economic Party (Thailand)", null, "#FEBE2D"],
   ["tst", "Thai Sang Thai Party", "TST", "Thai Sang Thai Party", null, "#7C26DF"],
   ["utn", "United Thai Nation Party", "UTN", "United Thai Nation Party", null, "#2B307F"],
@@ -3467,10 +3466,8 @@ add("NP", [
   ["ncp", "Nepali Communist Party", "NCP", "Nepali Communist Party", null, "#E01A22"],
   ["ssp", "Shram Sanskriti Party", "SSP", "Shram Sanskriti Party", null, "#754D26"],
   ["rpp", "Rastriya Prajatantra Party", "RPP", "Rastriya Prajatantra Party", null, "#FFD700"],
-  ["pspn", "People's Socialist Party, Nepal", "PSP-N", "People's Socialist Party, Nepal (2020)", null, "#FF4500"],
   ["rjm", "Rastriya Janamorcha", "RJM", "Rastriya Janamorcha", null, "#B22222"],
   ["psp", "People's Socialist Party", "PSP", "People's Socialist Party (Nepal, 2024)", null, "#DA251D"],
-  ["janamat", "Janamat Party", "JP", "Janamat Party", null, "#FF0080"],
   ["nwpp", "Nepal Workers' and Peasants' Party", "NWPP", "Nepal Workers' and Peasants' Party", null, "#CC0000"],
   ["dbp", "Desh Bikash Party", "DBP", "Desh Bikash Party", null, "#003594"],
   ["plp", "Pragatisheel Loktantrik Party", "PLP", "Pragatisheel Loktantrik Party", null, "#2D369C"]
@@ -3976,3 +3973,123 @@ Object.assign(window.PARTY_LISTS, {
   "PH": "List of political parties in the Philippines",
   "MY": "List of political parties in Malaysia"
 });
+
+// ---- 14 Dec (2): Nepal, Madhesh, Deep South, Myanmar and its states, NSCN, Pakistan's provinces ----
+P["TH-DS"] = P["TH-DS"] || { inherit: true, parties: [] };
+add("TH-DS", [
+  ["prachachat", "Prachachat Party", "PCC", "Prachachat Party", null, "#A56F06"]
+]);
+P["NP-P2"] = P["NP-P2"] || { inherit: true, parties: [] };
+add("NP-P2", [
+  ["pspn", "People's Socialist Party, Nepal", "PSP-N", "People's Socialist Party, Nepal (2020)", null, "#FF4500"],
+  ["janamat", "Janamat Party", "JP", "Janamat Party", null, "#FF0080"],
+  ["lspn", "Loktantrik Samajwadi Party, Nepal", "LSPN", "Loktantrik Samajwadi Party, Nepal", null, "#0F8D44"],
+  ["nfsp", "Nepal Federal Socialist Party", "NFSP", "Nepal Federal Socialist Party", null, "#CB0101"]
+]);
+P["NP"] = P["NP"] || [];
+add("NP", [
+  ["ujyaalo", "Ujyaalo Nepal Party", "UNP", "Ujyaalo Nepal Party", null, "#007037"],
+  ["cpnm", "Communist Party of Nepal (Maoist)", "CPN (Maoist)", "Communist Party of Nepal (Maoist) (2025)", null, "#F54786"]
+]);
+P["MM"] = P["MM"] || [];
+add("MM", [
+  ["pdf", "People's Defence Force", "PDF", "People's Defence Force (Myanmar)", null, "#FE0000"],
+  ["fua", "Federal Union Army", "FUA", "Federal Union Army", null, "#2A166F"],
+  ["absdf", "All Burma Students' Democratic Front", "ABSDF", "All Burma Students' Democratic Front", null, "#EC1B23"],
+  ["bpla", "Bamar People's Liberation Army", "BPLA", "Bamar People's Liberation Army", null, "#CE151A"],
+  ["cpb", "Communist Party of Burma", "CPB", "Communist Party of Burma", null, "#CC232A"],
+  ["saf", "Student Armed Force", "SAF", "Student Armed Force", null, "#ED1B24"]
+]);
+P["MM-14"] = P["MM-14"] || { inherit: true, parties: [] };
+add("MM-14", [
+  ["cdf", "Chinland Defence Force", "CDF", "Chinland Defense Force", null, "#299C3A"],
+  ["cndf", "Chin National Defence Force", "CNDF", "Chin National Defence Force", null, "#EC1D25"],
+  ["zro", "Zomi Revolutionary Organisation", "ZRO", "Zomi Revolutionary Army", null, "#FFF300"]
+]);
+P["MM-12"] = P["MM-12"] || { inherit: true, parties: [] };
+add("MM-12", [
+  ["kndf", "Karenni Nationalities Defence Force", "KNDF", "Karenni Nationalities Defence Force", null, "#000000"],
+  ["knpp", "Karenni National Progressive Party", "KNPP", "Karenni National Progressive Party", null, "#1A3B85"]
+]);
+P["MM-11"] = P["MM-11"] || { inherit: true, parties: [] };
+add("MM-11", [
+  ["kio", "Kachin Independence Organisation", "KIO", "Kachin Independence Organisation", null, "#0600EB"],
+  ["ula", "United League of Arakan", "ULA", "United League of Arakan", null, "#EC201C"]
+]);
+P["MM-17"] = P["MM-17"] || { inherit: true, parties: [] };
+add("MM-17", [
+  ["mntjp", "Myanmar National Truth and Justice Party", "MNTJP", "Myanmar National Truth and Justice Party", null, "#FF1010"],
+  ["pslf", "Palaung State Liberation Front", "PSLF", "Palaung State Liberation Front", null, "#39813F"],
+  ["sspp", "Shan State Progressive Party", "SSPP", "Shan State Army (SSPP)", null, "#008444"],
+  ["pnla", "Pa-O National Liberation Army", "PNLA", "Pa-O National Liberation Army", null, "#EC2224"],
+  ["rcss", "Restoration Council of Shan State", "RCSS", "Restoration Council of Shan State", null, "#DB0000"],
+  ["pno", "Pa-O National Organisation", "PNO", "Pa-O National Organisation", null, "#28166F"],
+  ["sna", "Shanni Nationalities Army", "SNA", "Shanni Nationalities Army", null, "#FCFFFD"],
+  ["sndp", "Shan and Nationalities Democratic Party", "SNDP", "Shan and Nationalities Democratic Party", null, "#68EA10"],
+  ["tndp", "Tai-Leng Nationalities Development Party", "TNDP", "Tai-Leng Nationalities Development Party", null, "#CE000C"]
+]);
+P["MM-13"] = P["MM-13"] || { inherit: true, parties: [] };
+add("MM-13", [
+  ["anc", "Arakan National Council", "ANC", "Arakan National Council", null, "#EB1C24"],
+  ["knu", "Karen National Union", "KNU", "Karen National Union", null, "#1A3B85"],
+  ["knplf", "Karenni National People's Liberation Front", "KNPLF", "Karenni National People's Liberation Front", null, "#DA251D"],
+  ["psdp", "Phalon-Sawaw Democratic Party", "PSDP", "Phalon-Sawaw Democratic Party", null, "#0000FF"]
+]);
+P["MM-15"] = P["MM-15"] || { inherit: true, parties: [] };
+add("MM-15", [
+  ["nmsp", "New Mon State Party", "NMSP", "New Mon State Party", null, "#DB241C"],
+  ["mup", "Mon Unity Party", "MUP", "Mon Unity Party", null, "#C13A31"]
+]);
+P["IN-NL"] = P["IN-NL"] || { inherit: true, parties: [] };
+add("IN-NL", [
+  ["nscn", "National Socialist Council of Nagaland", "NSCN", "National Socialist Council of Nagaland", null, "#74C6F1"]
+]);
+P["IN-MN"] = P["IN-MN"] || { inherit: true, parties: [] };
+add("IN-MN", [
+  ["nscn", "National Socialist Council of Nagaland", "NSCN", "National Socialist Council of Nagaland", null, "#74C6F1"]
+]);
+P["IN-AS"] = P["IN-AS"] || { inherit: true, parties: [] };
+add("IN-AS", [
+  ["nscn", "National Socialist Council of Nagaland", "NSCN", "National Socialist Council of Nagaland", null, "#74C6F1"]
+]);
+P["IN-AR"] = P["IN-AR"] || { inherit: true, parties: [] };
+add("IN-AR", [
+  ["nscn", "National Socialist Council of Nagaland", "NSCN", "National Socialist Council of Nagaland", null, "#74C6F1"]
+]);
+P["MM-16"] = P["MM-16"] || { inherit: true, parties: [] };
+add("MM-16", [
+  ["arsa", "Arakan Rohingya Salvation Army", "ARSA", "Arakan Rohingya Salvation Army", null, "#03A64E"],
+  ["rso", "Rohingya Solidarity Organisation", "RSO", "Rohingya Solidarity Organisation", null, "#28166F"],
+  ["afp", "Arakan Front Party", "AFP", "Arakan Front Party", null, "#FE0000"]
+]);
+P["MM-WA"] = P["MM-WA"] || { inherit: true, parties: [] };
+add("MM-WA", [
+  ["uwsp", "United Wa State Party", "UWSP", "United Wa State Party", null, "#DA251C"],
+  ["wnup", "Wa National Unity Party", "WNUP", "Wa National Unity Party", null, "#0189C3"]
+]);
+P["PK-BA"] = P["PK-BA"] || { inherit: true, parties: [] };
+add("PK-BA", [
+  ["bap", "Balochistan Awami Party", "BAP", "Balochistan Awami Party", null, "#006537"],
+  ["hdt", "Haq Do Tehreek Balochistan", "HDT", "Haq Do Tehreek Balochistan", null, "#0042D6"],
+  ["np", "National Party", "NP", "National Party (Pakistan)", null, "#DB2517"],
+  ["bnpm", "Balochistan National Party – Mengal", "BNP-M", "Balochistan National Party – Mengal", null, "#F2E31C"],
+  ["bnpa", "Balochistan National Party – Awami", "BNP-A", "Balochistan National Party – Awami", null, "#F0FF44"],
+  ["pkmap", "Pashtunkhwa Milli Awami Party", "PkMAP", "Pashtunkhwa Milli Awami Party", null, "#FF4500"],
+  ["hdp", "Hazara Democratic Party", "HDP", "Hazara Democratic Party", null, "#FFE500"],
+  ["jwp", "Jamhoori Wattan Party", "JWP", "Jamhoori Wattan Party", null, "#F08080"],
+  ["pnap", "Pashtunkhwa National Awami Party", "PNAP", "Pashtunkhwa National Awami Party", null, "#EC2D25"]
+]);
+P["PK-SD"] = P["PK-SD"] || { inherit: true, parties: [] };
+add("PK-SD", [
+  ["mqmp", "Muttahida Qaumi Movement – Pakistan", "MQM-P", "Muttahida Qaumi Movement – Pakistan", null, "#F40002"]
+]);
+P["PK-JK"] = P["PK-JK"] || { inherit: true, parties: [] };
+add("PK-JK", [
+  ["jkadb", "Jammu and Kashmir Awami Dast-o-Bazu", "JKADB", "Jammu and Kashmir Awami Dast-o-Bazu", null, "#02A650"],
+  ["mc", "All Jammu and Kashmir Muslim Conference", "MC", "All Jammu and Kashmir Muslim Conference", null, "#009241"],
+  ["jkpp", "Jammu Kashmir Peoples Party", "JKPP", "Jammu Kashmir Peoples Party", null, "#1D9942"]
+]);
+P["PK-GB"] = P["PK-GB"] || { inherit: true, parties: [] };
+add("PK-GB", [
+  ["mwm", "Majlis Wahdat-e-Muslimeen", "MWM", "Majlis Wahdat-e-Muslimeen", null, "#18BC65"]
+]);
