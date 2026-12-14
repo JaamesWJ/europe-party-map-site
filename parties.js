@@ -58,8 +58,8 @@ window.LABEL_POS_AS = {
   "KP": { x: 3928, y: 3085, size: 125 },
   "CN-NM": { x: 3495, y: 2830, size: 290 },
   "VN": { x: 2810, y: 4600, size: 145 },
-  // Japan on Hokkaido, so it never covers Tokyo; the Philippines in the middle of the islands.
-  "JP": { x: 4640, y: 2565, size: 270 },
+  // Japan in central Honshu, just north of Tokyo but clear of it; the Philippines in the middle of the islands.
+  "JP": { x: 4640, y: 3070, size: 180 },
   "PH": { x: 4150, y: 5120, size: 260 }
 };
 
