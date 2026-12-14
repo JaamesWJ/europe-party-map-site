@@ -6085,3 +6085,280 @@ Object.assign(window.LOGO_TWEAKS, {
   "mode": "asis"
  }
 });
+
+// ---- 13 Dec: Indian parties' logos (as given) ----
+Object.assign(window.LOGO_TWEAKS, {
+ "in/jknc": {
+  "mode": "asis"
+ },
+ "in/jkpdp": {
+  "mode": "asis"
+ },
+ "in/aip": {
+  "mode": "asis"
+ },
+ "in/jkpc": {
+  "mode": "asis"
+ },
+ "in/apni": {
+  "mode": "asis"
+ },
+ "in/sad": {
+  "mode": "asis"
+ },
+ "in/adwpd": {
+  "mode": "asis"
+ },
+ "in/sada": {
+  "mode": "asis"
+ },
+ "in/inld": {
+  "mode": "asis"
+ },
+ "in/jjp": {
+  "mode": "asis"
+ },
+ "in/ads": {
+  "mode": "asis"
+ },
+ "in/rld": {
+  "mode": "asis"
+ },
+ "in/sbsp": {
+  "mode": "asis"
+ },
+ "in/nishad": {
+  "mode": "asis"
+ },
+ "in/jdl": {
+  "mode": "asis"
+ },
+ "in/hams": {
+  "mode": "asis"
+ },
+ "in/rlm": {
+  "mode": "asis"
+ },
+ "in/iip": {
+  "mode": "asis"
+ },
+ "in/jsp": {
+  "mode": "asis"
+ },
+ "in/vip": {
+  "mode": "asis"
+ },
+ "in/skm": {
+  "mode": "asis"
+ },
+ "in/sdf": {
+  "mode": "asis"
+ },
+ "in/caps": {
+  "mode": "asis"
+ },
+ "in/ppa": {
+  "mode": "asis"
+ },
+ "in/npf": {
+  "mode": "asis"
+ },
+ "in/kpa": {
+  "mode": "asis"
+ },
+ "in/zpm": {
+  "mode": "asis"
+ },
+ "in/mnf": {
+  "mode": "asis"
+ },
+ "in/tmp": {
+  "mode": "asis"
+ },
+ "in/ipft": {
+  "mode": "asis"
+ },
+ "in/hspdp": {
+  "mode": "asis"
+ },
+ "in/vpp": {
+  "mode": "asis"
+ },
+ "in/udp": {
+  "mode": "asis"
+ },
+ "in/agp": {
+  "mode": "asis"
+ },
+ "in/bpf": {
+  "mode": "asis"
+ },
+ "in/aiudf": {
+  "mode": "asis"
+ },
+ "in/raijor": {
+  "mode": "asis"
+ },
+ "in/dtc": {
+  "mode": "asis"
+ },
+ "in/aisf": {
+  "mode": "asis"
+ },
+ "in/ajup": {
+  "mode": "asis"
+ },
+ "in/bgpm": {
+  "mode": "asis"
+ },
+ "in/jmm": {
+  "mode": "asis"
+ },
+ "in/ajsu": {
+  "mode": "asis"
+ },
+ "in/jlkm": {
+  "mode": "asis"
+ },
+ "in/bjd": {
+  "mode": "asis"
+ },
+ "in/shs": {
+  "mode": "asis"
+ },
+ "in/ssubt": {
+  "mode": "asis"
+ },
+ "in/rsp": {
+  "mode": "asis"
+ },
+ "in/pwpi": {
+  "mode": "asis"
+ },
+ "in/mgp": {
+  "mode": "asis"
+ },
+ "in/gfp": {
+  "mode": "asis"
+ },
+ "in/rgp": {
+  "mode": "asis"
+ },
+ "in/brs": {
+  "mode": "asis"
+ },
+ "in/tdp": {
+  "mode": "asis"
+ },
+ "in/ysrcp": {
+  "mode": "asis"
+ },
+ "in/jds": {
+  "mode": "asis"
+ },
+ "in/tvk": {
+  "mode": "asis"
+ },
+ "in/vck": {
+  "mode": "asis"
+ },
+ "in/dmdk": {
+  "mode": "asis"
+ },
+ "in/pmk": {
+  "mode": "asis"
+ },
+ "in/ainrc": {
+  "mode": "asis"
+ },
+ "in/ljk": {
+  "mode": "asis"
+ },
+ "in/kc": {
+  "mode": "asis"
+ },
+ "in/cmp": {
+  "mode": "asis"
+ },
+ "in/rmpi": {
+  "mode": "asis"
+ },
+ "in/kdp": {
+  "mode": "asis"
+ },
+ "in/isjd": {
+  "mode": "asis"
+ },
+ "in/inl": {
+  "mode": "asis"
+ },
+ "in/congs": {
+  "mode": "asis"
+ },
+ "in/kcb": {
+  "mode": "asis"
+ },
+ "in/rspl": {
+  "mode": "asis"
+ },
+ "in/bdjs": {
+  "mode": "asis"
+ },
+ "in/t20": {
+  "mode": "asis"
+ },
+ "in/bjp": {
+  "mode": "asis"
+ },
+ "in/inc": {
+  "mode": "asis"
+ },
+ "in/cpim": {
+  "mode": "asis"
+ },
+ "in/cpimll": {
+  "mode": "asis"
+ },
+ "in/aap": {
+  "mode": "asis"
+ },
+ "in/bsp": {
+  "mode": "asis"
+ },
+ "in/npp": {
+  "mode": "asis"
+ },
+ "in/aitc": {
+  "mode": "asis"
+ },
+ "in/cpi": {
+  "mode": "asis"
+ },
+ "in/jdu": {
+  "mode": "asis"
+ },
+ "in/ncp": {
+  "mode": "asis"
+ },
+ "in/aiadmk": {
+  "mode": "asis"
+ },
+ "in/dmk": {
+  "mode": "asis"
+ },
+ "in/ljprv": {
+  "mode": "asis"
+ },
+ "in/ncpsp": {
+  "mode": "asis"
+ },
+ "in/rjd": {
+  "mode": "asis"
+ },
+ "in/aimim": {
+  "mode": "asis"
+ },
+ "in/sp": {
+  "mode": "asis"
+ }
+});

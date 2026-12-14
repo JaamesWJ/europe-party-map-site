@@ -3672,3 +3672,194 @@ Object.assign(window.PARTY_LISTS, {
   "BD": "List of political parties in Bangladesh",
   "LK": "List of political parties in Sri Lanka"
 });
+
+// ---- 13 Dec: India and its states' party lists ----
+P["IN"] = P["IN"] || [];
+add("IN", [
+  ["bjp", "Bharatiya Janata Party", "BJP", "Bharatiya Janata Party", null, "#F47216"],
+  ["inc", "Indian National Congress", "INC", "Indian National Congress", null, "#00BEFF"],
+  ["cpim", "Communist Party of India (Marxist)", "CPI(M)", "Communist Party of India (Marxist)", null, "#FF0F09"],
+  ["aap", "Aam Aadmi Party", "AAP", "Aam Aadmi Party", null, "#0071AE"],
+  ["bsp", "Bahujan Samaj Party", "BSP", "Bahujan Samaj Party", null, "#22409A"],
+  ["npp", "National People's Party", "NPP", "National People's Party (India)", null, "#F5AD00"]
+]);
+P["IN-JK"] = P["IN-JK"] || { inherit: true, parties: [] };
+add("IN-JK", [
+  ["jknc", "Jammu and Kashmir National Conference", "JKNC", "Jammu & Kashmir National Conference", null, "#FF0000"],
+  ["jkpdp", "Jammu and Kashmir People's Democratic Party", "JKPDP", "Jammu and Kashmir People's Democratic Party", null, "#058532"],
+  ["aip", "Jammu and Kashmir Awami Ittehad Party", "AIP", "Jammu and Kashmir Awami Ittehad Party", null, "#4AF336"],
+  ["jkpc", "Jammu and Kashmir People's Conference", "JKPC", "Jammu and Kashmir People's Conference", null, "#009DF0"],
+  ["apni", "Jammu and Kashmir Apni Party", "JKAP", "Jammu and Kashmir Apni Party", null, "#072A60"]
+]);
+P["IN-PB"] = P["IN-PB"] || { inherit: true, parties: [] };
+add("IN-PB", [
+  ["sad", "Shiromani Akali Dal", "SAD", "Shiromani Akali Dal", null, "#0F204A"],
+  ["adwpd", "Akali Dal (Waris Punjab De)", "AD(WPD)", "Akali Dal (Waris Punjab De)", null, "#FFC300"],
+  ["sada", "Shiromani Akali Dal (Amritsar)", "SAD(A)", "Shiromani Akali Dal (Amritsar)", null, "#FFD700"]
+]);
+P["IN-HR"] = P["IN-HR"] || { inherit: true, parties: [] };
+add("IN-HR", [
+  ["inld", "Indian National Lok Dal", "INLD", "Indian National Lok Dal", null, "#005747"],
+  ["jjp", "Jannayak Janta Party", "JJP", "Jannayak Janta Party", null, "#12693C"]
+]);
+P["IN-UP"] = P["IN-UP"] || { inherit: true, parties: [] };
+add("IN-UP", [
+  ["ads", "Apna Dal (Soneylal)", "AD(S)", "Apna Dal (Soneylal)", null, "#26176D"],
+  ["rld", "Rashtriya Lok Dal", "RLD", "Rashtriya Lok Dal", null, "#0C7C0C"],
+  ["sbsp", "Suheldev Bharatiya Samaj Party", "SBSP", "Suheldev Bharatiya Samaj Party", null, "#F5D50A"],
+  ["nishad", "Nishad Party", "NISHAD", "NISHAD", null, "#BA0005"],
+  ["jdl", "Jansatta Dal (Loktantrik)", "JD(L)", "Jansatta Dal (Loktantrik)", null, "#FFFF00"],
+  ["sp", "Samajwadi Party", "SP", "Samajwadi Party", null, "#FF0000"]
+]);
+P["IN-BR"] = P["IN-BR"] || { inherit: true, parties: [] };
+add("IN-BR", [
+  ["hams", "Hindustani Awam Morcha (Secular)", "HAM(S)", "Hindustani Awam Morcha (Secular)", null, "#F5D62A"],
+  ["rlm", "Rashtriya Lok Morcha", "RLM", "Rashtriya Lok Morcha", null, "#3A3DA5"],
+  ["iip", "Indian Inclusive Party", "IIP", "Indian Inclusive Party", null, "#1565C0"],
+  ["jsp", "Jan Suraaj Party", "JSP", "Jan Suraaj Party", null, "#FFCB18"],
+  ["vip", "Vikassheel Insaan Party", "VIP", "Vikassheel Insaan Party", null, "#1E74BF"],
+  ["jdu", "Janata Dal (United)", "JD(U)", "Janata Dal (United)", null, "#228B22"],
+  ["ljprv", "Lok Janshakti Party (Ram Vilas)", "LJP(RV)", "Lok Janshakti Party (Ram Vilas)", null, "#052E9A"],
+  ["rjd", "Rashtriya Janata Dal", "RJD", "Rashtriya Janata Dal", null, "#008000"],
+  ["cpimll", "Communist Party of India (Marxist–Leninist) Liberation", "CPI(ML)L", "Communist Party of India (Marxist–Leninist) Liberation", null, "#D20001"]
+]);
+P["IN-SK"] = P["IN-SK"] || { inherit: true, parties: [] };
+add("IN-SK", [
+  ["skm", "Sikkim Krantikari Morcha", "SKM", "Sikkim Krantikari Morcha", null, "#ED1E26"],
+  ["sdf", "Sikkim Democratic Front", "SDF", "Sikkim Democratic Front", null, "#FBEC5D"],
+  ["caps", "Citizen Action Party – Sikkim", "CAP–S", "Citizen Action Party – Sikkim", null, "#FCF800"]
+]);
+P["IN-AR"] = P["IN-AR"] || { inherit: true, parties: [] };
+add("IN-AR", [
+  ["ppa", "People's Party of Arunachal", "PPA", "People's Party of Arunachal", null, "#026D37"],
+  ["jds", "Janata Dal (Secular)", "JD(S)", "Janata Dal (Secular)", null, "#00903D"],
+  ["jdu", "Janata Dal (United)", "JD(U)", "Janata Dal (United)", null, "#228B22"],
+  ["ncp", "Nationalist Congress Party", "NCP", "Nationalist Congress Party", null, "#FFC0CB"]
+]);
+P["IN-NL"] = P["IN-NL"] || { inherit: true, parties: [] };
+add("IN-NL", [
+  ["npf", "Naga People's Front", "NPF", "Naga People's Front", null, "#1717CC"],
+  ["ncp", "Nationalist Congress Party", "NCP", "Nationalist Congress Party", null, "#FFC0CB"],
+  ["ljprv", "Lok Janshakti Party (Ram Vilas)", "LJP(RV)", "Lok Janshakti Party (Ram Vilas)", null, "#052E9A"],
+  ["ncpsp", "Nationalist Congress Party – Sharadchandra Pawar", "NCP(SP)", "Nationalist Congress Party – Sharadchandra Pawar", null, "#053297"]
+]);
+P["IN-MN"] = P["IN-MN"] || { inherit: true, parties: [] };
+add("IN-MN", [
+  ["npf", "Naga People's Front", "NPF", "Naga People's Front", null, "#1717CC"],
+  ["kpa", "Kuki People's Alliance", "KPA", "Kuki People's Alliance", null, "#252945"],
+  ["cpi", "Communist Party of India", "CPI", "Communist Party of India", null, "#DE0000"],
+  ["jdu", "Janata Dal (United)", "JD(U)", "Janata Dal (United)", null, "#228B22"]
+]);
+P["IN-MZ"] = P["IN-MZ"] || { inherit: true, parties: [] };
+add("IN-MZ", [
+  ["zpm", "Zoram People's Movement", "ZPM", "Zoram People's Movement", null, "#FFF700"],
+  ["mnf", "Mizo National Front", "MNF", "Mizo National Front", null, "#4898DD"]
+]);
+P["IN-TR"] = P["IN-TR"] || { inherit: true, parties: [] };
+add("IN-TR", [
+  ["tmp", "Tipra Motha Party", "TMP", "Tipra Motha Party", null, "#FBCD2F"],
+  ["ipft", "Indigenous People's Front of Tripura", "IPFT", "Indigenous People's Front of Tripura", null, "#078930"],
+  ["aitc", "All India Trinamool Congress", "AITC", "Trinamool Congress", null, "#20C646"]
+]);
+P["IN-ML"] = P["IN-ML"] || { inherit: true, parties: [] };
+add("IN-ML", [
+  ["hspdp", "Hill State People's Democratic Party", "HSPDP", "Hill State People's Democratic Party", null, "#0000FF"],
+  ["vpp", "Voice of the People Party", "VPP", "Voice of the People Party (Meghalaya)", null, "#001EFF"],
+  ["udp", "United Democratic Party", "UDP", "United Democratic Party (Meghalaya)", null, "#FE0002"],
+  ["gnc", "Garo National Council", "GNC", "Garo National Council", null, "#D492B9"],
+  ["aitc", "All India Trinamool Congress", "AITC", "Trinamool Congress", null, "#20C646"]
+]);
+P["IN-AS"] = P["IN-AS"] || { inherit: true, parties: [] };
+add("IN-AS", [
+  ["agp", "Asom Gana Parishad", "AGP", "Asom Gana Parishad", null, "#99CCFF"],
+  ["bpf", "Bodoland People's Front", "BPF", "Bodoland People's Front", null, "#FF6600"],
+  ["aiudf", "All India United Democratic Front", "AIUDF", "All India United Democratic Front", null, "#25623C"],
+  ["raijor", "Raijor Dal", "RD", "Raijor Dal", null, "#FEE502"]
+]);
+P["IN-WB"] = P["IN-WB"] || { inherit: true, parties: [] };
+add("IN-WB", [
+  ["dtc", "Democratic Trinamool Congress", "DTC", "Democratic Trinamool Congress", null, "#788A00"],
+  ["aisf", "All India Secular Front", "AISF", "All India Secular Front", null, "#0204EF"],
+  ["ajup", "Aam Janata Unnayan Party", "AJUP", "Aam Janata Unnayan Party", null, "#8AB800"],
+  ["bgpm", "Bharatiya Gorkha Prajatantrik Morcha", "BGPM", "Bharatiya Gorkha Prajatantrik Morcha", null, "#FFEF03"],
+  ["wbsp", "West Bengal Socialist Party", "WBSP", "West Bengal Socialist Party", null, "#E1265A"],
+  ["aitc", "All India Trinamool Congress", "AITC", "Trinamool Congress", null, "#20C646"]
+]);
+P["IN-JH"] = P["IN-JH"] || { inherit: true, parties: [] };
+add("IN-JH", [
+  ["jmm", "Jharkhand Mukti Morcha", "JMM", "Jharkhand Mukti Morcha", null, "#20B04A"],
+  ["ajsu", "All Jharkhand Students Union", "AJSU", "All Jharkhand Students Union", null, "#6827B5"],
+  ["jlkm", "Jharkhand Loktantrik Krantikari Morcha", "JLKM", "Jharkhand Loktantrik Krantikari Morcha", null, "#E3F899"],
+  ["rjd", "Rashtriya Janata Dal", "RJD", "Rashtriya Janata Dal", null, "#008000"]
+]);
+P["IN-OR"] = P["IN-OR"] || { inherit: true, parties: [] };
+add("IN-OR", [
+  ["bjd", "Biju Janata Dal", "BJD", "Biju Janata Dal", null, "#01A319"]
+]);
+P["IN-MH"] = P["IN-MH"] || { inherit: true, parties: [] };
+add("IN-MH", [
+  ["shs", "Shiv Sena (Eknath Shinde)", "SHS", "Shiv Sena", null, "#F37021"],
+  ["ssubt", "Shiv Sena (Uddhav Balasaheb Thackeray)", "SS(UBT)", "Shiv Sena (UBT)", null, "#F47921"],
+  ["rsp", "Rashtriya Samaj Paksha", "RSP", "Rashtriya Samaj Paksha", null, "#FFFF09"],
+  ["pwpi", "Peasants and Workers Party of India", "PWPI", "Peasants and Workers Party of India", null, "#E52520"],
+  ["ncp", "Nationalist Congress Party", "NCP", "Nationalist Congress Party", null, "#FFC0CB"],
+  ["ncpsp", "Nationalist Congress Party – Sharadchandra Pawar", "NCP(SP)", "Nationalist Congress Party – Sharadchandra Pawar", null, "#053297"]
+]);
+P["IN-GA"] = P["IN-GA"] || { inherit: true, parties: [] };
+add("IN-GA", [
+  ["mgp", "Maharashtrawadi Gomantak Party", "MGP", "Maharashtrawadi Gomantak Party", null, "#F3ECDA"],
+  ["gfp", "Goa Forward Party", "GFP", "Goa Forward Party", null, "#3E3F8F"],
+  ["rgp", "Revolutionary Goans Party", "RGP", "Revolutionary Goans Party", null, "#FDC333"]
+]);
+P["IN-TG"] = P["IN-TG"] || { inherit: true, parties: [] };
+add("IN-TG", [
+  ["brs", "Bharat Rashtra Samithi", "BRS", "Bharat Rashtra Samithi", null, "#F84996"],
+  ["tdp", "Telugu Desam Party", "TDP", "Telugu Desam Party", null, "#FFED00"],
+  ["ysrcp", "Yuvajana Sramika Rythu Congress Party", "YSRCP", "YSR Congress Party", null, "#1569C7"],
+  ["aimim", "All India Majlis-e-Ittehadul Muslimeen", "AIMIM", "All India Majlis-e-Ittehadul Muslimeen", null, "#136B4B"]
+]);
+P["IN-AP"] = P["IN-AP"] || { inherit: true, parties: [] };
+add("IN-AP", [
+  ["tdp", "Telugu Desam Party", "TDP", "Telugu Desam Party", null, "#FFED00"],
+  ["ysrcp", "Yuvajana Sramika Rythu Congress Party", "YSRCP", "YSR Congress Party", null, "#1569C7"]
+]);
+P["IN-KA"] = P["IN-KA"] || { inherit: true, parties: [] };
+add("IN-KA", [
+  ["jds", "Janata Dal (Secular)", "JD(S)", "Janata Dal (Secular)", null, "#00903D"],
+  ["skp", "Sarvodaya Karnataka Paksha", "SKP", "Sarvodaya Karnataka Paksha", null, "#FFFF00"]
+]);
+P["IN-TN"] = P["IN-TN"] || { inherit: true, parties: [] };
+add("IN-TN", [
+  ["tvk", "Tamilaga Vettri Kazhagam", "TVK", "Tamilaga Vettri Kazhagam", null, "#A00000"],
+  ["vck", "Viduthalai Chiruthaigal Katchi", "VCK", "Viduthalai Chiruthaigal Katchi", null, "#0000FF"],
+  ["dmdk", "Desiya Murpokku Dravida Kazhagam", "DMDK", "Desiya Murpokku Dravida Kazhagam", null, "#FFD700"],
+  ["pmk", "Pattali Makkal Katchi", "PMK", "Pattali Makkal Katchi", null, "#FFFF00"],
+  ["cpi", "Communist Party of India", "CPI", "Communist Party of India", null, "#DE0000"],
+  ["aiadmk", "All India Anna Dravida Munnetra Kazhagam", "AIADMK", "All India Anna Dravida Munnetra Kazhagam", null, "#0B9421"],
+  ["dmk", "Dravida Munnetra Kazhagam", "DMK", "Dravida Munnetra Kazhagam", null, "#ED2629"]
+]);
+P["IN-PY"] = P["IN-PY"] || { inherit: true, parties: [] };
+add("IN-PY", [
+  ["ainrc", "All India N. R. Congress", "AINRC", "All India N. R. Congress", null, "#89C27A"],
+  ["ljk", "Latchiya Jananayaka Katchi", "LJK", "Latchiya Jananayaka Katchi", null, "#002395"],
+  ["aiadmk", "All India Anna Dravida Munnetra Kazhagam", "AIADMK", "All India Anna Dravida Munnetra Kazhagam", null, "#0B9421"],
+  ["dmk", "Dravida Munnetra Kazhagam", "DMK", "Dravida Munnetra Kazhagam", null, "#ED2629"],
+  ["tvk", "Tamilaga Vettri Kazhagam", "TVK", "Tamilaga Vettri Kazhagam", null, "#A00000"]
+]);
+P["IN-KL"] = P["IN-KL"] || { inherit: true, parties: [] };
+add("IN-KL", [
+  ["kc", "Kerala Congress", "KC", "Kerala Congress", null, "#FF0000"],
+  ["cmp", "Communist Marxist Party", "CMP", "Communist Marxist Party", null, "#DE0000"],
+  ["rmpi", "Revolutionary Marxist Party of India", "RMPI", "Revolutionary Marxist Party of India", null, "#FB0506"],
+  ["kdp", "Kerala Democratic Party", "KDP", "Kerala Democratic Party", null, "#046A38"],
+  ["isjd", "Indian Socialist Janata Dal", "ISJD", "Indian Socialist Janata Dal", null, "#207322"],
+  ["inl", "Indian National League", "INL", "Indian National League", null, "#006600"],
+  ["congs", "Congress (Secular)", "Cong(S)", "Congress (Secular)", null, "#4FE8DB"],
+  ["kcb", "Kerala Congress (B)", "KC(B)", "Kerala Congress (B)", null, "#ED1B24"],
+  ["rspl", "Revolutionary Socialist Party (Leninist)", "RSP(L)", "Revolutionary Socialist Party (Leninist)", null, "#F61422"],
+  ["bdjs", "Bharath Dharma Jana Sena", "BDJS", "Bharath Dharma Jana Sena", null, "#480003"],
+  ["t20", "Twenty 20 Party", "T20", "Twenty 20 Party", null, "#62C0FE"],
+  ["cpi", "Communist Party of India", "CPI", "Communist Party of India", null, "#DE0000"],
+  ["jds", "Janata Dal (Secular)", "JD(S)", "Janata Dal (Secular)", null, "#00903D"]
+]);
+Object.assign(window.PARTY_LISTS, { "IN": "List of political parties in India" });
