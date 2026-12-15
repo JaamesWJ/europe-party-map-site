@@ -6764,3 +6764,40 @@ Object.assign(window.LOGO_TWEAKS, {
 
 // ---- 15 Dec: Indonesia's Ummah Party logo (was wrongly on Labour) ----
 Object.assign(window.LOGO_TWEAKS, { "id/ummat": { mode: "keep" } });
+
+// ---- 15 Dec: new logos (Asia as given; Tatmadaw flag untouched so its white stripe stays white) ----
+Object.assign(window.LOGO_TWEAKS, {
+ "jp/cdp": {
+  "mode": "keep"
+ },
+ "sg/sdp": {
+  "mode": "keep"
+ },
+ "mm/tatmadaw": {
+  "mode": "raw"
+ },
+ "in/iuml": {
+  "mode": "keep"
+ },
+ "in/kcm": {
+  "mode": "keep"
+ },
+ "in/rspi": {
+  "mode": "keep"
+ },
+ "in/janasena": {
+  "mode": "keep"
+ },
+ "in/ntk": {
+  "mode": "keep"
+ },
+ "in/mns": {
+  "mode": "keep"
+ },
+ "in/uppl": {
+  "mode": "keep"
+ },
+ "bd/al": {
+  "mode": "keep"
+ }
+});

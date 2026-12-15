@@ -49,7 +49,11 @@ window.LABEL_POS = {
   "RU": { x: 4400, y: 1575, size: 850 },
   "NO": { x: 2380, y: 1300, size: 220 },
   "BE-VLG": { x: 1955, y: 2428, size: 62 },
-  "IT": { x: 2710, y: 3450, size: 250 }
+  "IT": { x: 2710, y: 3450, size: 250 },
+  // Germany: the automatic spot sits left of centre, so the logo is moved right
+  // (without Bavaria on the regions map; the whole country with Regions off).
+  "eu:DE": { x: 2478, y: 2330, size: 300 },
+  "euC:DE": { x: 2462, y: 2405, size: 350 }
 };
 
 // The same for the Asia map (in its own coordinates).
@@ -114,7 +118,8 @@ P["FR"] = [
   { id: "udr",   name: "Union of the Right for the Republic", abbr: "UDR", color: "#004B8F", ep: "PfE", wiki: "Union of the Right for the Republic" },
   { id: "udi",   name: "Union of Democrats and Independents", abbr: "UDI", color: "#5E4592", ep: "Renew", wiki: "Union of Democrats and Independents" },
   { id: "rec",   name: "Reconquête",                abbr: "REC",   color: "#170066", ep: "ESN",        wiki: "Reconquête" },
-  { id: "pcf",   name: "French Communist Party",    abbr: "PCF",   color: "#E4002A", ep: "Left",         wiki: "French Communist Party" }
+  { id: "pcf",   name: "French Communist Party",    abbr: "PCF",   color: "#E4002A", ep: "Left",         wiki: "French Communist Party" },
+  { id: "ne",    name: "New Energy",                abbr: "NE",    color: "#032F67", ep: null,           wiki: "New Energy (France)" }
 ];
 
 /* ---------- Italy ---------- */
@@ -2487,7 +2492,6 @@ add("FR", [
   ["agir", "Act, the Constructive Right", "Agir", "Agir (France)", "Renew", "#3D4992"],
   ["libres", "Soyons Libres", "Libres!", "Soyons libres", null, "#092962"],
   ["olf", "Dare France", "OLF", null, null, "#062456"],
-  ["ne", "New Energy", "NE", "New Energy (France)", null, "#032F67"],
   ["nf", "We France", "NF", null, null, "#61B0DE"],
   ["ges", "Ecosocialist Left", "GES", "Ecosocialist Left", null, "#C5007A"],
   ["pl", "Freedom Party", "PL", null, null, "#0050BA"],
@@ -3259,6 +3263,7 @@ P["JP"] = P["JP"] || [];
 add("JP", [
   ["ldp", "Liberal Democratic Party", "LDP", "Liberal Democratic Party (Japan)", null, "#D7003A"],
   ["drp", "Democratic Reform Party", "DRP", "Democratic Reform Party (Japan, 2026)", null, "#1446B4"],
+  ["cdp", "Constitutional Democratic Party", "CDP", "Constitutional Democratic Party of Japan", null, "#004098"],
   ["komeito", "Komeito", "Komeito", "Komeito", null, "#F55881"],
   ["dpfp", "Democratic Party For the People", "DPFP", "Democratic Party For the People", null, "#FFBA00"],
   ["ishin", "Japan Innovation Party", "Ishin", "Japan Innovation Party", null, "#B8CE43"],
@@ -4095,4 +4100,44 @@ add("PK-JK", [
 P["PK-GB"] = P["PK-GB"] || { inherit: true, parties: [] };
 add("PK-GB", [
   ["mwm", "Majlis Wahdat-e-Muslimeen", "MWM", "Majlis Wahdat-e-Muslimeen", null, "#18BC65"]
+]);
+
+// ---- 15 Dec: Vooruit CVN, Volt Poland, Valencia, Indian states, Awami League ----
+add("NL", [
+  ["vooruitcvn", "Vooruit CVN", "Vooruit", "nl:Vooruit CVN", null, "#149994"]
+]);
+add("PL", [
+  ["volt", "Volt Poland", "Volt", "Volt Poland", "Greens/EFA", "#502379"]
+]);
+P["ES-VC"] = P["ES-VC"] || { inherit: true, parties: [] };
+add("ES-VC", [
+  ["compromis", "Més–Compromís", "Més", "Més–Compromís", "Greens/EFA", "#F15A34"],
+  ["ipv", "Valencian People's Initiative", "IdPV", "Valencian People's Initiative", "Greens/EFA", "#AF233D"],
+  ["verdspv", "Greens Equo of the Valencian Country", "VerdsEquo", "Greens Equo of the Valencian Country", "Greens/EFA", "#38A02C"],
+  ["erpv", "Republican Left of the Valencian Country", "ERPV", "Republican Left of the Valencian Country", "Greens/EFA", "#FFB232"]
+]);
+P["IN-KL"] = P["IN-KL"] || { inherit: true, parties: [] };
+add("IN-KL", [
+  ["iuml", "Indian Union Muslim League", "IUML", "Indian Union Muslim League", null, "#3FC98D"],
+  ["kcm", "Kerala Congress (M)", "KC(M)", "Kerala Congress (M)", null, "#ED0E0E"],
+  ["rspi", "Revolutionary Socialist Party", "RSP", "Revolutionary Socialist Party (India)", null, "#ED1B24"]
+]);
+P["IN-AP"] = P["IN-AP"] || { inherit: true, parties: [] };
+add("IN-AP", [
+  ["janasena", "Jana Sena Party", "JSP", "Janasena Party", null, "#E8232A"]
+]);
+P["IN-TN"] = P["IN-TN"] || { inherit: true, parties: [] };
+add("IN-TN", [
+  ["ntk", "Naam Tamilar Katchi", "NTK", "Naam Tamilar Katchi", null, "#ED1B24"]
+]);
+P["IN-MH"] = P["IN-MH"] || { inherit: true, parties: [] };
+add("IN-MH", [
+  ["mns", "Maharashtra Navnirman Sena", "MNS", "Maharashtra Navnirman Sena", null, "#612201"]
+]);
+P["IN-AS"] = P["IN-AS"] || { inherit: true, parties: [] };
+add("IN-AS", [
+  ["uppl", "United People's Party Liberal", "UPPL", "United People's Party Liberal", null, "#FAED09"]
+]);
+add("BD", [
+  ["al", "Bangladesh Awami League", "AL", "Awami League", null, "#006A4E"]
 ]);

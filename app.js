@@ -82,6 +82,16 @@
       });
     });
     svg.querySelectorAll("circle.micro").forEach(c => {
+      c.dataset.r = c.getAttribute("r");
+      // Tab reaches a small place at its dot (the visible part), not at its tiny outline.
+      const id = c.dataset.for;
+      if (!svg.querySelector(`circle.micro[data-for="${id}"][tabindex]`)) {
+        (m.shapes[id] || []).forEach(p => p.removeAttribute("tabindex"));
+        c.setAttribute("tabindex", "0");
+        c.setAttribute("role", "button");
+        const t = c.querySelector("title"), name = NAMES[id] || (t && t.textContent) || id;
+        c.setAttribute("aria-label", name);
+      }
       (m.shapes[c.dataset.for] = m.shapes[c.dataset.for] || []).push(c);
       (allShapes[c.dataset.for] = allShapes[c.dataset.for] || []).push(c);
     });
@@ -500,7 +510,9 @@
     let a = null;
     // (Hand-placed spots are in Europe's coordinates, and still fit the whole-countries shapes.)
     const LPA = window.LABEL_POS_AS || {};
-    if (LABEL_POS[id] && m.continent === "eu") a = { x: LABEL_POS[id].x, y: LABEL_POS[id].y, R: (LABEL_POS[id].size || 90) / 2 };
+    // ("euC:DE" = only on that map, like COUNTRY_LOGO_SCALE.)
+    const LP = LABEL_POS[m.key + ":" + id] || LABEL_POS[id];
+    if (LP && m.continent === "eu") a = { x: LP.x, y: LP.y, R: (LP.size || 90) / 2 };
     // Asia's hand-placed spots are in the Asia map's coordinates.
     else if (LPA[id] && m.continent === "as") a = { x: LPA[id].x, y: LPA[id].y, R: (LPA[id].size || 90) / 2 };
     else if (micro) a = { x: +micro.getAttribute("cx"), y: +micro.getAttribute("cy"), R: 20 };
@@ -629,7 +641,7 @@
     const all = pickable(), done = all.filter(r => isPicked(r.id)).length;
     const pct = all.length ? Math.round(100 * done / all.length) : 0;
     return `<div class="sb-foot">
-        <div class="progress"><span><strong>${done}</strong> of ${all.length} picked in ${esc(cur.title)}</span>
+        <div class="progress"><span><strong>${done}</strong> of ${all.length} ${cur.countries ? "countries" : "regions"} picked in ${esc(cur.title)}</span>
           ${done < all.length ? `<button type="button" id="next-unpicked">Next unpicked &rarr;</button>` : ""}</div>
         <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
         ${UPDATED ? `<div class="updated">Party lists last updated ${esc(UPDATED)}. Party names link to Wikipedia.</div>` : ""}
@@ -886,7 +898,20 @@
 
   // ---------- Pan & zoom ----------
   // Each map keeps its own view (m.vb), so switching back returns to where you were.
-  const applyVB = () => { const v = cur.vb; cur.svg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`); };
+  // Small-place dots never shrink below a tappable size on screen (bigger on touch screens).
+  const coarse = window.matchMedia ? window.matchMedia("(pointer: coarse)") : { matches: false };
+  function sizeDots() {
+    const r = cur.svg.getBoundingClientRect();
+    if (!r.width) return;
+    const minR = (coarse.matches ? 9 : 5) * unitsPerPx();
+    cur.svg.querySelectorAll("circle.micro, .overlay circle").forEach(c => {
+      const base = +(c.dataset.r || 14);
+      c.dataset.r = base;
+      c.setAttribute("r", Math.round(Math.max(base, minR) * 10) / 10);
+    });
+  }
+  const applyVB = () => { const v = cur.vb; cur.svg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`); sizeDots(); };
+  window.addEventListener("resize", () => { if (cur && cur.svg) sizeDots(); });
 
   function unitsPerPx() {
     const r = cur.svg.getBoundingClientRect(), v = cur.vb;
@@ -957,16 +982,17 @@
       }
     });
     svg.addEventListener("keydown", e => {
-      const el = e.target.closest && e.target.closest(".region");
-      if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); selectRegion(el.id); }
+      const el = e.target.closest && e.target.closest(".region, .micro");
+      if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); selectRegion(regionIdOf(el)); }
     });
     svg.addEventListener("focusin", e => {
-      const el = e.target.closest && e.target.closest(".region");
+      const el = e.target.closest && e.target.closest(".region, .micro");
       // Only for keyboard focus: a mouse click also focuses the shape, but shouldn't light it up.
       if (!el || !el.matches(":focus-visible")) return;
-      outline("focus", el.id);
+      const id = regionIdOf(el);
+      outline("focus", id);
       const r = el.getBoundingClientRect();
-      showTip(el.id, r.left + r.width / 2, r.top + r.height / 2);
+      showTip(id, r.left + r.width / 2, r.top + r.height / 2);
     });
     svg.addEventListener("focusout", () => { outline("focus"); tip.hidden = true; });
   }
@@ -1031,7 +1057,7 @@
     // other kind of map, so every colour and logo is worked out again.
     if (levelChanged) paintAll();
     Object.values(MAPS).forEach(m => { if (mounted(m)) m.svg.style.display = m === cur ? "" : "none"; });
-    titleEl.textContent = `${cur.title} Party Map`;
+    titleEl.textContent = document.title = `${cur.title} Party Map`;
     host.setAttribute("aria-label", `Map of ${cur.title}`);
     resetBtn.textContent = `Reset ${cur.title}`;
     tip.hidden = true;

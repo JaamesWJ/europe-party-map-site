@@ -102,7 +102,7 @@ button { font: inherit; color: inherit; }
 }
 #map .region:hover, #map .micro:hover { filter: brightness(.9); }
 #map .region:not(.picked):hover, #map .micro:not(.picked):hover { fill: var(--hover); filter: none; }
-#map .region:focus { outline: none; }
+#map .region:focus, #map .micro:focus { outline: none; }
 /* Outlines of the selected and the keyboard-focused region, drawn above every shape. */
 #map .overlay > * { fill: none; vector-effect: non-scaling-stroke; }
 #map .overlay .sel { stroke: var(--ink); stroke-width: 2px; }
