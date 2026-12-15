@@ -6801,3 +6801,16 @@ Object.assign(window.LOGO_TWEAKS, {
   "mode": "keep"
  }
 });
+
+// ---- 15 Dec (2): HUN, People's Party of Kazakhstan, Oregon Democrats (as given) ----
+Object.assign(window.LOGO_TWEAKS, {
+ "mn/hun": {
+  "mode": "raw"
+ },
+ "kz/ppk": {
+  "mode": "keep"
+ },
+ "us/ordem": {
+  "mode": "asis"
+ }
+});

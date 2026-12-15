@@ -800,7 +800,7 @@ P["KZ"] = [
   { id: "auyl",  name: "Auyl People's Democratic Patriotic Party", abbr: "Auyl", color: "#0A5B2D", ep: null, wiki: "Auyl People's Democratic Patriotic Party" },
   { id: "respublica", name: "Respublica",                abbr: "Respublica", color: "#F28C00", ep: null, wiki: "Respublica (Kazakhstan)" },
   { id: "akzhol", name: "Ak Zhol Democratic Party",      abbr: "Ak Zhol", color: "#043381", ep: null, wiki: "Ak Zhol Democratic Party" },
-  { id: "ppk",   name: "People's Party of Kazakhstan",   abbr: "QHP",   color: "#EE0D38", ep: null, wiki: "People's Party of Kazakhstan" },
+  { id: "ppk",   name: "People's Party of Kazakhstan",   abbr: "QHP",   color: "#DC0F2D", ep: null, wiki: "People's Party of Kazakhstan" },
   { id: "nsdp",  name: "Nationwide Social Democratic Party", abbr: "JSDP", color: "#0045AF", ep: null, wiki: "Nationwide Social Democratic Party" }
 ];
 
@@ -1639,7 +1639,7 @@ add("US-CA", [
   ["cadem", "California Democratic Party", "CADEM", "California Democratic Party", null, "#00416C"]
 ]);
 add("US-OR", [
-  ["ordem", "Democratic Party of Oregon", "OR Dems", "Democratic Party of Oregon", null, "#226381"]
+  ["ordem", "Democratic Party of Oregon", "OR Dems", "Democratic Party of Oregon", null, "#07372E"]
 ]);
 add("US-WA", [
   ["wadem", "Washington State Democratic Party", "WA Dems", "Washington State Democratic Party", null, "#1E55D7"]
@@ -4141,3 +4141,13 @@ add("IN-AS", [
 add("BD", [
   ["al", "Bangladesh Awami League", "AL", "Awami League", null, "#006A4E"]
 ]);
+
+// ---- 15 Dec (2): regional socialist parties take the PSOE's place ----
+P["ES-NC"].exclude = (P["ES-NC"].exclude || []).concat("psoe");
+add("ES-NC", [["psn", "Socialist Party of Navarre", "PSN-PSOE", "Socialist Party of Navarre", "S&D", "#E31B1F"]]);
+P["ES-AN"].exclude = (P["ES-AN"].exclude || []).concat("psoe");
+add("ES-AN", [["psoea", "Spanish Socialist Workers' Party of Andalusia", "PSOE-A", "Spanish Socialist Workers' Party of Andalusia", "S&D", "#D60812"]]);
+P["ES-GA"].exclude = (P["ES-GA"].exclude || []).concat("psoe");
+add("ES-GA", [["psdeg", "Socialists' Party of Galicia", "PSdeG-PSOE", "Socialists' Party of Galicia", "S&D", "#E30613"]]);
+P["ES-VC"].exclude = (P["ES-VC"].exclude || []).concat("psoe");
+add("ES-VC", [["pspv", "Socialist Party of the Valencian Country", "PSPV-PSOE", "Socialist Party of the Valencian Country", "S&D", "#EE1C25"]]);
