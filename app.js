@@ -82,7 +82,6 @@
       });
     });
     svg.querySelectorAll("circle.micro").forEach(c => {
-      c.dataset.r = c.getAttribute("r");
       // Tab reaches a small place at its dot (the visible part), not at its tiny outline.
       const id = c.dataset.for;
       if (!svg.querySelector(`circle.micro[data-for="${id}"][tabindex]`)) {
@@ -898,20 +897,7 @@
 
   // ---------- Pan & zoom ----------
   // Each map keeps its own view (m.vb), so switching back returns to where you were.
-  // Small-place dots never shrink below a tappable size on screen (bigger on touch screens).
-  const coarse = window.matchMedia ? window.matchMedia("(pointer: coarse)") : { matches: false };
-  function sizeDots() {
-    const r = cur.svg.getBoundingClientRect();
-    if (!r.width) return;
-    const minR = (coarse.matches ? 9 : 5) * unitsPerPx();
-    cur.svg.querySelectorAll("circle.micro, .overlay circle").forEach(c => {
-      const base = +(c.dataset.r || 14);
-      c.dataset.r = base;
-      c.setAttribute("r", Math.round(Math.max(base, minR) * 10) / 10);
-    });
-  }
-  const applyVB = () => { const v = cur.vb; cur.svg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`); sizeDots(); };
-  window.addEventListener("resize", () => { if (cur && cur.svg) sizeDots(); });
+  const applyVB = () => { const v = cur.vb; cur.svg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`); };
 
   function unitsPerPx() {
     const r = cur.svg.getBoundingClientRect(), v = cur.vb;
